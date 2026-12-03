@@ -1,348 +1,460 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جمعة بوكس | Jam3a Box</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --primary: #f59e0b;
-            --primary-hover: #d97706;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --success: #10b981;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            background: var(--bg); color: var(--text); margin: 0; padding: 20px;
-            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
-        }
-        .container { width: 100%; max-width: 480px; }
-        h1 { text-align: center; color: var(--primary); font-size: 2rem; margin-bottom: 5px; }
-        .subtitle { text-align: center; color: var(--muted); margin-bottom: 25px; font-size: 0.95rem; }
-        .card {
-            background: var(--card); border-radius: 16px; padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3); margin-bottom: 15px;
-        }
-        input, textarea {
-            width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #334155;
-            background: #0f172a; color: white; font-size: 1rem; margin-bottom: 12px;
-        }
-        button {
-            width: 100%; padding: 14px; border-radius: 10px; border: none;
-            background: var(--primary); color: #0f172a; font-weight: bold;
-            font-size: 1.05rem; cursor: pointer; transition: 0.2s; margin-bottom: 10px;
-        }
-        button:hover { background: var(--primary-hover); }
-        button.secondary { background: #334155; color: white; }
-        .hidden { display: none !important; }
-        .room-badge {
-            background: #0f172a; border: 2px dashed var(--primary); padding: 12px;
-            text-align: center; border-radius: 12px; margin-bottom: 15px;
-        }
-        .room-code { font-size: 2rem; font-weight: 900; letter-spacing: 5px; color: var(--primary); }
-        .player-chip {
-            display: inline-block; background: #334155; padding: 6px 12px;
-            border-radius: 20px; margin: 4px; font-size: 0.9rem;
-        }
-        .movie-box {
-            background: #0f172a; padding: 15px; border-radius: 12px;
-            border-right: 4px solid var(--primary); margin-bottom: 15px; line-height: 1.6;
-        }
-        .vote-card {
-            background: #0f172a; padding: 15px; border-radius: 12px;
-            margin-bottom: 10px; border: 1px solid #334155; cursor: pointer;
-        }
-        .vote-card:hover { border-color: var(--primary); }
-        .score-row {
-            display: flex; justify-content: space-between; padding: 10px 0;
-            border-bottom: 1px solid #334155;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جمعة بوكس | Jam3a Box</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#0f172a;--line:#334155;--p:#f59e0b;--p2:#d97706;--text:#f8fafc;--muted:#94a3b8;--ok:#10b981;--pink:#ec4899}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 20% 0,#1e1b4b 0,var(--bg) 55%);color:var(--text);margin:0;padding:18px;display:flex;justify-content:center;min-height:100vh;overflow-x:hidden}
+.container{width:100%;max-width:480px;position:relative;z-index:1}
+.bg-emoji{position:fixed;font-size:2rem;opacity:.12;animation:float 9s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-35px) rotate(10deg)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes slide{0%{transform:translateY(18px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+h1{text-align:center;font-size:2.4rem;margin:6px 0 2px}h1 b{background:linear-gradient(90deg,#f59e0b,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{display:inline-block;animation:wob 2.2s ease-in-out infinite}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 20px;font-size:.95rem}
+h3{margin:4px 0 12px}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.35);margin-bottom:14px;animation:slide .35s ease}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:1rem;margin-bottom:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--p)}
+button{width:100%;padding:14px;border-radius:12px;border:none;background:var(--p);color:#0f172a;font-weight:800;font-size:1.05rem;cursor:pointer;transition:.15s;margin-bottom:10px}
+button:hover{background:var(--p2)}button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:var(--line);color:#fff}
+.hidden{display:none!important}
+.room-badge{background:var(--card2);border:2px dashed var(--p);padding:12px;text-align:center;border-radius:14px;margin-bottom:14px}
+.room-code{font-size:2rem;font-weight:900;letter-spacing:6px;color:var(--p)}
+.chip{display:inline-block;background:var(--line);padding:6px 12px;border-radius:20px;margin:4px;font-size:.9rem;animation:pop .3s}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.game{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:.15s;position:relative}
+.game .ic{font-size:2.2rem;display:block;margin-bottom:4px}
+.game b{display:block;margin-bottom:3px}
+.game small{color:var(--muted);font-size:.78rem;line-height:1.35;display:block}
+.game.sel{border-color:var(--p);background:#2a2110;transform:scale(1.03)}
+.game.off{opacity:.45;cursor:default}
+.game.off::after{content:"قريباً";position:absolute;top:6px;left:6px;background:var(--pink);font-size:.65rem;padding:2px 7px;border-radius:10px;font-weight:700}
+.box{background:var(--card2);padding:15px;border-radius:14px;border-right:4px solid var(--p);margin-bottom:14px;line-height:1.7}
+.box .t{color:var(--p);display:block;margin-bottom:4px;font-weight:800}
+.timer{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.timer i{display:block;height:100%;width:100%;background:var(--ok);transition:width 1s linear,background .3s}
+.tnum{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.vote{background:var(--card2);padding:14px;border-radius:14px;margin-bottom:10px;border:2px solid var(--line);cursor:pointer;line-height:1.6;animation:slide .35s both;transition:.15s}
+.vote:hover{border-color:var(--p)}.vote:active{transform:scale(.98)}
+.vote img,.res img{width:100%;border-radius:10px;display:block;max-height:240px;object-fit:contain;background:#000}
+.res{background:var(--card2);padding:14px;border-radius:14px;margin-bottom:10px;border-right:4px solid var(--line);animation:slide .4s both}
+.res.top{border-right-color:var(--p);box-shadow:0 0 0 1px var(--p) inset}
+.res .h{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--p);font-weight:800}
+.gifs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px;max-height:290px;overflow:auto}
+.gifs img{width:100%;height:92px;object-fit:cover;border-radius:10px;border:3px solid transparent;cursor:pointer;background:#000}
+.gifs img.sel{border-color:var(--p);transform:scale(.95)}
+.row{display:flex;gap:8px}.row input{margin:0}.row button{width:auto;margin:0;padding:0 18px}
+.score{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.cell{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:10px 2px;text-align:center;font-size:.85rem;animation:pop .3s}.cell.g{background:#064e3b;border-color:var(--ok);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.step{background:var(--card);border-radius:14px;padding:12px 6px;text-align:center;font-size:.78rem;color:var(--muted);line-height:1.4;animation:pop .4s both}
+.step b{display:block;font-size:1.6rem;margin-bottom:2px}.step i{color:var(--text);font-style:normal;font-weight:700;display:block}
+.tabs{display:flex;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{margin:0;background:transparent;color:var(--muted);padding:10px}.tabs button.on{background:var(--p);color:#0f172a}
+.codein{text-align:center;font-size:1.8rem!important;letter-spacing:10px;font-weight:900}
+.lbl{font-size:.85rem;color:var(--muted);margin:0 0 6px;display:block}
+.sec{margin:20px 4px 10px;font-weight:800;color:var(--p)}
+details{background:var(--card);border-radius:14px;margin-bottom:8px;padding:12px 14px;border:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;list-style:none}summary::-webkit-details-marker{display:none}
+summary small{color:var(--muted);font-weight:400;display:block;margin-top:2px}
+details p{color:var(--muted);line-height:1.8;margin:10px 0 2px;font-size:.9rem}
+.invite{background:#2a2110;border:1px dashed var(--p);border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;font-size:.9rem}
+.gc{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;border-top:4px solid var(--c);animation:slide .45s both}
+.gh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.gi{font-size:2.4rem;background:var(--card2);border-radius:14px;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.gh b{font-size:1.1rem;display:block}.gh small{color:var(--muted)}
+.gm{font-size:.78rem;color:var(--c);font-weight:700;margin-bottom:10px}
+.gs div{background:var(--card2);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:.88rem;line-height:1.6;color:#cbd5e1}
+.gp{margin-top:8px;text-align:center;font-weight:800;font-size:.85rem;color:#0f172a;background:var(--c);border-radius:10px;padding:8px}
+.gw{margin:4px 0 10px;line-height:1.7;color:#e2e8f0}
+.stp{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:.88rem;line-height:1.5;color:#cbd5e1}
+.stp span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#0f172a;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.msg{color:var(--ok);text-align:center;font-weight:700}
+.note{color:var(--muted);font-size:.8rem;text-align:center}
+</style>
 </head>
 <body>
-
+<script>["🎬","😂","🎲","🍿","🤣","🎭","🦖","📱"].forEach((e,i)=>document.write(`<div class="bg-emoji" style="top:${(i*13+5)%90}%;${i%2?'left':'right'}:${(i*17)%80}%;animation-delay:${i*-1.3}s">${e}</div>`))</script>
 <div class="container">
-    <h1>جمعة بوكس 🎲</h1>
-    <p class="subtitle">حبكة الفيلم — ألّف النهاية من تلفونك!</p>
+  <h1><span>🎲</span> <b>جمعة بوكس</b></h1>
+  <p class="subtitle" id="sub">ألعاب الجمعة من تلفونك، أضحك واربح!</p>
 
-    <!-- شاشة البداية -->
-    <div id="screen-home" class="card">
-        <input type="text" id="playerName" placeholder="اكتب اسمك..." maxlength="15">
-        <button onclick="createRoom()">إنشاء غرفة جديدة</button>
-        <hr style="border-color: #334155; margin: 15px 0;">
-        <input type="number" id="joinCodeInput" placeholder="أدخل كود الغرفة (4 أرقام)">
-        <button class="secondary" onclick="joinRoom()">دخول الغرفة</button>
+  <div id="screen-home">
+    <div class="steps">
+      <div class="step"><b>1️⃣</b><i>أنشئ غرفة</i>بتاخد كود من 4 أرقام</div>
+      <div class="step" style="animation-delay:.1s"><b>2️⃣</b><i>ادعو الشباب</i>ابعت الرابط أو الكود</div>
+      <div class="step" style="animation-delay:.2s"><b>3️⃣</b><i>العبوا!</i>كل واحد من تلفونه</div>
     </div>
+    <div class="card">
+      <div id="inviteBanner" class="invite hidden">🎉 انت مدعو للغرفة <b id="inviteCode"></b> — اكتب اسمك وادخل!</div>
+      <label class="lbl">اسمك قدام الشباب</label>
+      <input id="playerName" placeholder="مثلاً: أبو الجود" maxlength="15">
+      <div class="tabs"><button id="tNew" class="on" onclick="tab('new')">✨ غرفة جديدة</button><button id="tJoin" onclick="tab('join')">🔑 عندي كود</button></div>
+      <div id="pNew">
+        <button onclick="createRoom()">ابدأ غرفة جديدة 🚀</button>
+        <p class="note">إنت بتصير صاحب الغرفة وبتختار اللعبة. لازم لاعبين اثنين على الأقل.</p>
+      </div>
+      <div id="pJoin" class="hidden">
+        <label class="lbl">كود الغرفة (4 أرقام)</label>
+        <input type="number" id="joinCodeInput" class="codein" placeholder="0000" inputmode="numeric">
+        <button onclick="joinRoom()">ادخل الغرفة 🎮</button>
+      </div>
+    </div>
+    <div class="sec">🎮 الألعاب وكيف تلعبها</div>
+    <div id="homeGames">
+<div class="gc" style="--c:#f59e0b"><div class="gh"><span class="gi">🎬</span><div><b>تغيير النهايات</b><small>اكتب نهاية الفيلم بطريقتك</small></div></div>
+      <p class="gw">بنعرض لك بداية فيلم مشهور ووقف عند اللحظة الحاسمة. مين بيكتب أضحك نهاية؟ 😂</p><div class="gs"><div class="stp"><span>1</span>اقرأ ملخص الفيلم (أحياناً بدون اسمه!)</div><div class="stp"><span>2</span>اكتب نهايتك بسرية خلال دقيقة</div><div class="stp"><span>3</span>النهايات بتنخلط مع النهاية الأصلية كتمويه</div><div class="stp"><span>4</span>صوّت للأحلى بدون أسماء (مش لنفسك)</div></div><div class="gp">🏆 100 نقطة عن كل صوت · +50 للأول</div></div>
+<div class="gc" style="--c:#ec4899"><div class="gh"><span class="gi">😂</span><div><b>ميمز وGIF</b><small>اختار GIF يناسب الموقف</small></div></div>
+      <p class="gw">بنعرض موقف مضحك وكل واحد بيدوّر على GIF بيعبّر عن شعوره 🤣</p><div class="gs"><div class="stp"><span>1</span>اقرأ الموقف</div><div class="stp"><span>2</span>ابحث واختار GIF من داخل اللعبة</div><div class="stp"><span>3</span>صوّت لأحلى GIF بدون أسماء</div></div><div class="gp">🏆 100 نقطة عن كل صوت · +50 للأول</div></div>
+<div class="gc" style="--c:#10b981"><div class="gh"><span class="gi">📢</span><div><b>فضح الدعايات</b><small>سوّق المصيبة أو اعتذر</small></div></div>
+      <p class="gw">بنعرض منتج كارثي أو موقف محرج، وإنت بتقنع الكل إنه عادي جداً 😎</p><div class="gs"><div class="stp"><span>1</span>شوف المنتج أو الموقف</div><div class="stp"><span>2</span>اكتب جملة تسويقية مقنعة أو عذر عبقري</div><div class="stp"><span>3</span>صوّت للأكثر إقناعاً أو ضحكاً</div></div><div class="gp">🏆 100 نقطة عن كل صوت · +50 للأول</div></div>
+<div class="gc" style="--c:#8b5cf6"><div class="gh"><span class="gi">🦎</span><div><b>الحرباء</b><small>مين فيكم ما بيعرف الكلمة؟</small></div></div>
+      <p class="gw">لعبة كلام وشك بدون كتابة. واحد منكم هو الحرباء وما بيعرف الكلمة السرية، ولازم يتمثل إنه بيعرفها 🕵️</p><div class="gs"><div class="stp"><span>1</span>الكل بيشوف جدول كلمات والسر بالأخضر، إلا الحرباء</div><div class="stp"><span>2</span>كل واحد بيقول كلمة وحدة بصوت عالي تلمّح للسر</div><div class="stp"><span>3</span>صوّتوا على الحرباء</div></div><div class="gp">🏆 انكشف: +100 لكل من صوّت عليه · نجا: +300 للحرباء</div></div>
+    </div>
+  </div>
 
-    <!-- شاشة الانتظار (Lobby) -->
-    <div id="screen-lobby" class="card hidden">
-        <div class="room-badge">
-            <div style="font-size: 0.85rem; color: var(--muted);">كود الغرفة</div>
-            <div class="room-code" id="displayRoomCode">----</div>
-        </div>
-        <button class="secondary" onclick="copyInviteLink()">نسخ رابط الدعوة السريع 🔗</button>
-        <h3>اللاعبون الموجودون:</h3>
-        <div id="playersList" style="margin-bottom: 20px;"></div>
-        <button id="btnStartGame" class="hidden" onclick="startGame()">ابدأ اللعبة 🚀</button>
-        <p id="waitingHostText" class="subtitle hidden">بانتظار صاحب الغرفة يبدأ اللعبة...</p>
-    </div>
+  <div id="screen-lobby" class="card hidden">
+    <div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود الغرفة</div><div class="room-code" id="roomCode">----</div></div>
+    <button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button>
+    <h3>اللاعبون:</h3><div id="players" style="margin-bottom:14px"></div>
+    <h3>اختار اللعبة:</h3><div class="games" id="games"></div>
+    <div class="box" id="howBox"></div>
+    <button id="btnStart" class="hidden" onclick="startGame()">ابدأ اللعبة 🚀</button>
+    <p id="waitHost" class="note hidden">بانتظار صاحب الغرفة يختار ويبدأ...</p>
+  </div>
 
-    <!-- شاشة الكتابة -->
-    <div id="screen-write" class="card hidden">
-        <div class="movie-box">
-            <strong id="movieTitle" style="color: var(--primary); display: block; margin-bottom: 5px;"></strong>
-            <span id="moviePlot"></span>
-        </div>
-        <textarea id="endingInput" rows="4" placeholder="كمّل نهاية الفيلم بطريقتك (مضحكة، صادمة، أو مقنعة)..."></textarea>
-        <button id="btnSubmitEnding" onclick="submitEnding()">إرسال النهاية ✅</button>
-        <p id="submittedMsg" class="hidden" style="color: var(--success); text-align: center;">تم استلام نهايتك! بانتظار البقية...</p>
+  <div id="screen-write" class="card hidden">
+    <div class="timer"><i id="wBar"></i></div><div class="tnum" id="wNum"></div>
+    <div class="box"><span class="t" id="pTitle"></span><span id="pText"></span></div>
+    <div id="boxEnding">
+      <textarea id="endingInput" rows="4" maxlength="220" placeholder="كمّل النهاية بطريقتك (مضحكة أو صادمة)..."></textarea>
     </div>
+    <div id="boxGif" class="hidden">
+      <div class="row" style="margin-bottom:10px"><input id="gifQ" placeholder="ابحث عن GIF (الإنجليزي أدق) مثل: shocked" onkeydown="if(event.key==='Enter')searchGifs()"><button onclick="searchGifs()">🔍</button></div>
+      <div class="gifs" id="gifGrid"></div>
+    </div>
+    <button id="btnSend" onclick="submitAnswer()">إرسال ✅</button>
+    <p id="sentMsg" class="msg hidden">وصلت إجابتك! بانتظار البقية... ⏳</p>
+  </div>
 
-    <!-- شاشة التصويت -->
-    <div id="screen-vote" class="card hidden">
-        <h3>صوّت لأفضل نهاية (ممنوع تصوّت لحالك):</h3>
-        <div id="votingList"></div>
-        <p id="votedMsg" class="hidden" style="color: var(--success); text-align: center;">تم تسجيل صوتك! بانتظار البقية...</p>
-    </div>
+  <div id="screen-cham" class="card hidden">
+    <div class="box"><span class="t" id="chTop"></span><span id="chRole"></span></div>
+    <div class="cg" id="chGrid"></div>
+    <p class="note" id="chOrder"></p>
+    <p class="note">كل واحد يقول كلمة وحدة بصوت عالي تلمّح للكلمة السرية 🗣️</p>
+    <button id="btnChVote" class="hidden" onclick="chamVote()">يلا نصوّت على الحرباء 🗳️</button>
+  </div>
 
-    <!-- شاشة النتائج -->
-    <div id="screen-results" class="card hidden">
-        <h3 style="color: var(--primary);">نتائج الجولة 🏆</h3>
-        <div id="roundAnswers" style="margin-bottom: 20px;"></div>
-        <h3>ترتيب النقاط:</h3>
-        <div id="scoreboard" style="margin-bottom: 20px;"></div>
-        <button id="btnNextRound" class="hidden" onclick="nextRound()">الجولة التالية ⏭️</button>
-    </div>
+  <div id="screen-vote" class="card hidden">
+    <div class="timer"><i id="vBar"></i></div><div class="tnum" id="vNum"></div>
+    <h3 id="vTitle"></h3>
+    <div id="voteList"></div>
+    <p id="votedMsg" class="msg hidden">تم تسجيل صوتك! بانتظار البقية... ⏳</p>
+  </div>
+
+  <div id="screen-results" class="card hidden">
+    <h3 style="color:var(--p)">كشف الأسماء 🏆</h3><div id="resList"></div>
+    <h3>ترتيب النقاط:</h3><div id="board" style="margin-bottom:16px"></div>
+    <button id="btnNext" class="hidden" onclick="nextRound()">الجولة التالية ⏭️</button>
+    <button id="btnLobby" class="secondary hidden" onclick="backToLobby()">تغيير اللعبة 🎮</button>
+  </div>
 </div>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, get, update, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyCYx6yL84TfT6n_VP0v88oGo_gvC7drrRk",
-        authDomain: "jam3a-box-7e4c4.firebaseapp.com",
-        databaseURL: "https://jam3a-box-7e4c4-default-rtdb.europe-west1.firebasedatabase.app",
-        projectId: "jam3a-box-7e4c4",
-        storageBucket: "jam3a-box-7e4c4.firebasestorage.app",
-        messagingSenderId: "538215744361",
-        appId: "1:538215744361:web:dcfff36ef30109785eb3f8",
-        measurementId: "G-7G863H5F4P"
-    };
+const firebaseConfig = {
+  apiKey:"AIzaSyCYx6yL84TfT6n_VP0v88oGo_gvC7drrRk",
+  authDomain:"jam3a-box-7e4c4.firebaseapp.com",
+  databaseURL:"https://jam3a-box-7e4c4-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"jam3a-box-7e4c4",
+  storageBucket:"jam3a-box-7e4c4.firebasestorage.app",
+  messagingSenderId:"538215744361",
+  appId:"1:538215744361:web:dcfff36ef30109785eb3f8",
+  measurementId:"G-7G863H5F4P"
+};
+const db = getDatabase(initializeApp(firebaseConfig));
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+/* ====== إعدادات الـ GIF ======
+   الأفضل: مفتاح Giphy مجاني من developers.giphy.com (اعمل App واختار API). ضعه هون.
+   إذا تركته فاضي بيستخدم Tenor بمفتاح تجريبي (ممكن يتوقف أو يتحدد). */
+const GIPHY_KEY = "";
+const TENOR_KEY = "LIVDSRZULELA";
 
-    const MOVIES = [
-        { title: "تيتانيك (Titanic)", plot: "سفينة عملاقة لا تغرق أبداً تبحر في أول رحلة لها، يقع شاب فقير في حب فتاة ثرية على متنها، وفي منتصف المحيط يصطدمون بجبل جليدي ضخم..." },
-        { title: "الأسد الملك (The Lion King)", plot: "شبل أسد صغير يهرب من مملكته بعد أن أقنعه عمه الشرير بأنه السبب في موت والده الملك، يكبر في الغابة مع حيوانين غريبين حتى يقرر العودة..." },
-        { title: "هاري بوتر (Harry Potter)", plot: "طفل يعيش في خزانة تحت الدرج عند خالته يكتشف في عيد ميلاده الحادي عشر أنه ساحر، ويدخل مدرسة السحر ليواجه الساحر الذي قتل والديه..." },
-        { title: "الجوكر (Joker)", plot: "مهرج يعاني من اضطرابات نفسية في مدينة مليئة بالفساد، يفقد وظيفته ويتعرض للسخرية على التلفاز المباشر أثناء استضافته في برنامج شهير..." },
-        { title: "سبايدرمان (Spider-Man)", plot: "طالب جامعي خجول يعضه عنكبوت معدل وراثياً فيكتسب قوى خارقة، لكنه يرفض إيقاف لص سرق مالاً، وبعد دقائق يكتشف أن نفس اللص..." },
-        { title: "إنسبشن (Inception)", plot: "لص محترف يسرق الأسرار من عقول الناس أثناء نومهم، يُكلف بمهمة عكسية وهي زرع فكرة داخل عقل وريث إمبراطورية تجارية عبر ثلاث طبقات من الأحلام..." },
-        { title: "الأفنجرز (Avengers: Endgame)", plot: "بعد أن محا ثانوس نصف سكان الكون، يجتمع الأبطال المتبقون للسفر عبر الزمن وجمع الأحجار قبل ثانوس، وفي المعركة الأخيرة يمسك ثانوس بالقفاز ويقول أنا حتمي..." },
-        { title: "فروزن (Frozen)", plot: "أميرة تمتلك قوة سحرية تحوّل كل شيء إلى جليد تفقد السيطرة يوم تتويجها وتجمد المملكة بالكامل وتهرب إلى الجبل، فتلحق بها أختها..." },
-        { title: "العرّاب (The Godfather)", plot: "الابن الأصغر لعائلة مافيا يرفض التدخل في أعمال والده الإجرامية، لكن بعد محاولة اغتيال والده في الشارع يضطر لتولي القيادة والانتقام..." },
-        { title: "ماتريكس (The Matrix)", plot: "مبرمج كمبيوتر يكتشف أن العالم الذي يعيش فيه مجرد محاكاة رقمية صنعتها الآلات، ويعرض عليه رجل غامض حبة حمراء وحبة زرقاء..." }
-    ];
+/* ====== المحتوى ====== */
+const ENDINGS = [
+ {t:"تيتانيك",x:"سفينة عملاقة يقولون إنها ما بتغرق تبحر برحلتها الأولى، شاب فقير بيحب بنت أرستقراطية مخطوبة لواحد غني. فجأة بيظهر قدام السفينة جبل جليد ضخم..."},
+ {t:"الأسد الملك",x:"شبل أسد بيهرب من المملكة لأن عمه الشرير أقنعه إنه سبب موت أبوه. بيكبر مع خنزير بري وسنجاب بيقولوا له «هاكونا ماتاتا»، وبعدين بيقرر يرجع..."},
+ {t:"هاري بوتر",x:"ولد عايش بخزانة تحت الدرج عند خالته، وبعيد ميلاده الـ11 بيجيه واحد ضخم بلحية ويقول له: «يا هاري، إنت ساحر!» وبيروح على مدرسة سحر ليواجه أخطر ساحر..."},
+ {t:"سبايدرمان",x:"طالب جامعي خجول بيعضه عنكبوت وبيصير عنده قوى خارقة، بس بيشوف لص بيهرب وبيقول «مش شغلتي». بعد دقايق بيكتشف إن اللص..."},
+ {t:"فروزن",x:"أميرة بتحول كل شي بتلمسه لثلج، بتفقد السيطرة يوم تتويجها وبتجمد المملكة وبتهرب للجبل وهي بتغني بصوت عالي. أختها الصغيرة بتلحقها ومعها بائع ثلج وغزال..."},
+ {t:"ماتريكس",x:"مبرمج اكتشف إن العالم كله محاكاة، وواحد غامض بنظارة سودا مدّ له حبتين: حمرا وزرقا. قال له: «الزرقا بترجعك لحياتك، الحمرا بتوريك الحقيقة»..."},
+ {t:"الأفنجرز: إند جيم",x:"بعد ما ثانوس محا نص الكون، الأبطال المتبقين بيسافروا بالزمن يجمعوا الأحجار. بالمعركة الأخيرة بيمسك ثانوس القفاز وبيقول: «أنا حتمي»..."},
+ {t:"توي ستوري",x:"أندي بيسافر، وألعابه بتصير تتحرك لما يطلع من الغرفة. وودي الراعي ملّ لما جاء لعبة فضائي جديدة اسمها باز وصارت أحلى منه، فقرر يتخلص منها..."},
 
-    let currentRoom = null;
-    let playerId = localStorage.getItem('jb_pid') || 'p_' + Math.random().toString(36).substr(2, 9);
-    localStorage.setItem('jb_pid', playerId);
-    let isHost = false;
-    let roomDataCache = null;
+ {t:"البحث عن نيمو",x:"سمكة مهرّج أبوها خايف عليها كتير، بتنخطف من البحر وبتنحبس بحوض عند دكتور أسنان، وأبوها بيسافر المحيط كله ومعه سمكة بتنسى كل شي..."},
+ {t:"شريك",x:"غول ضخم عايش لحاله بالمستنقع، بيجيه حمار مزعج كتير، وبياخد مهمة إنقاذ أميرة من برج بتحرسه تنين مقابل ما يرجع له أرضه..."}
+];
+const REAL = {"تيتانيك":"السفينة بتغرق، جاك بيموت متجمد بالمحيط، وروز بتعيش حياتها كاملة وبتخلي القلادة بالبحر.","الأسد الملك":"سيمبا بيرجع، بيهزم سكار وبتاخده الضباع، وبيصير ملك وبيرفعوا ابنه فوق الصخرة.","هاري بوتر":"هاري بيمنع فولدمورت من سرقة حجر الفيلسوف، وبتفوز غريفندور بكأس البيوت.","سبايدرمان":"اللص كان هو اللي قتل عمه بن، وبيتعلم إن مع القوة الكبيرة مسؤولية كبيرة.","فروزن":"آنا بتضحي بنفسها لتنقذ أختها، وحب الأخوات بيذوّب الجليد وبيرجع الصيف.","ماتريكس":"نيو بياخد الحبة الحمرا وبيصير «المختار» وبيقدر يتحكم بالمحاكاة.","الأفنجرز: إند جيم":"توني ستارك بيضحي بحياته بطقطقة أصابع وبيفنّي ثانوس وجيشه.","توي ستوري":"وودي وباز بيلحقوا أندي بالسيارة وبيصيروا أصحاب.","البحث عن نيمو":"مارلن بيلاقي نيمو وبيتعلم يثق فيه وبيرجعوا سوا للبيت.","شريك":"شريك بيتجوز فيونا وبيرجعوا يعيشوا بالمستنقع بسعادة."};
+const SITUATIONS = [
+ "وقفتك أمك وإنت لابس بيجامة وبتحاول تهرب من الواجب بالعشاء 😅",
+ "ضغطت «إرسال» على رسالة غلط للمدير بدل صاحبك 😱",
+ "قلت لصاحبك «دقيقتين وجاي» وصار لك ساعة ونص",
+ "أول ما سكر الباب انتبهت إن المفتاح جوّا البيت 🔑",
+ "جيت تتفاخر قدام الناس بالسباحة وغرق شبشبك",
+ "قال لك صاحبك «أنا بدفع»، وبعدها طلع الحساب 300 دينار",
+ "الأستاذ ناداك بالحصة وإنت نايم وما سمعت شي",
+ "فتحت الثلاجة 7 مرات بنص ساعة وما في شي جديد",
+ "كل الناس وقفت للأغنية الوطنية وإنت كنت لسا بتاكل الشيبس 🥔",
+ "جربت تعمل قهوة عربية لأول مرة وطلعت زي الطين",
+ "فتحت الكاميرا الأمامية بالغلط قدام الجميع وإنت بتزمجر",
+ "أعلن المدرب رياضة الصبح الساعة 5، وإنت تأخرت للعاشرة",
+ "قال لك صاحبك: «عادي ما حدا بيشوف» وبعدها شافك كل العيلة",
+ "عدّيت يومك كله بتتجنب أول شخص بتعرفه بالسوق",
+ "الواي فاي وقع وإنت بنص مباراة أونلاين حاسمة 📶",
+ "أمك قالت: «شو هاد الصوت؟» بينما كنت تحاول تتسلل ليلاً للمطبخ",
+ "طلبت أكل «بدون حار» وجاك حار ينفخ الدخان من ودانك 🌶️",
+ "سمعت صاحبك بيحكي عليك وقال لك: «والله كنت بحكي عن حدا ثاني»"
+];
+const PITCHES = [['p','مظلة مثقوبة'],['p','حذاء بدون نعل'],['p','كرسي بثلاث أرجل'],['p','ساعة بتتأخر ساعة كاملة'],['p','غسالة صوتها زي الطيارة'],['p','شاحن موبايل ما بيشحن'],['p','مروحة صيف بتطلع هوا سخن'],
+ ['e','عذر لمديرك بعد ما نشرت ستوري على البحر وإنت بإجازة مرضية'],['e','عذر لأمك ليش الصحن مكسور وإنت لحالك بالبيت'],['e','عذر لصاحبك ليش نسيت عيد ميلاده'],['e','عذر لأستاذك ليش الواجب أكله الكلب (وما عندك كلب)'],['e','عذر لأهلك ليش وصلت الساعة 3 الفجر'],['e','عذر ليش وصلت متأخر ساعتين على العرس']];
+const CH = [
+ {n:"أكلات",w:"منسف مقلوبة فلافل حمص شاورما كنافة مسخن فتة ملوخية كبة مجدرة فتوش فول مناقيش بيتزا برغر".split(' ')},
+ {n:"تطبيقات",w:"واتساب انستغرام تيك_توك سناب يوتيوب فيسبوك تويتر نتفلكس سبوتيفاي أوبر كريم جوجل_ماب تيليجرام زوم بابجي لينكدان".split(' ')},
+ {n:"حيوانات",w:"أسد نمر فيل زرافة قرد دب ذئب حصان جمل تمساح دلفين نسر ثعلب بطريق كنغر ضبع".split(' ')},
+ {n:"دول",w:"الأردن مصر السعودية لبنان تركيا فرنسا اليابان البرازيل إيطاليا أمريكا ألمانيا المغرب الهند إسبانيا كندا الصين".split(' ')},
+ {n:"مهن",w:"دكتور مهندس معلم طيار شرطي طباخ محامي نجار سواق صحفي ممرض حلاق مزارع رسام مبرمج جزار".split(' ')}
+];
+const HOW = {
+ ending:"1️⃣ بنعرض لك بداية فيلم (أحياناً بدون اسمه!)<br>2️⃣ كل واحد بيكتب نهايته بسرية<br>3️⃣ بنخلط النهايات مع <b>النهاية الأصلية</b> كتمويه<br>4️⃣ صوّت للأحلى بدون أسماء (مش لنفسك)<br>🏆 100 نقطة عن كل صوت و+50 للأول",
+ gif:"1️⃣ بنعرض موقف مضحك<br>2️⃣ ابحث واختار GIF بيعبر عنك<br>3️⃣ التصويت مجهول لأحلى GIF<br>🏆 100 نقطة عن كل صوت و+50 للأول",
+ pitch:"1️⃣ منتج كارثي أو موقف محرج<br>2️⃣ اكتب جملة تسويقية مقنعة أو عذر عبقري<br>3️⃣ صوّت للأكثر إقناعاً أو ضحكاً بدون أسماء<br>🏆 100 نقطة عن كل صوت و+50 للأول",
+ cham:"1️⃣ الكل بيشوف جدول 16 كلمة والكلمة السرية بالأخضر، إلا <b>الحرباء 🦎</b> ما بيعرفها<br>2️⃣ كل واحد بيقول <b>كلمة وحدة</b> بصوت عالي تلمّح للسر<br>3️⃣ صوّتوا على الحرباء<br>🏆 انكشف: 100 لكل من صوّت عليه، نجا: 300 للحرباء"
+};
+const GAMES = {
+ ending:{n:"تغيير النهايات",ic:"🎬",d:"كمّل النهاية بطريقتك",wt:75,vt:45},
+ gif:{n:"ميمز وGIF",ic:"😂",d:"اختار GIF يناسب الموقف",wt:60,vt:40},
+ pitch:{n:"فضح الدعايات",ic:"📢",d:"سوّق منتج كارثي أو اعتذر بعذر",wt:60,vt:40},
+ cham:{n:"الحرباء",ic:"🦎",d:"مين فيكم ما بيعرف الكلمة؟",vt:40}
+};
 
-    // فحص رابط الدعوة التلقائي
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('room')) {
-        document.getElementById('joinCodeInput').value = urlParams.get('room');
+/* ====== أدوات ====== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash = s => [...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const safeUrl = u => /^https:\/\//.test(u) ? esc(u) : "";
+let room=null, me=localStorage.getItem('jb_pid')||'p_'+Math.random().toString(36).slice(2,11);
+localStorage.setItem('jb_pid',me);
+let data=null, offset=0, selGif=null, renderKey="", lock="", used={};
+onValue(ref(db,'.info/serverTimeOffset'),s=>offset=s.val()||0);
+const now = () => Date.now()+offset;
+window.tab=t=>{$('pNew').classList.toggle('hidden',t!=='new');$('pJoin').classList.toggle('hidden',t!=='join');$('tNew').classList.toggle('on',t==='new');$('tJoin').classList.toggle('on',t==='join')};
+$('playerName').value = localStorage.getItem('jb_name')||'';
+const q = new URLSearchParams(location.search).get('room');
+if(q){ $('joinCodeInput').value=q; tab('join'); $('inviteBanner').classList.remove('hidden'); $('inviteCode').textContent=q; }
+
+function show(id){['home','lobby','write','vote','results','cham'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden')}
+
+/* ====== الغرفة ====== */
+window.createRoom = async ()=>{
+  const name=$('playerName').value.trim(); if(!name) return alert('اكتب اسمك أولاً!');
+  localStorage.setItem('jb_name',name);
+  const code=String(Math.floor(1000+Math.random()*9000));
+  room=code;
+  await set(ref(db,`rooms/${code}`),{host:me,state:'lobby',round:0,game:'ending',players:{[me]:{name,score:0}}});
+  listen(code);
+};
+window.joinRoom = async ()=>{
+  const name=$('playerName').value.trim(), code=$('joinCodeInput').value.trim();
+  if(!name||code.length!==4) return alert('تأكد من الاسم وكود الغرفة (4 أرقام)!');
+  const s=await get(ref(db,`rooms/${code}`)); if(!s.exists()) return alert('الغرفة غير موجودة!');
+  localStorage.setItem('jb_name',name);
+  room=code;
+  await update(ref(db,`rooms/${code}/players/${me}`),{name,score:s.val().players?.[me]?.score||0});
+  listen(code);
+};
+window.copyInvite = ()=>{
+  const l=`${location.origin}${location.pathname}?room=${room}`;
+  navigator.clipboard?.writeText(l); alert('تم نسخ الرابط! ابعته للشباب بالواتساب 📲');
+};
+const R = p => ref(db,`rooms/${room}${p?'/'+p:''}`);
+window.pickGame = g=>{ if(data?.host===me && !GAMES[g].off) update(R(),{game:g}) };
+
+function newPrompt(g){
+  const pool = g==='ending'?ENDINGS:g==='gif'?SITUATIONS:PITCHES;
+  used[g]=used[g]||[];
+  if(used[g].length>=pool.length) used[g]=[];
+  let i; do{i=Math.floor(Math.random()*pool.length)}while(used[g].includes(i));
+  used[g].push(i);
+  if(g==='ending'){
+    const m=pool[i], hide=Math.random()<.3;
+    return {title:hide?'🎭 فيلم مجهول (خمّنه!)':'🎬 '+m.t,text:m.x+'\n\nكيف انتهت القصة؟',r:REAL[m.t]};
+  }
+  if(g==='pitch'){const [k,x]=pool[i];return {title:k==='p'?'📢 سوّق هالمنتج الكارثي!':'🤥 اعتذر بأحلى عذر!',text:x}}
+  return {title:'📸 الموقف:',text:pool[i]};
+}
+async function begin(round){
+  const g=data.game, G=GAMES[g];
+  if(g==='cham'){const t=CH[Math.floor(Math.random()*CH.length)],ids=Object.keys(data.players),rd=n=>Math.floor(Math.random()*n);await update(R(),{state:'cham',round,cham:{topic:t.n,words:t.w.map(w=>w.replace('_',' ')),s:rd(16),c:ids[rd(ids.length)]},answers:null,votes:null});return}
+  await update(R(),{state:'writing',round,prompt:newPrompt(g),deadline:now()+G.wt*1000,answers:null,votes:null});
+}
+window.startGame = ()=>begin(1);
+window.nextRound = ()=>begin((data.round||1)+1);
+window.backToLobby = ()=>update(R(),{state:'lobby',answers:null,votes:null});
+
+/* ====== الإرسال والتصويت ====== */
+window.submitAnswer = async ()=>{
+  let v;
+  if(data.game==='gif'){ v=selGif; if(!v) return alert('اختار GIF أولاً!'); }
+  else { v=$('endingInput').value.trim(); if(!v) return alert('اكتب نهاية!'); }
+  $('btnSend').classList.add('hidden'); $('sentMsg').classList.remove('hidden');
+  await set(R('answers/'+me),v);
+};
+window.castVote = async pid=>{
+  if(pid===me) return;
+  $('voteList').classList.add('hidden'); $('votedMsg').classList.remove('hidden');
+  await set(R('votes/'+me),pid);
+};
+
+/* ====== GIF ====== */
+window.searchGifs = async ()=>{
+  const t=$('gifQ').value.trim(); if(!t) return;
+  $('gifGrid').innerHTML='<p class="note" style="grid-column:1/-1">جاري البحث...</p>';
+  try{
+    let urls;
+    if(GIPHY_KEY){
+      const j=await (await fetch(`https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_KEY}&q=${encodeURIComponent(t)}&limit=21&rating=pg-13`)).json();
+      urls=j.data.map(g=>[g.images.fixed_height_small.url,g.images.fixed_height.url]);
+    }else{
+      const j=await (await fetch(`https://g.tenor.com/v1/search?q=${encodeURIComponent(t)}&key=${TENOR_KEY}&limit=21&contentfilter=medium&media_filter=minimal`)).json();
+      urls=j.results.map(r=>[r.media[0].tinygif.url,r.media[0].gif.url]);
     }
+    if(!urls.length) throw 0;
+    $('gifGrid').innerHTML=urls.map(([a,b])=>`<img src="${esc(a)}" data-full="${esc(b)}" loading="lazy">`).join('');
+    $('gifGrid').querySelectorAll('img').forEach(im=>im.onclick=()=>{
+      $('gifGrid').querySelectorAll('img').forEach(x=>x.classList.remove('sel'));
+      im.classList.add('sel'); selGif=im.dataset.full;
+    });
+  }catch(e){ $('gifGrid').innerHTML='<p class="note" style="grid-column:1/-1">ما لقينا نتائج، جرب كلمة ثانية 🤷</p>'; }
+};
 
-    function showScreen(id) {
-        ['screen-home', 'screen-lobby', 'screen-write', 'screen-vote', 'screen-results'].forEach(s => {
-            document.getElementById(s).classList.add('hidden');
-        });
-        document.getElementById(id).classList.remove('hidden');
+/* ====== منطق الهوست ====== */
+function tally(d){
+  const c={}; const a=d.answers||{};
+  Object.values(d.votes||{}).forEach(p=>{ if(a[p]) c[p]=(c[p]||0)+1 });
+  return c;
+}
+function chamRes(d){const cnt={};Object.values(d.votes||{}).forEach(p=>cnt[p]=(cnt[p]||0)+1);
+  const cc=cnt[d.cham.c]||0,mo=Math.max(0,...Object.keys(cnt).filter(p=>p!==d.cham.c).map(p=>cnt[p]));return {cnt,caught:cc>0&&cc>mo}}
+function chamHtml(d,P){const r=chamRes(d),ch=d.cham;
+  return `<div class="res top"><div class="h"><span>🦎 الحرباء كان: ${esc(P[ch.c]?.name||'؟')}</span></div>الكلمة السرية: <b>${esc(ch.words[ch.s])}</b><br>${r.caught?'انكشف! 🎉 كل من صوّت عليه +100':'نجا! 😎 الحرباء +300 نقطة'}</div>`+
+  Object.entries(P).map(([p,x])=>`<div class="res"><div class="h"><span>${esc(x.name)}</span><span>${r.cnt[p]||0} صوت</span></div></div>`).join('')}
+window.chamVote=()=>update(R(),{state:'voting',deadline:now()+GAMES.cham.vt*1000,votes:null});
+async function advance(to){
+  const key=`${data.round}-${to}`; if(lock===key) return; lock=key;
+  if(data.game==='cham'){const w=chamRes(data),up={state:'results'};
+    Object.keys(data.players).forEach(p=>{let g=0;if(w.caught){if(data.votes?.[p]===data.cham.c)g=100}else if(p===data.cham.c)g=300;up[`players/${p}/score`]=(data.players[p].score||0)+g});
+    await update(R(),up);return}
+  if(to==='voting' && Object.keys(data.answers||{}).length<2) to='results';
+  if(to==='voting'){ const u={state:'voting',deadline:now()+GAMES[data.game].vt*1000,votes:null}; if(data.game==='ending'&&data.prompt.r) u['answers/__real']=data.prompt.r; await update(R(),u); return; }
+  const c=tally(data), max=Math.max(0,...Object.keys(data.players).map(p=>c[p]||0)), up={state:'results'};
+  Object.keys(data.players).forEach(p=>{
+    const n=c[p]||0, bonus=(max>0&&n===max)?50:0;
+    up[`players/${p}/score`]=(data.players[p].score||0)+n*100+bonus;
+  });
+  await update(R(),up);
+}
+setInterval(()=>{
+  if(!data) return;
+  const left=Math.max(0,Math.ceil(((data.deadline||0)-now())/1000));
+  const tot=GAMES[data.game]?.[data.state==='voting'?'vt':'wt']||60;
+  const pre=data.state==='voting'?'v':'w';
+  if(data.state==='writing'||data.state==='voting'){
+    $(pre+'Num').textContent=`⏱️ ${left} ثانية`;
+    $(pre+'Bar').style.width=Math.min(100,left/tot*100)+'%';
+    $(pre+'Bar').style.background=left<=10?'#ef4444':'var(--ok)';
+    if(data.host===me && left===0) advance(data.state==='writing'?'voting':'results');
+  }
+},1000);
+
+/* ====== الاستماع والعرض ====== */
+function listen(code){
+  onValue(R(),snap=>{
+    const d=snap.val(); if(!d) return;
+    data=d;
+    const P=d.players||{}, ids=Object.keys(P), A=d.answers||{}, V=d.votes||{};
+    if(d.host===me){
+      if(d.state==='writing' && ids.length>=2 && ids.every(i=>A[i])) return advance('voting');
+      if(d.state==='voting' && ids.every(i=>V[i])) return advance('results');
     }
+    const G=GAMES[d.game]||GAMES.ending;
+    $('sub').textContent = d.state==='lobby'?'ألعاب الجمعة من تلفونك، أضحك واربح!':`${G.ic} ${G.n} — جولة ${d.round}`;
 
-    window.createRoom = async () => {
-        const name = document.getElementById('playerName').value.trim();
-        if (!name) return alert('اكتب اسمك أولاً!');
-        const code = Math.floor(1000 + Math.random() * 9000).toString();
-        isHost = true;
-        currentRoom = code;
-
-        await set(ref(db, `rooms/${code}`), {
-            host: playerId,
-            state: 'lobby',
-            round: 0,
-            players: {
-                [playerId]: { name, score: 0 }
-            }
-        });
-        listenToRoom(code);
-    };
-
-    window.joinRoom = async () => {
-        const name = document.getElementById('playerName').value.trim();
-        const code = document.getElementById('joinCodeInput').value.trim();
-        if (!name || code.length !== 4) return alert('تأكد من الاسم وكود الغرفة (4 أرقام)!');
-
-        const snap = await get(ref(db, `rooms/${code}`));
-        if (!snap.exists()) return alert('الغرفة غير موجودة!');
-
-        currentRoom = code;
-        isHost = (snap.val().host === playerId);
-        await update(ref(db, `rooms/${code}/players/${playerId}`), {
-            name,
-            score: snap.val().players?.[playerId]?.score || 0
-        });
-        listenToRoom(code);
-    };
-
-    window.copyInviteLink = () => {
-        const link = `${window.location.origin}${window.location.pathname}?room=${currentRoom}`;
-        navigator.clipboard.writeText(link);
-        alert('تم نسخ رابط الغرفة! ابعته للشباب على الواتساب.');
-    };
-
-    window.startGame = async () => {
-        const movie = MOVIES[Math.floor(Math.random() * MOVIES.length)];
-        await update(ref(db, `rooms/${currentRoom}`), {
-            state: 'writing',
-            round: 1,
-            movie,
-            answers: null,
-            votes: null
-        });
-    };
-
-    window.submitEnding = async () => {
-        const text = document.getElementById('endingInput').value.trim();
-        if (!text) return alert('اكتب نهاية للفيلم!');
-        document.getElementById('btnSubmitEnding').classList.add('hidden');
-        document.getElementById('submittedMsg').classList.remove('hidden');
-        await set(ref(db, `rooms/${currentRoom}/answers/${playerId}`), text);
-    };
-
-    window.castVote = async (targetPid) => {
-        if (targetPid === playerId) return alert('ما بصير تصوّت لنفسك!');
-        document.getElementById('votingList').classList.add('hidden');
-        document.getElementById('votedMsg').classList.remove('hidden');
-        await set(ref(db, `rooms/${currentRoom}/votes/${playerId}`), targetPid);
-    };
-
-    window.nextRound = async () => {
-        const movie = MOVIES[Math.floor(Math.random() * MOVIES.length)];
-        await update(ref(db, `rooms/${currentRoom}`), {
-            state: 'writing',
-            round: (roomDataCache.round || 1) + 1,
-            movie,
-            answers: null,
-            votes: null
-        });
-    };
-
-    function listenToRoom(code) {
-        onValue(ref(db, `rooms/${code}`), async (snapshot) => {
-            const data = snapshot.val();
-            if (!data) return;
-            roomDataCache = data;
-            isHost = (data.host === playerId);
-
-            const players = data.players || {};
-            const playerIds = Object.keys(players);
-            const answers = data.answers || {};
-            const votes = data.votes || {};
-
-            // منطق الانتقال التلقائي (يعمل عند الهوست)
-            if (isHost) {
-                if (data.state === 'writing' && Object.keys(answers).length >= playerIds.length && playerIds.length >= 2) {
-                    await update(ref(db, `rooms/${code}`), { state: 'voting' });
-                    return;
-                }
-                if (data.state === 'voting' && Object.keys(votes).length >= playerIds.length) {
-                    const updatedPlayers = { ...players };
-                    Object.values(votes).forEach(votedForPid => {
-                        if (updatedPlayers[votedForPid]) {
-                            updatedPlayers[votedForPid].score = (updatedPlayers[votedForPid].score || 0) + 100;
-                        }
-                    });
-                    await update(ref(db, `rooms/${code}`), {
-                        state: 'results',
-                        players: updatedPlayers
-                    });
-                    return;
-                }
-            }
-
-            // تحديث الواجهة حسب الحالة
-            if (data.state === 'lobby') {
-                showScreen('screen-lobby');
-                document.getElementById('displayRoomCode').innerText = code;
-                document.getElementById('playersList').innerHTML = playerIds.map(pid =>
-                    `<span class="player-chip">${players[pid].name} ${pid === data.host ? '👑' : ''}</span>`
-                ).join('');
-                if (isHost) {
-                    document.getElementById('btnStartGame').classList.remove('hidden');
-                    document.getElementById('waitingHostText').classList.add('hidden');
-                } else {
-                    document.getElementById('btnStartGame').classList.add('hidden');
-                    document.getElementById('waitingHostText').classList.remove('hidden');
-                }
-            }
-
-            if (data.state === 'writing') {
-                showScreen('screen-write');
-                document.getElementById('movieTitle').innerText = data.movie.title;
-                document.getElementById('moviePlot').innerText = data.movie.plot;
-                if (answers[playerId]) {
-                    document.getElementById('btnSubmitEnding').classList.add('hidden');
-                    document.getElementById('submittedMsg').classList.remove('hidden');
-                } else {
-                    document.getElementById('endingInput').value = '';
-                    document.getElementById('btnSubmitEnding').classList.remove('hidden');
-                    document.getElementById('submittedMsg').classList.add('hidden');
-                }
-            }
-
-            if (data.state === 'voting') {
-                showScreen('screen-vote');
-                if (votes[playerId]) {
-                    document.getElementById('votingList').classList.add('hidden');
-                    document.getElementById('votedMsg').classList.remove('hidden');
-                } else {
-                    document.getElementById('votingList').classList.remove('hidden');
-                    document.getElementById('votedMsg').classList.add('hidden');
-                    document.getElementById('votingList').innerHTML = Object.entries(answers)
-                        .filter(([pid]) => pid !== playerId)
-                        .map(([pid, ans]) => `<div class="vote-card" onclick="castVote('${pid}')">"${ans}"</div>`)
-                        .join('');
-                }
-            }
-
-            if (data.state === 'results') {
-                showScreen('screen-results');
-                document.getElementById('roundAnswers').innerHTML = Object.entries(answers).map(([pid, ans]) => {
-                    const voteCount = Object.values(votes).filter(v => v === pid).length;
-                    return `<div class="movie-box">
-                        <strong style="color: var(--primary);">${players[pid]?.name}</strong> (${voteCount} أصوات):
-                        <div style="margin-top:5px;">"${ans}"</div>
-                    </div>`;
-                }).join('');
-
-                const sorted = Object.values(players).sort((a, b) => b.score - a.score);
-                document.getElementById('scoreboard').innerHTML = sorted.map((p, i) =>
-                    `<div class="score-row"><span>${i === 0 ? '🥇' : '👤'} ${p.name}</span><strong>${p.score} نقطة</strong></div>`
-                ).join('');
-
-                if (isHost) document.getElementById('btnNextRound').classList.remove('hidden');
-            }
-        });
+    if(d.state==='lobby'){
+      show('lobby'); $('roomCode').textContent=code;
+      $('players').innerHTML=ids.map(i=>`<span class="chip">${esc(P[i].name)} ${i===d.host?'👑':''}</span>`).join('');
+      $('games').innerHTML=Object.entries(GAMES).map(([k,g])=>
+        `<div class="game ${k===d.game?'sel':''} ${g.off?'off':''}" onclick="pickGame('${k}')"><span class="ic">${g.ic}</span><b>${g.n}</b><small>${g.d}</small></div>`).join('');
+      $('howBox').innerHTML=`<span class="t">كيف تُلعب «${G.n}»؟</span>${HOW[d.game]}`;
+      const h=d.host===me;
+      $('btnStart').classList.toggle('hidden',!h||ids.length<2);
+      $('waitHost').classList.remove('hidden');
+      $('waitHost').textContent = h?(ids.length<2?'لازم لاعبين اثنين على الأقل 👥':'اختر اللعبة واضغط ابدأ'):'بانتظار صاحب الغرفة يختار ويبدأ...';
     }
+    if(d.state==='cham'){
+      show('cham'); const c=d.cham,isC=c.c===me;
+      $('chTop').textContent='الموضوع: '+c.topic;
+      $('chRole').innerHTML=isC?'🦎 إنت الحرباء! ما بتعرف الكلمة، قول كلمة ذكية وما تنكشف':`🤫 الكلمة السرية: <b>${esc(c.words[c.s])}</b>`;
+      $('chGrid').innerHTML=c.words.map((w,i)=>`<div class="cell ${!isC&&i===c.s?'g':''}">${esc(w)}</div>`).join('');
+      $('chOrder').textContent='ترتيب الكلام: '+[...ids].sort((a,b)=>hash(a+d.round)-hash(b+d.round)).map(i=>P[i].name).join(' ← ');
+      $('btnChVote').classList.toggle('hidden',d.host!==me);
+    }
+    if(d.state==='writing'){
+      show('write');
+      const k=`w${d.round}${d.game}`;
+      if(renderKey!==k){
+        renderKey=k; selGif=null;
+        $('pTitle').textContent=d.prompt.title; $('pText').innerHTML=esc(d.prompt.text).replace(/\n/g,'<br>');
+        $('boxEnding').classList.toggle('hidden',d.game==='gif');
+        $('boxGif').classList.toggle('hidden',d.game!=='gif');
+        $('endingInput').value=''; $('endingInput').placeholder=d.game==='pitch'?'اكتب جملتك التسويقية أو عذرك العبقري...':'كمّل النهاية بطريقتك (مضحكة أو صادمة)...'; $('gifGrid').innerHTML=''; $('gifQ').value='';
+      }
+      const sent=!!A[me];
+      $('btnSend').classList.toggle('hidden',sent); $('sentMsg').classList.toggle('hidden',!sent);
+    }
+    if(d.state==='voting'){
+      show('vote'); $('vTitle').textContent=d.game==='cham'?'مين الحرباء برأيك؟ 🦎':'صوّت للأحلى (بدون أسماء، وممنوع لنفسك) 🗳️';
+      const voted=!!V[me], k=`v${d.round}${voted}`;
+      $('votedMsg').classList.toggle('hidden',!voted); $('voteList').classList.toggle('hidden',voted);
+      if(renderKey!==k && !voted){
+        renderKey=k;
+        $('voteList').innerHTML=d.game==='cham'?Object.entries(P).filter(([p])=>p!==me).map(([p,x])=>`<div class="vote" onclick="castVote('${p}')">👤 ${esc(x.name)}</div>`).join(''):Object.entries(A).filter(([p])=>p!==me)
+          .sort((a,b)=>hash(a[0]+d.round)-hash(b[0]+d.round))
+          .map(([p,a],i)=>`<div class="vote" style="animation-delay:${i*.08}s" onclick="castVote('${p}')">${d.game==='gif'?`<img src="${safeUrl(a)}">`:esc(a)}</div>`).join('');
+      }
+    }
+    if(d.state==='results'){
+      show('results'); renderKey='';
+      const c=tally(d), max=Math.max(0,...Object.keys(P).map(p=>c[p]||0));
+      $('resList').innerHTML=d.game==='cham'?chamHtml(d,P):Object.entries(A).sort((a,b)=>(c[b[0]]||0)-(c[a[0]]||0)).map(([p,a],i)=>{
+        const n=c[p]||0, top=max>0&&n===max&&p!=='__real';
+        return `<div class="res ${top?'top':''}" style="animation-delay:${i*.15}s"><div class="h"><span>${top?'👑 ':''}${p==='__real'?'🎬 النهاية الأصلية':esc(P[p]?.name||'؟')}</span><span>${n} صوت${top?' (+50 🎁)':''}</span></div>${d.game==='gif'?`<img src="${safeUrl(a)}">`:esc(a)}</div>`;
+      }).join('')||'<p class="note">ما حدا جاوب هالجولة 😴</p>';
+      $('board').innerHTML=Object.values(P).sort((a,b)=>b.score-a.score).map((p,i)=>
+        `<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${esc(p.name)}</span><strong>${p.score} نقطة</strong></div>`).join('');
+      $('btnNext').classList.toggle('hidden',d.host!==me);
+      $('btnLobby').classList.toggle('hidden',d.host!==me);
+    }
+  });
+}
 </script>
 </body>
 </html>
