@@ -200,6 +200,14 @@ h1 b{background-size:200% 100%;animation:shine 4s linear infinite}@keyframes shi
 .avtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:6px}.avtabs button{width:auto;flex:none;padding:8px 12px;font-size:.8rem;margin:0}.avtabs button.on{background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#d97706);color:#0f172a}
 .avt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.avo{background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:6px 2px;text-align:center;cursor:pointer;transition:.15s}.avo.on{border-color:var(--p);box-shadow:0 0 14px rgba(245,158,11,.5);transform:translateY(-3px)}.avo small{display:block;font-size:.6rem;color:var(--muted);min-height:1.4em;line-height:1.2}
 .game .ord{position:absolute;top:6px;right:6px;background:var(--p);color:#0f172a;width:24px;height:24px;border-radius:50%;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #92400e}
+
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 25%,transparent 45%,var(--vg,transparent) 100%);transition:background 1.2s}
+body[data-g=cold]{--vg:rgba(70,0,0,.8);background:radial-gradient(ellipse at 50% -10%,#3a0a0a 0,transparent 55%),linear-gradient(160deg,#050308,#0b0710 60%,#12040a);background-attachment:fixed}
+body[data-g=cold] .card{border-color:rgba(239,68,68,.28)}
+body[data-g=reveal]{--vg:rgba(90,0,0,.7)}body[data-g=ending]{--vg:rgba(120,70,0,.45)}body[data-g=gif]{--vg:rgba(236,72,153,.3)}
+body[data-g=pitch]{--vg:rgba(6,182,212,.3)}body[data-g=cham]{--vg:rgba(16,185,129,.32)}body[data-g=secret]{--vg:rgba(124,58,237,.4)}
+body.panic::after{animation:panic .7s infinite}
+@keyframes panic{50%{background:radial-gradient(ellipse at 50% 25%,transparent 30%,rgba(239,68,68,.65) 100%)}}
 </style>
 </head>
 <body>
@@ -429,7 +437,7 @@ const CASES=[
  LL("ركن التصوير","📸","وسيم طلب من العريس خلع الجاكيت «للتصوير» 8:30.","بكاميرا وسيم صورة قريبة للساعة بلا سبب فني."),
  LL("المطبخ","🍳","أبو جميل غاب 9:00 لـ9:25 عند الباب الخلفي.","مكسرات ملتصقة بيد الباب الخلفي ولا أثر للساعة.")],
  c:3,w:"الخيط الأسود من حبل الكاميرا، وطلب خلع الجاكيت، والصورة القريبة للساعة كلها وسيم. سامر كان بالحلبة وأبو جميل بس خرج للتدخين، ورزان دخلت لسبب مفهوم."}];
-HOW.cold="1- اقرأ القضية وملفات المشتبهين الأربعة<br>2- عندك <b>5 حركات فقط</b> من أصل 14 دليل: استجوب أو فتّش<br>3- فيه أدلة تمويه، فركّب الصورة بذكاء<br>4- اتهم قبل ما ينتهي الوقت (150 ثانية): تطلع لك <b>بطاقة المشتبه</b> وتثبّت الاتهام<br>5- النقاط: 200 + 150 عن كل حركة لم تستخدمها + مكافأة السرعة<br>6- كشف سينمائي أمام الكل، وبطاقة لكل متهم، حتى لو بريء!";
+HOW.cold="1- اقرأ القضية وملفات المشتبهين الأربعة<br>2- عندك <b>5 حركات فقط</b> من أصل 14 دليل: استجوب أو فتّش<br>3- فيه أدلة تمويه، فركّب الصورة بذكاء<br>4- اتهم قبل ما ينتهي الوقت (60 ثانية، موسيقى رعب وإثارة بتتسارع مع الوقت): تطلع لك <b>بطاقة المشتبه</b> وتثبّت الاتهام<br>5- النقاط: 200 + 150 عن كل حركة لم تستخدمها + مكافأة السرعة<br>6- كشف سينمائي أمام الكل، وبطاقة لكل متهم، حتى لو بريء!";
 ENDINGS.push(
 {t:"باتمان",x:"ملياردير يتيم بيلبس قناع خفاش ليحمي مدينة غوثام، بس مهرج مجنون عنده خطة تحرق المدينة..."},
 {t:"المنتقمون",x:"لوكي بيفتح بوابة فوق نيويورك وجيش فضائي بينزل، وستة أبطال لازم يشتغلوا مع بعض..."},
@@ -458,7 +466,7 @@ const GAMES={
  cham:{n:"الحرباء",ic:"🦎",d:"مين فيكم ما بيعرف الكلمة؟",vt:25},
  secret:{n:"مين صاحب السر؟",ic:"🕵️",d:"خمّن مين صاحب القصة",wt:60,vt:30},
  cold:{n:"القضايا الباردة",ic:"🔍",d:"حقّق، فتّش، واتهم المجرم",vt:0}};
-const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=150;
+const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=60;
 Object.entries({ending:'online',gif:'online',pitch:'online',secret:'online',cold:'online',cham:'room'}).forEach(([k,c])=>GAMES[k].cat=c);
 const MIX={n:"اختر لي لحد 5 ألعاب",ic:"🎯",d:"النظام بيحدد التشكيلة لحاله"},MODES={rand:RAND,custom:{n:'تشكيلتك',ic:'🎯',d:''}};
 /* ====== أدوات ====== */
@@ -478,6 +486,59 @@ let mute=localStorage.getItem('jb_mute')==='1',AC;
 function tone(f,d,t=0,ty='sine',v=.15){if(mute)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),st=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,st);g.gain.exponentialRampToValueAtTime(.001,st+d);o.connect(g);g.connect(AC.destination);o.start(st);o.stop(st+d)}
 const SND={tap:()=>tone(520,.07),send:()=>{tone(520,.1);tone(780,.15,.09)},tick:()=>tone(900,.05,0,'square',.05),start:()=>[392,523,659].forEach((f,i)=>tone(f,.15,i*.1)),vote:()=>{tone(300,.12,0,'triangle');tone(450,.12,.1,'triangle')},alarm:()=>{tone(880,.15,0,'sawtooth',.08);tone(660,.15,.2,'sawtooth',.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.12,'triangle')),lose:()=>{tone(300,.25);tone(200,.4,.2)},drum:()=>tone(80,.25,0,'sine',.35)};
 function fx(n,v){try{SND[n]&&SND[n]()}catch(e){}if(v&&!mute&&navigator.vibrate)navigator.vibrate(v)}
+
+/* ====== موسيقى مختلفة لكل لعبة (مولّدة بالكود) ====== */
+let MG,MK=null,MN=0,MT=0,NB;
+const MF=n=>440*Math.pow(2,(n-69)/12),pick=a=>a[rnd(a.length)];
+function mn(f,t,d,ty='sine',v=.1,o={}){const g=AC.createGain(),os=AC.createOscillator();os.type=ty;os.frequency.setValueAtTime(f,t);
+ if(o.sl)os.frequency.exponentialRampToValueAtTime(o.sl,t+d);
+ if(o.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=o.vib;lg.gain.value=f*.02;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+d+.1)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0008,t+d);
+ let n=os;if(o.lp){const b=AC.createBiquadFilter();b.type='lowpass';b.frequency.value=o.lp;os.connect(b);n=b}
+ n.connect(g);g.connect(MG);os.start(t);os.stop(t+d+.05)}
+function nz(t,d,v,fq=4000,ty='highpass'){const b=NB||(NB=(()=>{const x=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),a=x.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;return x})()),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+ s.buffer=b;f.type=ty;f.frequency.value=fq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(MG);s.start(t);s.stop(t+d+.05)}
+const MS={
+ /* تحقيق: رعب + إثارة، نبض قلب بيتسارع كل ما قرب الوقت */
+ cold:{v:.95,d:()=>{const l=data&&data.cold?Math.max(0,COLD_T-(now()-data.cold.t0)/1000):COLD_T;return .64-.32*(1-l/COLD_T)},
+  f:(i,t,d)=>{mn(62,t,.2,'sine',.5,{sl:36});mn(56,t+.2,.18,'sine',.34,{sl:34});
+   if(i%12===0){mn(41.2,t,d*12,'sawtooth',.05,{lp:160,a:2.5});mn(43.65,t,d*12,'sawtooth',.045,{lp:150,a:3});nz(t,d*10,.05,300,'lowpass')}
+   if(i%9===4)mn(MF(pick([84,85,90,91])),t,1.8,'sine',.03,{vib:5.5,sl:MF(80)});
+   if(i%16===10){nz(t,.9,.09,2500);mn(MF(38),t,.8,'sawtooth',.06,{lp:300,sl:30})}
+   if(i&1)nz(t+d/2,.03,.05,7000)}},
+ /* نهايات أفلام: سينمائي ملحمي */
+ ending:{v:.85,d:()=>.5,f:(i,t,d)=>{const C=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]][(i>>3)&3],k=i&7;
+  if(!k){C.forEach(n=>mn(MF(n),t,d*8,'triangle',.05,{a:1.2,lp:900}));mn(MF(C[0]-24),t,d*8,'sine',.16,{a:.4});mn(75,t,.5,'sine',.5,{sl:38})}
+  mn(MF(C[k%3]+12+(k>5?12:0)),t,d*1.6,'triangle',.07,{lp:2500});if(k===4)nz(t,.25,.1,1800,'bandpass')}},
+ /* ميمز: مرح وقفز */
+ gif:{v:.8,d:()=>.19,f:(i,t,d)=>{const B=[48,48,55,48,53,53,55,43][(i>>1)&7],P=[60,62,64,67,69,72];
+  if(!(i&1))mn(MF(B-12),t,d*1.6,'square',.07,{lp:500});if(!(i&3))mn(70,t,.18,'sine',.5,{sl:40});
+  if(i&1)nz(t,.04,.07,8000);if(rnd(10)<7)mn(MF(pick(P)+(rnd(4)?0:12)),t,d*.9,'triangle',.11,{lp:3000})}},
+ /* دعايات: جنقل إعلاني لامع */
+ pitch:{v:.8,d:()=>.2,f:(i,t,d)=>{const R=[48,45,53,55][(i>>3)&3],k=i&7;
+  mn(MF(R-12),t,d*.9,'sawtooth',.06,{lp:400});mn(MF(R+12+[0,4,7,12,7,4,7,12][k]),t,d*.8,'sawtooth',.045,{lp:2200});
+  if(k%4===0)mn(75,t,.2,'sine',.5,{sl:42});if(k%4===2)nz(t,.08,.09,2000,'bandpass')}},
+ /* حرباء: تسلل بنقر خفيف */
+ cham:{v:.85,d:()=>.27,f:(i,t,d)=>{const S=[0,null,3,null,5,6,5,null,3,null,0,null,-2,null,0,null][i&15];
+  if(S!=null)mn(MF(57+S),t,.09,'triangle',.16,{lp:1800});
+  if(!(i&7))mn(MF(33),t,d*7,'sine',.14,{a:.5});if(i%13===6)nz(t,.5,.04,5000)}},
+ /* مين صاحب السر: غموض وأجراس */
+ secret:{v:.8,d:()=>.6,f:(i,t,d)=>{if(!(i&7)){mn(MF(38),t,d*8,'sine',.2,{a:1.5});mn(MF(45),t,d*8,'sine',.1,{a:2})}
+  if(rnd(10)<5)mn(MF(pick([74,77,81,84,86])),t,2.2,'sine',.07);if(i%6===3)mn(MF(pick([62,65])),t,d*2,'triangle',.05,{lp:900,vib:4})}},
+ /* لوبي ونتائج: هادئة ومبهجة */
+ lobby:{v:.6,d:()=>.3,f:(i,t,d)=>{const R=[48,43,45,41][(i>>3)&3],A=[0,4,7,11,12,11,7,4][i&7];
+  mn(MF(R+12+A),t,d*1.8,'triangle',.08,{lp:2400});if(!(i&7))mn(MF(R-12),t,d*8,'sine',.12,{a:.2});if(!(i&3))nz(t,.03,.05,9000)}},
+ /* كشف المجرم: طبل متصاعد */
+ reveal:{v:.9,d:()=>.12,f:(i,t,d)=>{nz(t,.1,.08+Math.min(.12,i*.002),1200,'bandpass');if(!(i&7))mn(75,t,.3,'sine',.55,{sl:38});if(!(i&15))mn(MF(36),t,1.9,'sawtooth',.07,{lp:250,a:.5})}}};
+window.musicSet=k=>{if(k===MK)return;MK=k;MN=0;MT=0;document.body.classList.remove('panic');document.body.dataset.g=k;
+ if(MG&&AC){const o=MG;o.gain.setTargetAtTime(0,AC.currentTime,.2);setTimeout(()=>{try{o.disconnect()}catch(e){}},1500)}MG=null};
+setInterval(()=>{try{if(!AC||AC.state!=='running'||!MS[MK])return;
+ if(mute){if(MG){MG.gain.setTargetAtTime(0,AC.currentTime,.1);MG=null}return}
+ if(!MG){MG=AC.createGain();MG.gain.value=.5*MS[MK].v;MG.connect(AC.destination)}
+ if(MT<AC.currentTime)MT=AC.currentTime+.05;
+ while(MT<AC.currentTime+.35){const S=MS[MK],d=S.d();S.f(MN++,MT,d);MT+=d}}catch(e){}},100);
+document.addEventListener('pointerdown',()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}},{passive:true});
+musicSet('lobby');
 window.toggleMute=()=>{mute=!mute;localStorage.setItem('jb_mute',mute?'1':'0');$('muteBtn').textContent=mute?'🔇':'🔊';fx('tap')};
 $('muteBtn').textContent=mute?'🔇':'🔊';
 document.addEventListener('click',e=>{if(e.target.closest('button:not(#muteBtn),.vote,.game,.gifs img'))fx('tap',8)});
@@ -493,7 +554,7 @@ function av(a,s=48){a=a||[1,1,0,0,0];
  S=SKN[sk],H=HC[hc],T=SH[o<6?o:(sk+hc)%6],u='a'+(++avN),SL=mix(S,255,.4),SD=mix(S,0,.26),SX=mix(S,0,.5),HL=mix(H,255,.5),HD=mix(H,0,.5),
  LP=sk>3?'#7a3236':'#c4585f',EY=['#3b2a1c','#2b6a4f','#2f5d8a','#6b4a2a'][(sk+hc)%4],
  FACE=['M23 46Q23 20 50 19Q77 20 77 46Q77 62 66 72Q58 81 50 81Q42 81 34 72Q23 62 23 46Z','M22 48Q22 20 50 19Q78 20 78 48Q78 68 64 77Q56 83 50 83Q44 83 36 77Q22 68 22 48Z','M24 44Q24 20 50 19Q76 20 76 44L75 60Q72 74 62 79Q55 82 50 82Q45 82 38 79Q28 74 25 60Z'][(hr+sk)%3],
- F=`fill="url(#${u}h)"`,P=(d,x='')=>`<path d="${d}" ${F} ${x}/>`,
+ F=`fill="url(#${u}h)"`,P=(d,x='')=>`<path d="${d}" ${F} ${x}/><path d="${d}" fill="url(#${u}q)" opacity=".4"/>`,
  hl=d=>`<path d="${d}" stroke="${HL}" stroke-opacity=".55" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
  sd=d=>`<path d="${d}" stroke="${HD}" stroke-opacity=".5" stroke-width=".9" fill="none" stroke-linecap="round"/>`,
  C=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" ${F}/>`).join(''),hood=hr===11,shem=hr===12;
@@ -514,16 +575,17 @@ function av(a,s=48){a=a||[1,1,0,0,0];
  :`<path d="${sh}" fill="url(#${u}t)"/><path d="M34 79Q50 92 66 79" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>`;
  const neck=`<path d="M40 60L40 80Q50 89 60 80L60 60Z" fill="url(#${u}n)"/><ellipse cx="50" cy="77" rx="13" ry="4.5" fill="#000" opacity=".22"/>`,
  ears=hood?'':`<ellipse cx="22.5" cy="52" rx="4.5" ry="7" fill="${S}"/><ellipse cx="22.5" cy="52" rx="2" ry="4" fill="${SD}" opacity=".6"/><ellipse cx="77.5" cy="52" rx="4.5" ry="7" fill="${S}"/><ellipse cx="77.5" cy="52" rx="2" ry="4" fill="${SD}" opacity=".6"/>`,
- face=`<path d="${FACE}" fill="url(#${u}f)"/><path d="${FACE}" fill="url(#${u}k)"/><path d="${FACE}" fill="url(#${u}l)"/><circle cx="31" cy="62" r="6" fill="#e11d48" opacity=".13"/><circle cx="69" cy="62" r="6" fill="#e11d48" opacity=".13"/><ellipse cx="44" cy="31" rx="10" ry="5" fill="#fff" opacity=".14"/>`+((hr&&!hood&&!shem)?`<path d="M24 40Q50 24 76 40Q50 34 24 40Z" fill="#000" opacity=".14"/>`:'');
+ face=`<path d="${FACE}" fill="url(#${u}f)"/><path d="${FACE}" fill="url(#${u}k)"/><path d="${FACE}" fill="url(#${u}l)"/><circle cx="31" cy="62" r="6" fill="#e11d48" opacity=".13"/><circle cx="69" cy="62" r="6" fill="#e11d48" opacity=".13"/><ellipse cx="44" cy="31" rx="10" ry="5" fill="#fff" opacity=".14"/><ellipse cx="38" cy="55" rx="7" ry="2.6" fill="${SX}" opacity=".14"/><ellipse cx="62" cy="55" rx="7" ry="2.6" fill="${SX}" opacity=".14"/><ellipse cx="33" cy="60" rx="6" ry="4" fill="#fff" opacity=".08"/><ellipse cx="67" cy="60" rx="6" ry="4" fill="#fff" opacity=".08"/><path d="M30 70Q50 90 70 70Q70 80 50 84Q30 80 30 70Z" fill="${SX}" opacity=".07"/>${s>=56?`<path d="${FACE}" fill="#000" filter="url(#${u}s)" opacity=".22"/>`:''}`+((hr&&!hood&&!shem)?`<path d="M24 40Q50 24 76 40Q50 34 24 40Z" fill="#000" opacity=".14"/>`:'');
  const bdb=['',`<path d="M24 52Q25 78 50 82Q75 78 76 52Q72 70 50 73Q28 70 24 52Z" fill="${H}" opacity=".35"/><path d="M38 66Q50 62 62 66Q60 76 50 80Q40 76 38 66Z" fill="${H}" opacity=".22"/>`,
   P('M42 73Q50 70 58 73Q61 88 50 91Q39 88 42 73Z')+sd('M46 76L46 87M50 75V89M54 76L54 87'),
   P('M23.5 50Q22 82 50 88Q78 82 76.5 50Q72 66 63 66Q50 61 37 66Q28 66 23.5 50Z')+hl('M30 74Q50 84 70 74')+sd('M28 62Q30 78 40 84M72 62Q70 78 60 84M44 80L44 86M56 80L56 86'),
   P('M22 48Q17 94 50 106Q83 94 78 48Q72 66 63 66Q50 61 37 66Q28 66 22 48Z')+hl('M32 78Q50 92 68 78')+sd('M26 62Q26 86 44 98M74 62Q74 86 56 98M40 82L40 96M50 86V102M60 82L60 96'),
   '','',P('M42 73Q50 70 58 73Q61 86 50 89Q39 86 42 73Z'),P('M23.5 52Q24 80 50 85Q76 80 76.5 52Q75 76 50 79Q25 76 23.5 52Z')][bd]||'';
- let ey='';[38,62].forEach(x=>{ey+=`<ellipse cx="${x}" cy="48.5" rx="8" ry="5" fill="${SX}" opacity=".16"/><ellipse cx="${x}" cy="49" rx="5.8" ry="3.7" fill="#f8f8f6"/><circle cx="${x}" cy="49" r="3.1" fill="url(#${u}i)"/><circle cx="${x}" cy="49" r="1.3" fill="#000"/><circle cx="${x+1.1}" cy="48" r=".9" fill="#fff"/><path d="M${x-5.9} 49Q${x} 43 ${x+5.9} 49" stroke="#2a1a10" stroke-width="1.8" fill="none"/><path d="M${x-5} 50.5Q${x} 53.5 ${x+5} 50.5" stroke="${SD}" stroke-width=".8" fill="none" opacity=".7"/>`});
- ey+=`<path d="M30 42Q37 36 46 40L46 41.6Q38 38.8 30 44Z M70 42Q63 36 54 40L54 41.6Q62 38.8 70 44Z" fill="${HD}"/>`;
+ let ey='';[38,62].forEach(x=>{const m=x<50?1:-1,E=`M${x-6.4} 49.5Q${x} 43.4 ${x+6.4} 49.5Q${x} 54.2 ${x-6.4} 49.5Z`;
+  ey+=`<ellipse cx="${x}" cy="48.6" rx="9" ry="5.8" fill="${SX}" opacity=".2"/><clipPath id="${u}e${m}"><path d="${E}"/></clipPath><path d="${E}" fill="#f3efe9"/><g clip-path="url(#${u}e${m})"><circle cx="${x}" cy="49.2" r="3.5" fill="url(#${u}i)"/><circle cx="${x}" cy="49.2" r="3.5" fill="none" stroke="#000" stroke-opacity=".45" stroke-width=".7"/><circle cx="${x}" cy="49.2" r="1.35" fill="#050505"/><circle cx="${x+1.2}" cy="48" r=".85" fill="#fff"/><circle cx="${x-1}" cy="50.4" r=".4" fill="#fff" opacity=".6"/><path d="M${x-7} 45.5Q${x} 42.5 ${x+7} 45.5L${x+7} 49Q${x} 46 ${x-7} 49Z" fill="#000" opacity=".28"/></g><path d="M${x-6.6} 49.6Q${x} 42.6 ${x+6.6} 49.6" stroke="#1d120b" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M${x-5.6} 45.2Q${x} 41.6 ${x+5.6} 45.2" stroke="${SD}" stroke-width=".7" fill="none" opacity=".8"/><path d="M${x-5} 51Q${x} 54.2 ${x+5} 51" stroke="${SD}" stroke-width=".7" fill="none" opacity=".6"/><circle cx="${x+m*5.8}" cy="49.8" r=".9" fill="#e8a39a" opacity=".8"/>`});
+ ey+=`<path d="M29.5 41.5Q36 35.5 46 39.5L45.8 41.4Q37.5 38.6 30.5 43.6Z M70.5 41.5Q64 35.5 54 39.5L54.2 41.4Q62.5 38.6 69.5 43.6Z" fill="${HD}"/><path d="M31 41Q37 37.4 45 39.6M69 41Q63 37.4 55 39.6" stroke="${H}" stroke-width="1" fill="none" stroke-dasharray="1.2 .7" opacity=".7"/>`;
  const nose=`<path d="M50 48Q47.5 58 44.5 63Q50 67 55.5 63Q52.5 58 50 48" fill="none" stroke="${SD}" stroke-width="1.4" stroke-linecap="round" opacity=".85"/><path d="M53.5 51Q56.5 58 55.5 63" stroke="${SX}" stroke-width="2" fill="none" opacity=".25"/><ellipse cx="50" cy="60" rx="1.8" ry="3.6" fill="#fff" opacity=".18"/><ellipse cx="47.2" cy="64" rx="1.4" ry=".8" fill="${SX}" opacity=".6"/><ellipse cx="52.8" cy="64" rx="1.4" ry=".8" fill="${SX}" opacity=".6"/>`,
- mouth=`<path d="M41.5 70Q50 79 58.5 70Q50 73.5 41.5 70Z" fill="#fff"/><path d="M41 69.5Q50 78.5 59 69.5" stroke="${LP}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M44 77Q50 80 56 77" stroke="${SD}" stroke-width="1" fill="none" opacity=".5"/>`;
+ mouth=`<path d="M41 70.2Q45.5 67.4 50 68.8Q54.5 67.4 59 70.2Q50 72.4 41 70.2Z" fill="${mix(LP,0,.15)}"/><path d="M41 70.2Q50 72.6 59 70.2Q55 79 50 79Q45 79 41 70.2Z" fill="${LP}"/><path d="M42.5 70.6Q50 73 57.5 70.6" stroke="#3a1414" stroke-opacity=".7" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M45 75Q50 77.4 55 75" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M40 69.4Q39.2 70.2 40 71.2M60 69.4Q60.8 70.2 60 71.2" stroke="${SD}" stroke-width=".8" fill="none"/><path d="M46.5 66Q50 67.2 53.5 66" stroke="${SD}" stroke-width=".8" fill="none" opacity=".5"/><path d="M44 81Q50 83 56 81" stroke="${SD}" stroke-width="1" fill="none" opacity=".35"/>`;
  const M5='<path d="M50 65Q42 60 34 64Q30 67 33 72Q38 66 44 67Q48 68 50 67Q52 68 56 67Q62 66 67 72Q70 67 66 64Q58 60 50 65Z" '+F+'/>',
  M6='<path d="M50 65Q40 61 31 66Q24 68 26 62Q28 71 36 69Q44 67 50 68Q56 67 64 69Q72 71 74 62Q76 68 69 66Q60 61 50 65Z" '+F+'/>',
  mu=['','','',M5,M5,M5,M6,M5,`<path d="M38 67Q50 62 62 67" stroke="${H}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`][bd];
@@ -552,8 +614,8 @@ function av(a,s=48){a=a||[1,1,0,0,0];
   `<path d="M60 50L68 66" stroke="#9f3a3a" stroke-width="1.8" stroke-linecap="round"/><path d="M62 54L65 52M64 58L67 56M66 62L69 60" stroke="#e5e7eb" stroke-width="1.2"/>`,
   `<circle cx="50" cy="62" r="6" fill="url(#${u}r)"/><circle cx="48" cy="60" r="1.6" fill="#fff" opacity=".7"/>`,
   `<g stroke="#f8fafc" stroke-width="2.4"><rect x="26" y="43" width="21" height="14" rx="3" fill="#ef4444" fill-opacity=".55"/><rect x="53" y="43" width="21" height="14" rx="3" fill="#22d3ee" fill-opacity=".55"/></g><path d="M47 47H53M26 46L21 44M74 46L79 44" stroke="#f8fafc" stroke-width="2.4"/>`][ac]||'';
- const defs=`<defs><radialGradient id="${u}b" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#6a7fb8"/><stop offset="1" stop-color="#111a30"/></radialGradient><radialGradient id="${u}f" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${SL}"/><stop offset=".5" stop-color="${S}"/><stop offset="1" stop-color="${SD}"/></radialGradient><linearGradient id="${u}h" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${HL}"/><stop offset=".45" stop-color="${H}"/><stop offset="1" stop-color="${HD}"/></linearGradient><linearGradient id="${u}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(T,255,.25)}"/><stop offset="1" stop-color="${mix(T,0,.4)}"/></linearGradient><linearGradient id="${u}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SX}"/><stop offset="1" stop-color="${S}"/></linearGradient><linearGradient id="${u}k" x1="0" y1=".5" x2="0" y2="1"><stop offset="0" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".45"/></linearGradient><linearGradient id="${u}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SX}" stop-opacity=".4"/><stop offset=".22" stop-color="${SX}" stop-opacity="0"/><stop offset=".78" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".4"/></linearGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".35"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset="1" stop-color="#0d0d14"/></linearGradient><radialGradient id="${u}r" cx=".35" cy=".3"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><radialGradient id="${u}i" cx=".4" cy=".35"><stop offset="0" stop-color="${mix(EY,255,.45)}"/><stop offset="1" stop-color="${EY}"/></radialGradient><pattern id="${u}p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 0H6M0 0V6" stroke="#dc2626" stroke-width="1.6"/></pattern><clipPath id="${u}c"><path d="M0 -30H100V50A50 50 0 0 1 0 50Z"/></clipPath></defs>`;
- return `<svg viewBox="0 -12 100 112" width="${s}" height="${s}" style="flex:none;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))">${defs}<circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><g clip-path="url(#${u}c)">${back}${body}${neck}${ears}${face}${bdb}${ey}${nose}${mouth}${mu}${front}${acc}</g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/><ellipse cx="32" cy="12" rx="22" ry="9" fill="#fff" opacity=".08" transform="rotate(-25 32 12)"/></svg>`}
+ const defs=`<defs><radialGradient id="${u}b" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#6a7fb8"/><stop offset="1" stop-color="#111a30"/></radialGradient><radialGradient id="${u}f" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${SL}"/><stop offset=".5" stop-color="${S}"/><stop offset="1" stop-color="${SD}"/></radialGradient><linearGradient id="${u}h" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${HL}"/><stop offset=".45" stop-color="${H}"/><stop offset="1" stop-color="${HD}"/></linearGradient><linearGradient id="${u}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(T,255,.25)}"/><stop offset="1" stop-color="${mix(T,0,.4)}"/></linearGradient><linearGradient id="${u}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SX}"/><stop offset="1" stop-color="${S}"/></linearGradient><linearGradient id="${u}k" x1="0" y1=".5" x2="0" y2="1"><stop offset="0" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".45"/></linearGradient><linearGradient id="${u}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SX}" stop-opacity=".4"/><stop offset=".22" stop-color="${SX}" stop-opacity="0"/><stop offset=".78" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".4"/></linearGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".35"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset="1" stop-color="#0d0d14"/></linearGradient><radialGradient id="${u}r" cx=".35" cy=".3"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><radialGradient id="${u}i" cx=".4" cy=".35"><stop offset="0" stop-color="${mix(EY,255,.45)}"/><stop offset="1" stop-color="${EY}"/></radialGradient><pattern id="${u}p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 0H6M0 0V6" stroke="#dc2626" stroke-width="1.6"/></pattern><filter id="${u}s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="${sk+hr+2}"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .3 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><pattern id="${u}q" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><path d="M0 0V4" stroke="${HD}" stroke-width=".7" opacity=".55"/><path d="M2 0V4" stroke="${HL}" stroke-width=".4" opacity=".35"/></pattern><clipPath id="${u}c"><path d="M0 -30H100V50A50 50 0 0 1 0 50Z"/></clipPath></defs>`;
+ return `<svg viewBox="0 -12 100 112" width="${s}" height="${s}" style="flex:none;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))">${defs}<circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><g clip-path="url(#${u}c)">${back}${body}<path d="M18 104Q24 90 32 84M82 104Q76 90 68 84M50 98V105" stroke="#000" stroke-opacity=".16" stroke-width="1.4" fill="none" stroke-linecap="round"/>${neck}${ears}${face}${bdb}${ey}${nose}${mouth}${mu}${front}${acc}</g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/><ellipse cx="32" cy="12" rx="22" ry="9" fill="#fff" opacity=".08" transform="rotate(-25 32 12)"/></svg>`}
 let AV,AVT=0;try{AV=JSON.parse(localStorage.getItem('jb_av'))}catch(e){}
 if(!Array.isArray(AV)||AV.length!==6)AV=AN.map(n=>Math.floor(Math.random()*n));AV=AV.map((v,i)=>(v|0)%AN[i]);
 function avEd(){try{localStorage.setItem('jb_av',JSON.stringify(AV))}catch(e){}
@@ -638,7 +700,7 @@ window.quiz=i=>act('s',i);window.srch=i=>act('l',i);
 window.acc=async i=>{
   const c=CASES[data.cold.i],el=(now()-data.cold.t0)/1000;if(data.answers?.[me]||el>=COLD_T)return;
   if(!await dossier(i))return;
-  fx('drum',[80]);await set(R('answers/'+me),{s:i,u:cs.used,p:200+(5-cs.used)*150+Math.round(Math.max(0,COLD_T-el)*2)})};
+  fx('drum',[80]);await set(R('answers/'+me),{s:i,u:cs.used,p:200+(5-cs.used)*150+Math.round(Math.max(0,COLD_T-el)*4)})};
 function coldHtml_old(d,P){const c=CASES[d.cold.i],A=d.answers||{};
   return `<div class="res top"><div class="h"><span>${av(c.s[c.c].av,40)} المجرم: ${c.s[c.c].n}</span></div>${c.w}</div>`+Object.entries(P).map(([p,x])=>{const a=A[p],ok=a&&a.s===c.c;
     return `<div class="res"><div class="h"><span>${a?(ok?'صح':'خطأ'):'...'} ${esc(x.name)}</span><span>${a?c.s[a.s].n+(ok?' (+'+a.p+')':' (0)'):'لم يتهم'}</span></div></div>`}).join('')}
@@ -652,12 +714,12 @@ function live(){
   if(!data)return;const P=data.players||{},A=data.answers||{};
   if(data.state==='cold'){
     const el=(now()-data.cold.t0)/1000,left=Math.max(0,COLD_T-el),sec=Math.ceil(left);
-    $('cTime').textContent=' '+sec+' ث';$('cBar').style.width=left/COLD_T*100+'%';$('cBar').style.background=left<=20?'#ef4444':'var(--ok)';
+    $('cTime').textContent=' '+sec+' ث';$('cBar').style.width=left/COLD_T*100+'%';document.body.classList.toggle('panic',left<=10&&left>0&&!A[me]);$('cBar').style.background=left<=15?'#ef4444':'var(--ok)';
     if(sec<=5&&sec>0&&sec!==lastSec&&!A[me])fx('tick');lastSec=sec;
     if(left<=0&&!cs.over){cs.over=1;coldRender()}
     if(data.host===me&&left<=0)advance('reveal')}
   if(data.state==='reveal'){
-    const e=(now()-data.revealAt)/1000,c=CASES[data.cold.i],ph=e<2?0:e<5?1:e<8?2:3,num=Math.ceil(8-e),k=ph===2?'c'+num:ph;
+    const e=(now()-data.revealAt)/1000,c=CASES[data.cold.i],ph=e<2?0:e<5?1:e<8?2:3,num=Math.ceil(8-e),k=ph===2?'c'+num:ph;musicSet(ph===3?'lobby':'reveal');
     if(rvKey!==k){rvKey=k;const box=$('screen-reveal');box.dataset.ph=ph;let h='';
       if(ph===0){fx('alarm',[300]);h='<div class="rvt">🔒</div><h2>انتهى وقت التحقيق...<br>جاري مطابقة البصمات...</h2>'}
       if(ph===1){fx('tap');h='<h3> اتهامات المحققين</h3>'+Object.entries(P).map(([p,x])=>`<div class="res">${esc(x.name)} اتهم: <b>${A[p]?c.s[A[p].s].n:'ولا أحد '}</b></div>`).join('')}
@@ -716,7 +778,7 @@ function listen(code){localStorage.setItem('jb_room',code);
       if(st==='writing'&&ids.every(i=>A[i]))return advance('voting');
       if(st==='voting'&&(d.game==='secret'?ids.filter(i=>i!==d.target):ids).every(i=>V[i]))return advance('results');
       if(st==='cold'&&ids.every(i=>A[i]))return advance('reveal')}
-    const G=GAMES[d.game]||GAMES.ending;
+    const G=GAMES[d.game]||GAMES.ending;musicSet(st==='lobby'||st==='results'?'lobby':st==='reveal'?((now()-d.revealAt)>8000?'lobby':'reveal'):st==='cold'?'cold':d.game);
     const k2=st+'|'+d.rd+'|'+d.game+'|'+(d.sc||0);if(k2!==lastSK){lastSK=k2;seen={};stateFx(d,P);if(['writing','cham','cold'].includes(st))intro(G,d.rd,N)}
     Object.keys(A).forEach(k=>{if(!seen[k]){seen[k]=1;if(st==='cold'&&k!==me)toast(' '+(P[k]?.name||'؟')+' ثبّت اتهامه!')}});
     $('sub').textContent=st==='lobby'?'ألعاب الجمعة من تلفونك، أضحك واربح!':`${G.ic} ${G.n} — جولة ${d.rd}/${N}`;
