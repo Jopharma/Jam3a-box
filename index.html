@@ -323,8 +323,10 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const AUTHMSG='تعذّر تسجيل الدخول المجهول. تأكد من الإنترنت، وتأكد أن Anonymous مفعّل في Firebase > Authentication، ثم حدّث الصفحة.';
 /* هوية آمنة: Anonymous Auth (فعّلها من Firebase > Authentication > Sign-in method) */
-try{const au=getAuth(app);await signInAnonymously(au);window.__uid=au.currentUser.uid}catch(e){console.warn('Anonymous auth غير مفعّل',e)}
+{const au=getAuth(app);for(let i=0;i<3&&!window.__uid;i++){try{await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),5000))]);window.__uid=au.currentUser.uid}catch(e){console.warn('auth try',i+1,e);await new Promise(r=>setTimeout(r,2000))}}
+ if(!window.__uid){window.__authFail=1;setTimeout(()=>alert(AUTHMSG),600)}}
 /* كود غرفة غير مكرر */
 const freeCode=async()=>{for(let i=0;i<20;i++){const c=String(Math.floor(1000+Math.random()*9000));if(!(await get(ref(db,'rooms/'+c))).exists())return c}throw new Error('no code')};
 const MSY={arab:{n:'#8b6b43',r:'6px',bg:'repeating-linear-gradient(45deg,#2a1d0e,#2a1d0e 9px,#3a2a14 9px,#3a2a14 18px)',c:''},jor:{n:'#5b7b5b',r:'22px 6px 22px 6px',bg:'linear-gradient(160deg,#431407,#7c2d12 55%,#365314)',c:''},fan:{n:'#312e81',r:'4px',bg:'radial-gradient(circle at 50% 30%,#1e1b4b,#020617)',c:'clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);'}};
@@ -647,11 +649,11 @@ avEd();$('playerName').addEventListener('input',()=>{$('avNm').innerHTML=NP({nam
 $('homeGames').innerHTML=Object.entries(GAMES).map(([k,g])=>`<details><summary>${g.ic} ${g.n}<small>${g.d}</small></summary><p>${HOW[k]}</p></details>`).join('');
 
 /* ====== الغرفة ====== */
-window.createRoom=async()=>{
+window.createRoom=async()=>{if(window.__authFail)return alert(AUTHMSG);
   const name=$('playerName').value.trim();if(!name)return alert('اكتب اسمك أولاً!');
   localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
   await set(ref(db,`rooms/${code}`),{host:me,state:'lobby',rd:0,mode:'rand',n:5,game:'ending',players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',x:XT()}}});listen(code)};
-window.joinRoom=async()=>{
+window.joinRoom=async()=>{if(window.__authFail)return alert(AUTHMSG);
   const name=$('playerName').value.trim(),code=$('joinCodeInput').value.trim();
   if(!name||code.length!==4)return alert('تأكد من الاسم وكود الغرفة (4 أرقام)!');
   const s=await get(ref(db,`rooms/${code}`));if(!s.exists())return alert('الغرفة غير موجودة!');
@@ -1185,7 +1187,7 @@ const KM={arab:{n:'🌍 العالم العربي',w:10,t:[['المغرب',0,2],
  fan:{n:'🐉 ممالك خيالية',w:4,t:[['🐉 التنين',0,0],['🌲 الغابة',1,0],['❄️ الجليد',2,0],['🏜️ الصحراء',3,0],['🏝️ الجزر',0,1],['🌙 القمر',1,1],['👑 الذهب',2,1],['🌑 الظلال',3,1],['🌋 البراكين',0,2],['☁️ الغيوم',1,2],['🗿 الأطلال',2,2],['💎 الجواهر',3,2]]}};
 let kdKey='',kdR=0,kdS={t:[],sh:null,mode:0,dg:0},kdBusy=0,kdUsed={};
 const dist=(T,a,b)=>Math.max(Math.abs(T[a][1]-T[b][1]),Math.abs(T[a][2]-T[b][2]));
-window.createKD=async()=>{const name=$('playerName').value.trim();if(!name)return alert('اكتب اسمك أولاً!');localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+window.createKD=async()=>{if(window.__authFail)return alert(AUTHMSG);const name=$('playerName').value.trim();if(!name)return alert('اكتب اسمك أولاً!');localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
  await set(ref(db,`rooms/${code}`),{host:me,type:'kd',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',x:XT()}},kd:{map:'arab',R:6,cat:'all',ph:'lobby'}});listen(code)};
 window.kdSet=(a,v)=>{if(data?.host===me)update(R(),{['kd/'+a]:v})};
 window.kdLobby=()=>{const k=data.kd,u={kd:{map:k.map,R:k.R,cat:k.cat,ph:'lobby'}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
