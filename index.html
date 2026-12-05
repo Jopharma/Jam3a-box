@@ -187,6 +187,12 @@ body{padding-bottom:70px}
 @keyframes cubespin{from{transform:rotateX(0) rotateY(0) translateY(0)}50%{transform:rotateX(180deg) rotateY(200deg) translateY(-60px)}to{transform:rotateX(360deg) rotateY(360deg) translateY(0)}}
 h1 b{background-size:200% 100%;animation:shine 4s linear infinite}@keyframes shine{to{background-position:200% 0}}
 #catTabs button{font-size:.85rem}
+
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stg div{background:var(--card2);border-radius:12px;padding:10px 4px;text-align:center;font-size:.75rem;color:var(--muted);box-shadow:0 4px 0 #080d1c}.stg b{display:block;font-size:1.3rem;color:var(--p)}
+.ach{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.ach div{background:var(--card2);border-radius:12px;padding:10px;text-align:center;opacity:.4;filter:grayscale(1);transition:.3s}.ach div.on{opacity:1;filter:none;border:1px solid var(--p);box-shadow:0 0 14px rgba(245,158,11,.35)}.ach span{font-size:1.8rem;display:block}.ach b{display:block;font-size:.85rem}.ach small{color:var(--muted);font-size:.7rem}
+.achp{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#78350f,#f59e0b);color:#fff;padding:10px 20px;border-radius:40px;box-shadow:0 12px 30px #000a;animation:slide .4s both}.achp span{font-size:2rem}.achp small{display:block;opacity:.85}
+.memeb{position:relative;perspective:900px;margin-bottom:10px;animation:flip .6s both}.memeb img{width:100%;max-height:340px;object-fit:contain;background:#000;border-radius:14px;display:block;box-shadow:0 8px 0 #080d1c,0 22px 40px #000a}
+.memeb .mt{position:absolute;top:8px;left:8px;right:8px;z-index:2;text-align:center;font-weight:900;font-size:1.05rem;line-height:1.4;color:#fff;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000}
 </style>
 </head>
 <body>
@@ -214,6 +220,7 @@ h1 b{background-size:200% 100%;animation:shine 4s linear infinite}@keyframes shi
         <button onclick="joinRoom()">ادخل الغرفة </button>
       </div>
     </div>
+    <div class="card" id="profile"></div>
     <div class="sec"> الألعاب وكيف تلعبها</div>
     <div id="homeGames"></div>
   </div>
@@ -267,6 +274,7 @@ h1 b{background-size:200% 100%;animation:shine 4s linear infinite}@keyframes shi
     <p id="cLocked" class="msg hidden">تم تسجيل اتهامك  — بانتظار بقية المحققين...</p>
   </div>
 
+  <div id="screen-show" class="card hidden"><div class="timer"><i id="shBar"></i></div><div class="tnum" id="shNum"></div><div id="shBody"></div></div>
   <div id="screen-reveal" class="card hidden"><div id="rvBody"></div></div>
 
   <div id="screen-results" class="card hidden">
@@ -445,7 +453,7 @@ const GAMES={
  cold:{n:"القضايا الباردة",ic:"🔍",d:"حقّق، فتّش، واتهم المجرم",vt:0}};
 const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=150;
 Object.entries({ending:'online',gif:'online',pitch:'online',secret:'online',cold:'online',cham:'room'}).forEach(([k,c])=>GAMES[k].cat=c);
-const MIX={n:"اختر لي 3 ألعاب",ic:"🎯",d:"النظام بيختار 3 ألعاب ويدوّرهم"},MODES={rand:RAND,mix3:MIX};
+const MIX={n:"اختر لي لحد 5 ألعاب",ic:"🎯",d:"النظام بيحدد التشكيلة لحاله"},MODES={rand:RAND,mix5:MIX};
 /* ====== أدوات ====== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,7 +539,7 @@ async function begin(rd,skp){
   const D=data;let g=D.mode;
   if(D.state==='lobby'){lock='';used={}}
   const cat=D.cat||'all',inCat=Object.keys(GAMES).filter(k=>cat==='all'||GAMES[k].cat===cat);let pool=D.pool;
-  if(g==='mix3'){if(D.state==='lobby'||!pool)pool=[...inCat].sort(()=>Math.random()-.5).slice(0,3);g=pool[(rd-1)%pool.length]}
+  if(g==='mix5'){if(D.state==='lobby'||!pool)pool=[...inCat].sort(()=>Math.random()-.5).slice(0,Math.min(5,D.n||5));g=pool[(rd-1)%pool.length]}
   else if(g==='rand'){const ks=inCat.filter(k=>D.state==='lobby'||k!==D.game),a=ks.length?ks:inCat;g=a[rnd(a.length)]}
   const G=GAMES[g],u={rd,pool:pool||null,game:g,sc:skp?(D.sc||0)+1:0,answers:null,votes:null,skip:null,target:null,prompt:null,cold:null,cham:null};
   if(D.state==='lobby')Object.keys(D.players).forEach(p=>u[`players/${p}/score`]=0);
@@ -578,7 +586,7 @@ function coldHtml_old(d,P){const c=CASES[d.cold.i],A=d.answers||{};
 
 function stateFx(d,P){const s=d.state;
   if(s==='writing')fx('start',[60]);else if(s==='cold'){cs={k:''};fx('start',[60])}
-  else if(s==='reveal')rvKey='';else if(s==='voting')fx('vote');
+  else if(s==='reveal')rvKey='';else if(s==='voting')fx('vote');else if(s==='showcase')fx('start',[40]);
   else if(s==='cham')fx('start',d.cham.c===me?[100,60,100,60,200]:[60]);
   else if(s==='results'){const t=Object.entries(P).sort((a,b)=>b[1].score-a[1].score)[0];if(d.rd>=(d.n||5)){fx('win',[100,50,100]);confetti();setTimeout(confetti,900);setTimeout(confetti,1800)}else if(t&&t[0]===me&&t[1].score>0){fx('win',[100,50,100]);confetti()}else fx('send')}}
 function live(){
@@ -599,12 +607,17 @@ function live(){
         h=`<div class="crim"> المجرم الحقيقي هو:<br>${av(c.s[c.c].av,90)}<br><b>${c.s[c.c].n}</b></div><p>${c.w}</p>`+Object.entries(P).map(([p,x])=>{const a=A[p],g=a&&a.s===c.c;return `<div class="res"><div class="h"><span>${g?'صح':'خطأ'} ${esc(x.name)}</span><span>${g?'+'+a.p:'0'}</span></div></div>`}).join('')}
       $('rvBody').innerHTML=h}
     if(data.host===me&&e>=24)advance('results')}}
+const SHOW_T=6;let shKey='';
+function showcase(){const d=data,A=d.answers||{},ks=Object.keys(A).filter(k=>k!=='__real').sort((a,b)=>hash(a+d.rd)-hash(b+d.rd)),e=Math.max(0,(now()-d.showAt)/1000),i=Math.floor(e/SHOW_T);
+ if(i<ks.length){$('shBar').style.width=(100-(e%SHOW_T)/SHOW_T*100)+'%';const k=`${d.rd}|${d.sc||0}|${i}`;if(shKey!==k){shKey=k;fx('tap');$('shNum').textContent=`ميم ${i+1} من ${ks.length}`;$('shBody').innerHTML=`<div class="memeb"><div class="mt">${esc((d.prompt&&d.prompt.text)||'')}</div><img src="${safeUrl(A[ks[i]])}"></div><p class="note">تأمل الميم... التصويت بعد العرض 🗳️</p>`}}
+ else if(d.host===me)advance('vote2')}
+setInterval(()=>{if(data&&data.state==='showcase')showcase()},250);
 setInterval(live,250);
-function show(id){['home','lobby','write','vote','results','cham','cold','reveal'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
+function show(id){['home','lobby','write','vote','results','cham','cold','reveal','show'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
 
 /* ====== منطق الهوست ====== */
 async function advance(to){
-  const key=`${data.rd}-${data.sc||0}-${to}`;if(lock===key)return;lock=key;
+  const key=`${data.rd}-${data.sc||0}-${to}`;if(lock===key)return;lock=key;if(to==='vote2')to='voting';
   const D=data,P=D.players,A=D.answers||{},V=D.votes||{};
   if(D.game==='cold'){
     if(to==='reveal'){await update(R(),{state:'reveal',revealAt:now()});return}
@@ -618,6 +631,7 @@ async function advance(to){
     Object.keys(P).forEach(p=>{let g=0;if(w.caught){if(V[p]===D.cham.c)g=100}else if(p===D.cham.c)g=300;up[`players/${p}/score`]=(P[p].score||0)+g});
     await update(R(),up);return}
   if(to==='voting'&&Object.keys(A).length<2)to='results';
+  if(to==='voting'&&D.game==='gif'&&D.state==='writing'){await update(R(),{state:'showcase',showAt:now()});return}
   if(to==='voting'){const u={state:'voting',deadline:now()+GAMES[D.game].vt*1000,votes:null};
     if(D.game==='ending'&&D.prompt.r)u['answers/__real']=D.prompt.r;
     if(D.game==='secret'){const ks=Object.keys(A);u.target=ks[rnd(ks.length)]}
@@ -651,13 +665,13 @@ function listen(code){localStorage.setItem('jb_room',code);
     sb.classList.toggle('hidden',!can);if(can){sb.textContent=` تخطي (${sk}/2)`;sb.disabled=!!S[me]}
 
     if(st==='cold'){show('cold');coldRender()}
-    if(st==='reveal')show('reveal');
+    if(st==='reveal')show('reveal');if(st==='showcase')show('show');
     if(st==='lobby'){
       show('lobby');$('roomCode').textContent=code;const h=d.host===me,M=MODES[d.mode]||GAMES[d.mode];
       $('players').innerHTML=ids.map(i=>`<span class="chip">${av(P[i].av,30)} ${esc(P[i].name)} ${i===d.host?'👑':(d.host===me?`<b style="cursor:pointer;color:#f87171" onclick="kick('${i}')">✖</b>`:'')}</span>`).join('')+`<p class="note">${ids.length}/8 لاعبين</p>`;
-      const cat=d.cat||'all';$('catTabs').innerHTML=[['all','🌍 الكل'],['online','🌐 أونلاين'],['room','🏠 بنفس الغرفة']].map(([k,l])=>`<button class="${cat===k?'on':''}" onclick="setCat('${k}')">${l}</button>`).join('');$('games').innerHTML=Object.entries({rand:RAND,mix3:MIX,...GAMES}).filter(([k,g])=>!g.cat||cat==='all'||g.cat===cat).map(([k,g])=>`<div class="game ${k===d.mode?'sel':''}" onclick="pickGame('${k}')"><span class="ic">${g.ic}</span><b>${g.n}</b><small>${g.d}</small></div>`).join('');
+      const cat=d.cat||'all';$('catTabs').innerHTML=[['all','🌍 الكل'],['online','🌐 أونلاين'],['room','🏠 بنفس الغرفة']].map(([k,l])=>`<button class="${cat===k?'on':''}" onclick="setCat('${k}')">${l}</button>`).join('');$('games').innerHTML=Object.entries({rand:RAND,mix5:MIX,...GAMES}).filter(([k,g])=>!g.cat||cat==='all'||g.cat===cat).map(([k,g])=>`<div class="game ${k===d.mode?'sel':''}" onclick="pickGame('${k}')"><span class="ic">${g.ic}</span><b>${g.n}</b><small>${g.d}</small></div>`).join('');
       $('rN').innerHTML=[3,5,10,15].map(n=>`<button class="${N===n?'':'secondary'}" onclick="setN(${n})">${n} جولات</button>`).join('');
-      $('howBox').innerHTML=`<span class="t">كيف تُلعب «${M.n}»؟</span>${d.mode==='rand'?'كل جولة بتطلع لعبة مختلفة من القسم المختار! ':d.mode==='mix3'?'النظام بيسحب 3 ألعاب عشوائية وبيدوّرهم بالجولات. ':HOW[d.mode]}`;
+      $('howBox').innerHTML=`<span class="t">كيف تُلعب «${M.n}»؟</span>${d.mode==='rand'?'كل جولة بتطلع لعبة مختلفة من القسم المختار! ':d.mode==='mix5'?'النظام بيحدد لحاله تشكيلة (لحد 5 ألعاب حسب عدد الجولات) وبيلعبهم بالترتيب. ':HOW[d.mode]}`;
       $('btnStart').classList.toggle('hidden',!h||ids.length<3);$('waitHost').classList.remove('hidden');
       $('waitHost').textContent=h?(ids.length<3?'لازم 3 لاعبين على الأقل ':'اختر اللعبة وعدد الجولات واضغط ابدأ'):'بانتظار صاحب الغرفة يختار ويبدأ...'}
     if(st==='cham'){
@@ -851,6 +865,129 @@ CASES.push(
 for(let i=0;i<9;i++){const c=document.createElement('div');c.className='bgc';c.style.cssText=`--s:${28+rnd(40)}px;left:${rnd(95)}%;top:${rnd(90)}%;animation-duration:${14+rnd(16)}s;animation-delay:-${rnd(20)}s`;c.innerHTML='<i></i>'.repeat(6);document.body.appendChild(c)}
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target.closest&&e.target.closest('.game,.gc');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});
 document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('.game,.gc');if(t)t.style.transform=''});
+
+/* ====== إحصاءات وإنجازات (محلية على الجهاز فقط) ====== */
+const ACH=[
+ {id:'first',ic:'🎮',n:'أول خطوة',d:'العب أول جولة',f:s=>s.rounds>=1},
+ {id:'addict',ic:'🔥',n:'مدمن جمعة',d:'العب 25 جولة',f:s=>s.rounds>=25},
+ {id:'champ',ic:'👑',n:'بطل الجلسة',d:'اربح جلسة كاملة',f:s=>s.wins>=1},
+ {id:'det',ic:'🕵️',n:'محقق',d:'حل قضية باردة',f:s=>s.solved>=1},
+ {id:'sher',ic:'⚡',n:'شرلوك',d:'حل قضية بحركتين أو أقل',f:s=>s.fast>=1},
+ {id:'cham',ic:'🦎',n:'حرباء محترفة',d:'انجُ كحرباء',f:s=>s.survived>=1},
+ {id:'hawk',ic:'🎯',n:'عين الصقر',d:'اكشف الحرباء 3 مرات',f:s=>s.caught>=3},
+ {id:'comic',ic:'😂',n:'نجم الضحك',d:'خذ 3 أصوات أو أكثر بجولة',f:s=>s.maxVotes>=3},
+ {id:'k',ic:'💯',n:'ألف نقطة',d:'اجمع 1000 نقطة بجلسة',f:s=>s.best>=1000},
+ {id:'all',ic:'🌍',n:'جرّبت كل شي',d:'العب كل الألعاب',f:s=>Object.keys(GAMES).every(k=>(s.g[k]||0)>0)}];
+const SK='jb_stats2',blank=()=>({rounds:0,finals:0,wins:0,solved:0,fast:0,survived:0,caught:0,maxVotes:0,best:0,g:{},ach:{},lk:''});
+function ldS(){try{return{...blank(),...JSON.parse(localStorage.getItem(SK)||'{}')}}catch(e){return blank()}}
+function svS(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
+function achPop(a){const o=document.createElement('div');o.className='achp';o.innerHTML=`<span>${a.ic}</span><div><small>إنجاز جديد!</small><b>${a.n}</b></div>`;document.body.appendChild(o);try{fx('win',[80,40,80])}catch(e){}setTimeout(()=>o.remove(),3600)}
+function renderProfile(){try{const s=ldS(),el=$('profile');if(!el)return;const top=Object.entries(s.g).sort((a,b)=>b[1]-a[1])[0],got=ACH.filter(a=>s.ach[a.id]).length;
+ el.innerHTML=`<h3>📊 إحصاءاتك</h3><div class="stg"><div><b>${s.rounds}</b>جولة</div><div><b>${s.wins}</b>جلسة فزت</div><div><b>${s.best}</b>أعلى نقاط</div><div><b>${s.solved}</b>قضية انحلت</div><div><b>${s.caught}</b>حرباء انكشفت</div><div><b>${top&&GAMES[top[0]]?GAMES[top[0]].ic:'—'}</b>لعبتك المفضلة</div></div><h3>🏅 الإنجازات (${got}/${ACH.length})</h3><div class="ach">${ACH.map(a=>`<div class="${s.ach[a.id]?'on':''}" title="${a.d}"><span>${a.ic}</span><b>${a.n}</b><small>${a.d}</small></div>`).join('')}</div><p class="note">محفوظة على جهازك فقط.</p><button class="secondary" onclick="resetStats()">مسح الإحصاءات</button>`}catch(e){}}
+window.resetStats=()=>{if(confirm('مسح كل الإحصاءات والإنجازات؟')){svS(blank());renderProfile()}};
+function recordRound(d){const s=ldS(),P=d.players||{},A=d.answers||{},V=d.votes||{},g=d.game;
+ s.rounds++;s.g[g]=(s.g[g]||0)+1;
+ if(g==='cold'){const a=A[me];if(a&&a.s===CASES[d.cold.i].c){s.solved++;if((a.u??9)<=2)s.fast++}}
+ else if(g==='cham'){const w=chamRes(d);if(d.cham.c===me){if(!w.caught)s.survived++}else if(w.caught&&V[me]===d.cham.c)s.caught++}
+ else if(g!=='secret'){const n=tally(d)[me]||0;if(n>s.maxVotes)s.maxVotes=n}
+ const sc=(P[me]&&P[me].score)||0;if(sc>s.best)s.best=sc;
+ if(d.rd>=(d.n||5)){s.finals++;const top=Math.max(...Object.values(P).map(p=>p.score||0));if(sc>0&&sc===top)s.wins++}
+ ACH.forEach(a=>{if(!s.ach[a.id]&&a.f(s)){s.ach[a.id]=Date.now();setTimeout(()=>achPop(a),700)}});
+ svS(s);renderProfile()}
+setInterval(()=>{try{if(!data||data.state!=='results')return;const k=`${room}|${data.rd}|${data.game}|${data.sc||0}|${data.cold?data.cold.t0:''}`;const s=ldS();if(s.lk===k)return;s.lk=k;svS(s);recordRound(data)}catch(e){}},700);
+renderProfile();
+
+CASES.push(
+{t:"مجوهرات معرض الخليج",x:"سُرقت قلادة من خزنة المعرض 14:05 وتركوا نسخة مطابقة بالوزن تماماً. الخزنة سليمة وكل المشتبهين عندهم أعذار.",
+ s:[SS("سعد",45,"حارس","نوبته انتهت 14:00.",[4,1,2,1,0],"قال إنه غادر 14:00 بالتمام.","قال إنه ما لمس الخزنة."),
+ SS("لمى",25,"عارضة","تلبس قفازات حرير بالعرض.",[1,2,4,0,6],"قالت إنها كانت بالمنصة 14:00-14:30.","قالت إن القفازات جزء من العرض."),
+ SS("كريم",39,"مصمم القلادة","القطعة من تصميمه.",[3,0,1,2,3],"قال إنه كان بالمطعم مع صحفيين.","قال إنه ما عنده بطاقة للخزنة."),
+ SS("منى",34,"موظفة التأمين","تفحص القطع قبل الإغلاق.",[0,3,3,3,1],"قالت إنها فحصت 13:30 وخرجت.","قالت إن بطاقتها للتفتيش فقط.")],
+ l:[LL("الخزنة","🔐","فُتحت 14:05 ببطاقة التفتيش، والنسخة تحتاج ميزان قطع دقيق.","القلادة المزيفة مصنوعة بوزن مطابق بالمليغرام."),
+ LL("سجل الكاميرات","📹","سعد خرج 14:00 ولمى على المنصة 14:00-14:30.","كريم صُوّر بالمطعم 13:50-14:40."),
+ LL("مكتب التأمين","🗂️","ميزان قطع دقيق مفقود من درج منى.","منى دخلت من باب الخدمة 14:02 رغم قولها إنها غادرت 13:35.")],
+ c:3,w:"الخزنة فُتحت ببطاقة التأمين وميزان منى مفقود، وهي دخلت 14:02 وكذبت بخروجها. سعد ولمى وكريم عليهم كاميرات."},
+{t:"قهوة المدير",x:"كوب قهوة المدير فيه مسهل قوي وانهار الاجتماع. وُضع الكوب 09:10 والاجتماع بدأ 09:30.",
+ s:[SS("نادين",32,"سكرتيرة","تحمل الكوب كل يوم.",[1,3,3,1,2],"قالت إنها وضعت الكوب وخرجت فوراً.","قالت إنها ما تعرف شيئاً عن الأدوية."),
+ SS("باسل",45,"مدير مالي","خسر بقرارات المدير.",[3,1,2,2,0],"قال إنه وصل للغرفة 09:25.","قال إنه ما رأى الكوب."),
+ SS("رولا",38,"مديرة تسويق","تتشاجر مع المدير.",[0,4,5,0,5],"قالت إنها بالمصعد 09:05-09:20.","قالت إنها تكره القهوة."),
+ SS("جميل",50,"عامل البوفيه","اشترى دواء لوالده.",[4,2,0,3,4],"قال إنه حضّر القهوة 09:00.","قال إنه ما دخل الغرفة.")],
+ l:[LL("كاميرا الممر","📹","دخل الغرفة 09:10: نادين ثم باسل، وخرجت نادين 09:11.","باسل خرج 09:14 ويده بجيبه."),
+ LL("المختبر","🧪","المادة ذابت بعد صبّ القهوة، لا قبلها.","دواء جميل قطرات، والمسهل حبوب."),
+ LL("المصعد","🛗","رولا بالمصعد 09:05-09:20 مع كاميرا.","باسل بصم دخول الطابق 09:09.")],
+ c:1,w:"المادة وُضعت بعد صبّ القهوة، وباسل بقي وحده 09:11-09:14 وكذب بقوله إنه وصل 09:25. نادين خرجت فوراً، ورولا بالمصعد، ودواء جميل مختلف."},
+{t:"عقد الأرض المزوّر",x:"ظهر عقد بيع أرض العائلة بتوقيع الجد المتوفى ومؤرخ بيوم الجمعة، وعليه ختم أصلي من دائرة التسجيل.",
+ s:[SS("فؤاد",55,"محامي العائلة","يدير ملف الإرث.",[3,0,2,1,0],"قال إنه ما استلم العقد قط.","قال إن الدائرة مغلقة الجمعة."),
+ SS("ثائر",36,"ابن عم","يقلّد توقيع جده مزاحاً.",[2,2,1,3,6],"قال إنه سافر الخميس والجمعة.","قال إنه يقلّد التوقيع لأنه مضحك."),
+ SS("أبو سليم",62,"جار","عرض شراء الأرض علناً.",[4,3,3,0,3],"قال إنه عرض المال علناً فقط.","قال إنه ما يعرف أحداً بالدائرة."),
+ SS("إيمان",40,"موظفة التسجيل","تحرس ختم الدائرة.",[0,4,5,2,2],"قالت إنها تختم بأيام العمل فقط.","قالت إن الختم بدرج مقفل.")],
+ l:[LL("العقد","📜","التوقيع مقلّد بحبر حديث، والختم أصلي بتاريخ الجمعة.","الورق من دفتر خاص بدائرة التسجيل."),
+ LL("الدائرة","🏛️","درج الختم مفتاحه مع إيمان والمدير فقط.","سجل الدخول: إيمان دخلت الجمعة 17:00 بحجة أوراق."),
+ LL("المطار والمحكمة","⚖️","ثائر على طائرة من الخميس للأحد بحجز مؤكد.","فؤاد بالمحكمة الجمعة حتى الظهر.")],
+ c:3,w:"الختم الأصلي بالجمعة يعني دخول الدائرة، وإيمان دخلت 17:00 وبحوزتها المفتاح والورق الخاص وكذبت. ثائر مسافر وفؤاد بالمحكمة وأبو سليم ما يصل للختم."},
+{t:"سيارة المعرض",x:"اختفت سيارة فارهة من المعرض ليلاً دون كسر والمفتاح الذكي بقي بخزنته.",
+ s:[SS("رامز",41,"مدير المعرض","عليه ديون كبيرة.",[3,2,1,0,2],"قال إنه نام بالمنزل.","قال إن الخزنة ما فُتحت."),
+ SS("سمر",30,"مبيعات","عمرها 3 أشهر بالمعرض.",[1,1,4,1,6],"قالت إنها غادرت 19:00.","قالت إنها ما تملك مفتاحاً."),
+ SS("عمرو",27,"فني ورشة","نسخ مفاتيح ذكية سابقاً.",[2,3,2,2,1],"قال إنه كان بالورشة طول الليل.","قال إن جهاز البرمجة عنده."),
+ SS("نزار",58,"حارس","نظره ضعيف.",[4,4,3,3,4],"قال إنه رأى سيارة تخرج وظنها عادية.","قال إنه سجل الخروج 23:40.")],
+ l:[LL("الخزنة","🔑","المفتاح لم يُلمس، والسيارة فُتحت بنسخة مبرمجة 23:35.","جهاز برمجة المفاتيح استُخدم 23:20 ببطاقة المعرض الرئيسية."),
+ LL("مكتب المدير","🏢","البطاقة الرئيسية مع رامز، ودخوله 23:10 وخروجه 23:50.","تأمين السيارة رُفع قبل أسبوع بتوقيعه."),
+ LL("الورشة","🔧","كاميرا: عمرو على سيارة زبون 22:00-04:00.","جهاز برمجة الورشة ما خرج منها.")],
+ c:0,w:"البرمجة 23:20 ببطاقة رامز الرئيسية وسجله يثبت وجوده 23:10-23:50 وكذب بقوله إنه نام، مع رفع التأمين. عمرو بالورشة وسمر غادرت ونزار ضعيف النظر."},
+{t:"تسريب صور الخطوبة",x:"تسربت صور خاصة من حفل خطوبة عبر حساب مجهول. كل المدعوين ينكرون.",
+ s:[SS("سيف",29,"أخ العريس","نشر ستوري قبل الحفل.",[3,1,0,1,3],"قال إنه كان بالسيارة طول الوقت.","قال إنه هاتفه آيفون."),
+ SS("هدى",27,"صديقة","تحب الظهور.",[1,2,4,0,6],"قالت إن هاتفها أندرويد.","قالت إنها ما صورت أحداً."),
+ SS("طارق",31,"مصوّر","كل صور الحفل بكاميرته.",[2,0,2,2,1],"قال إنه ما يرفع صوراً قبل التسليم.","قال إن كاميرته DSLR."),
+ SS("ريما",22,"قريبة العروس","تحب التصوير.",[0,3,3,3,5],"قالت إنها نسيت هاتفها بالسيارة.","قالت إنها ما اتصلت بشبكة القاعة.")],
+ l:[LL("شبكة القاعة","📶","اتصل 21:45: هاتف هدى (أندرويد) وهاتف ريما (آيفون) وكاميرا طارق.","الحساب المجهول أُنشئ 21:46 من جهاز آيفون."),
+ LL("بيانات الصور","📷","التُقطت بآيفون 21:00-21:20 بزاوية منخفضة.","بيانات الجهاز تطابق جهازاً اتصل بالقاعة."),
+ LL("موقف السيارات","🚗","سيف بالسيارة 20:50-21:40 بمكالمة موثقة.","كاميرا الموقف: ريما دخلت القاعة 20:55 وهاتفها بيدها.")],
+ c:3,w:"الصور والحساب من آيفون داخل القاعة، وهدى أندرويد وسيف بالسيارة وكاميرا طارق لا ترفع. ريما كذبت بالهاتف والكاميرا صورتها داخلة به."},
+{t:"تخريب مشروع التخرج",x:"تعطل جهاز مشروع تخرج الفريق قبل العرض بساعة، فقد تغيّر الكود ليلاً من حساب الفريق نفسه.",
+ s:[SS("عدي",22,"قائد الفريق","متوتر ويشتغل ليلاً.",[2,1,2,1,0],"قال إنه كان بالمطعم يشتغل.","قال إنه ما عدّل الكود."),
+ SS("ملك",21,"عضوة","اختلفت مع الفريق.",[0,4,3,3,6],"قالت إنها كانت نائمة.","قالت إن كلمة السر ما شاركتها أحداً."),
+ SS("زيد",23,"عضو","منافس لفريق آخر.",[3,2,0,0,2],"قال إنه بالبيت.","قال إنه قلق من نتائج الفريق."),
+ SS("د. نهى",45,"المشرفة","عندها صلاحية الإدارة.",[1,0,5,2,3],"قالت إنها خارج البلاد.","قالت إنها تفضل تأجيل العرض.")],
+ l:[LL("سجل الكود","💾","التعديل 01:12 من جهاز مختبر B-4 بحساب الفريق.","حُذف سطر الحماية وبقيت رسالة بخطأ إملائي مألوف."),
+ LL("باب المختبر","🚪","دخول B-4 ليلاً ببطاقة: ملك 00:50-01:30 فقط.","الباب لا يفتح إلا ببطاقة."),
+ LL("المواقع","📍","راوتر البيت يثبت زيد بالبيت 00:00-02:00، وعدي بكاميرا المطعم.","د. نهى بالطائرة وصورة الإقلاع موثقة.")],
+ c:1,w:"التعديل من B-4 01:12 وبطاقة ملك وحدها دخلت 00:50-01:30، وهي كذبت بقولها إنها نائمة. عدي وزيد ونهى كلهم بأماكن موثقة."},
+{t:"فتحة السقف بالسوق",x:"سُرق محل ذهب بالسوق ليلاً من فتحة بالسقف، وتُرك أثر حذاء وطين أحمر.",
+ s:[SS("بدر",34,"صائغ","غادر 21:00.",[2,1,1,1,0],"قال إنه غادر 21:00.","قال إن مفتاحه عند حسن."),
+ SS("جاسر",28,"جار المقهى","مديون.",[0,3,4,2,5],"قال إنه فتح المقهى 06:00.","قال إنه ما صعد السقف."),
+ SS("ماجد",40,"عامل بناء","حذاؤه ملوث بطين أحمر دائماً.",[4,0,2,3,1],"قال إنه كان بالمناوبة الليلية.","قال إنه ما دخل السوق."),
+ SS("حسن",47,"صاحب المحل","رفع التأمين قبل شهرين.",[3,4,0,0,3],"قال إنه نام بالبيت.","قال إنه أغلق المحل 22:00.")],
+ l:[LL("السقف","🏚️","أثر حذاء مقاس 43 من الداخل للخارج، والفتحة بُدئت من الداخل بمفتاح.","الطين الأحمر موضوع عمداً فوق الأثر."),
+ LL("ورشة البناء","🏗️","ماجد مقاس 45 وبمناوبة حتى 04:00 بكاميرا.","الطين الأحمر من الورشة فقط وتسرّب لأحذية الجميع."),
+ LL("المحل","🏪","نسخة المفتاح الثانية بعهدة حسن وحده.","حسن مقاسه 43 وتأمينه رُفع قبل شهرين.")],
+ c:3,w:"الأثر 43 من الداخل بمفتاح عند حسن وحده، والطين الأحمر تمويه من الورشة. ماجد مقاس 45 وموثق بالكاميرا."},
+{t:"كأس البطولة",x:"اختفى كأس بطولة الحي من خزانة النادي ليلاً وتُركت رسالة تهديد مطبوعة.",
+ s:[SS("عمر",33,"كابتن الفريق","منافس شرس.",[3,1,2,0,2],"قال إنه كان بتمرين نادٍ آخر.","قال إنه ما يملك مفتاح الخزانة."),
+ SS("ليث",48,"المدرب","غادر البلد الأربعاء.",[1,2,1,1,1],"قال إنه بالمطار.","قال إن مفتاحه بحقيبته."),
+ SS("صفوان",52,"أمين النادي","النادي يخسر مالياً.",[4,3,4,3,3],"قال إنه نام مبكراً.","قال إن المكتب مقفل ببصمته."),
+ SS("وائل",30,"لاعب مفصول","مطرود من النادي.",[0,0,0,2,6],"قال إنه كان خارج النادي.","قال إنه يكره الفريق.")],
+ l:[LL("المكتب","🖨️","الرسالة طُبعت 23:10 من حاسوب الأمين بحسابه.","الحاسوب مقفل ببصمته ولا يفتح إلا له."),
+ LL("الخزانة","🏆","فُتحت بالمفتاح الأصلي دون كسر، ومفتاحاها مع الأمين والمدرب.","المدرب سافر الأربعاء والكأس اختفى الخميس."),
+ LL("الكاميرات","📹","وائل ظهر بالبوابة 22:00 وطُرد من الحارس.","عمر بتمرين نادٍ آخر حتى 23:30 بالكاميرا.")],
+ c:2,w:"الرسالة من حاسوب الأمين ببصمته والخزانة بمفتاحه، والمدرب مسافر. وائل طُرد من البوابة وعمر بنادٍ آخر."},
+{t:"علامات الطلاب",x:"تغيّرت علامات 12 طالباً ليلاً بنظام المدرسة من حساب مدرّس الرياضيات.",
+ s:[SS("أ. نبيل",43,"مدرّس رياضيات","حسابه المستخدم.",[2,1,2,1,0],"قال إنه كان بالطائرة.","قال إنه ما شارك كلمة سره."),
+ SS("أ. دلال",37,"رئيسة القسم","تعرف كلمات السر.",[1,3,4,2,6],"قالت إنها نامت 22:00.","قالت إن ابنها بنفس المدرسة."),
+ SS("كنان",17,"طالب بارع","علامته ممتازة.",[0,2,0,0,2],"قال إن علامته ما تغيّرت.","قال إنه ما دخل النظام."),
+ SS("عصام",34,"مسؤول IT","يدير الخوادم.",[3,0,3,3,1],"قال إنه خرج 21:30.","قال إنه كان بالمستشفى.")],
+ l:[LL("سجل النظام","🖥️","التعديل 22:40 بحساب نبيل من جهاز المكتب رقم 6.","12 علامة تغيّرت منها علامة ابن دلال بزيادة 30."),
+ LL("المكاتب","🗄️","الجهاز 6 بمكتب رئيسة القسم دلال.","كلمات السر تُعاد ضبطها من رئيسة القسم أو IT فقط."),
+ LL("التوثيق","📑","عصام بالمستشفى من 21:30 حتى الفجر بتقرير.","نبيل بالطائرة 22:00-02:00 وتذكرة مختومة.")],
+ c:1,w:"التعديل من جهاز مكتب دلال وبينها علامة ابنها، وهي المرأة التي تعيد ضبط كلمات السر. نبيل بالطائرة وعصام بالمستشفى وكنان ما تغيّرت علامته."},
+{t:"وصفة الكنافة السرية",x:"سُرقت وصفة الكنافة السرية لمحل الحلويات وظهرت عند المنافس بعد يومين.",
+ s:[SS("شريف",35,"ابن المالك","يريد التوسع بالقوة.",[3,1,2,1,2],"قال إنه ما يعرف أحداً عند المنافس.","قال إن الدفتر بالدرج."),
+ SS("سلوى",41,"مساعدة قديمة","21 سنة بالمحل.",[1,3,5,2,0],"قالت إنها كانت مع المالك بالمصرف.","قالت إنها ما تقرأ الدفتر."),
+ SS("رائد",26,"عامل جديد","عمل عند المنافس سابقاً.",[0,0,1,3,4],"قال إنه بإجازة بعد 14:00.","قال إنه رأى الدفتر مرة."),
+ SS("سمير",45,"مورّد السمن","يزور المطبخ يومياً.",[4,2,3,0,5],"قال إنه سلّم 10:00.","قال إنه ما دخل المكتب.")],
+ l:[LL("المطبخ","🍮","الدفتر بدرج مفتاحه مع شريف وأبيه فقط.","رائد قريب من الدفتر دقيقتين بحضور الشيف."),
+ LL("الشبكة","📶","صورة الصفحة أُرسلت 14:10 من واي فاي المحل لرقم المنافس.","الرقم مسجل باسم ابن عم شريف."),
+ LL("الحضور","📋","رائد بإجازة 14:00-15:00 بتوقيع المدير.","سلوى مع المالك بالمصرف 13:30-15:00.")],
+ c:0,w:"الدفتر بدرج مفتاحه عند شريف وأبيه، والصورة أُرسلت 14:10 لرقم ابن عم شريف. رائد بإجازة وسلوى بالمصرف وسمير ما دخل المكتب."});
 </script>
 </body>
 </html>
