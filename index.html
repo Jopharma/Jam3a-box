@@ -180,13 +180,20 @@ button.secondary:active{box-shadow:0 1px 0 #1b2638}
 @keyframes introo{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
 .sus.x{opacity:.45;filter:grayscale(.7)}.acts .mk{flex:none;width:46px}
 body{padding-bottom:70px}
+
+.bgc{position:fixed;width:var(--s);height:var(--s);transform-style:preserve-3d;z-index:0;pointer-events:none;opacity:.35;animation:cubespin linear infinite}
+.bgc i{position:absolute;inset:0;border:1px solid #fbbf2477;background:linear-gradient(135deg,#f59e0b33,#ec489933)}
+.bgc i:nth-child(1){transform:translateZ(calc(var(--s)/2))}.bgc i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.bgc i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.bgc i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.bgc i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.bgc i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes cubespin{from{transform:rotateX(0) rotateY(0) translateY(0)}50%{transform:rotateX(180deg) rotateY(200deg) translateY(-60px)}to{transform:rotateX(360deg) rotateY(360deg) translateY(0)}}
+h1 b{background-size:200% 100%;animation:shine 4s linear infinite}@keyframes shine{to{background-position:200% 0}}
+#catTabs button{font-size:.85rem}
 </style>
 </head>
 <body>
 <div class="container">
   <button id="muteBtn" onclick="toggleMute()">🔊</button><canvas id="cv"></canvas><div id="toast"></div>
   <div id="hero"><h1><span class="cube3"><u>⚀</u><u>⚅</u><u>⚂</u><u>⚃</u><u>⚄</u><u>⚁</u></span> <b>جمعة بوكس</b></h1>
-  <p class="subtitle" id="sub">6 ألعاب جماعية من تلفوناتكم — من 3 لـ 8 لاعبين، بدون تحميل!</p></div>
+  <p class="subtitle" id="sub">ألعاب أونلاين 🌐 وألعاب لمّة الغرفة 🏠 — من 3 لـ 8 لاعبين، بدون تحميل!</p></div>
 
   <div id="screen-home">
     <div class="card">
@@ -215,7 +222,7 @@ body{padding-bottom:70px}
     <div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود الغرفة</div><div class="room-code" id="roomCode">----</div></div>
     <button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة </button>
     <h3>اللاعبون:</h3><div id="players" style="margin-bottom:14px"></div>
-    <h3>اختار اللعبة:</h3><div class="games" id="games"></div>
+    <h3>اختار اللعبة:</h3><div class="tabs" id="catTabs"></div><div class="games" id="games"></div>
     <h3>عدد الجولات:</h3><div id="rN"></div>
     <div class="box" id="howBox"></div>
     <button class="secondary" onclick="leave()">🚪 خروج من الغرفة</button><button id="btnStart" class="hidden" onclick="startGame()">ابدأ اللعبة </button>
@@ -437,6 +444,8 @@ const GAMES={
  secret:{n:"مين صاحب السر؟",ic:"🕵️",d:"خمّن مين صاحب القصة",wt:60,vt:30},
  cold:{n:"القضايا الباردة",ic:"🔍",d:"حقّق، فتّش، واتهم المجرم",vt:0}};
 const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=150;
+Object.entries({ending:'online',gif:'online',pitch:'online',secret:'online',cold:'online',cham:'room'}).forEach(([k,c])=>GAMES[k].cat=c);
+const MIX={n:"اختر لي 3 ألعاب",ic:"🎯",d:"النظام بيختار 3 ألعاب ويدوّرهم"},MODES={rand:RAND,mix3:MIX};
 /* ====== أدوات ====== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -504,6 +513,7 @@ window.joinRoom=async()=>{
 window.copyInvite=()=>{navigator.clipboard?.writeText(`${location.origin}${location.pathname}?room=${room}`);alert('تم نسخ الرابط! ابعته للشباب بالواتساب ')};
 const R=p=>ref(db,`rooms/${room}${p?'/'+p:''}`);
 window.pickGame=g=>{if(data?.host===me)update(R(),{mode:g})};
+window.setCat=c=>{if(data?.host===me)update(R(),{cat:c,mode:'rand'})};
 window.setN=n=>{if(data?.host===me)update(R(),{n})};
 window.skipVote=()=>set(R('skip/'+me),true);
 
@@ -520,8 +530,10 @@ const rnd=n=>Math.floor(Math.random()*n);
 async function begin(rd,skp){
   const D=data;let g=D.mode;
   if(D.state==='lobby'){lock='';used={}}
-  if(g==='rand'){const ks=Object.keys(GAMES).filter(k=>D.state==='lobby'||k!==D.game);g=ks[rnd(ks.length)]}
-  const G=GAMES[g],u={rd,game:g,sc:skp?(D.sc||0)+1:0,answers:null,votes:null,skip:null,target:null,prompt:null,cold:null,cham:null};
+  const cat=D.cat||'all',inCat=Object.keys(GAMES).filter(k=>cat==='all'||GAMES[k].cat===cat);let pool=D.pool;
+  if(g==='mix3'){if(D.state==='lobby'||!pool)pool=[...inCat].sort(()=>Math.random()-.5).slice(0,3);g=pool[(rd-1)%pool.length]}
+  else if(g==='rand'){const ks=inCat.filter(k=>D.state==='lobby'||k!==D.game),a=ks.length?ks:inCat;g=a[rnd(a.length)]}
+  const G=GAMES[g],u={rd,pool:pool||null,game:g,sc:skp?(D.sc||0)+1:0,answers:null,votes:null,skip:null,target:null,prompt:null,cold:null,cham:null};
   if(D.state==='lobby')Object.keys(D.players).forEach(p=>u[`players/${p}/score`]=0);
   if(g==='cold'){u.state='cold';u.cold={i:newPrompt('cold').i,t0:now()}}
   else if(g==='cham'){const t=CH[rnd(CH.length)];u.state='cham';u.cham={topic:t.n,words:t.w.map(w=>w.replace('_',' ')),s:rnd(t.w.length),c:Object.keys(D.players)[rnd(Object.keys(D.players).length)]}}
@@ -588,7 +600,7 @@ function live(){
       $('rvBody').innerHTML=h}
     if(data.host===me&&e>=24)advance('results')}}
 setInterval(live,250);
-function show(id){['home','lobby','write','vote','results','cham','cold','reveal'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');window.scrollTo(0,0)}
+function show(id){['home','lobby','write','vote','results','cham','cold','reveal'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
 
 /* ====== منطق الهوست ====== */
 async function advance(to){
@@ -641,11 +653,11 @@ function listen(code){localStorage.setItem('jb_room',code);
     if(st==='cold'){show('cold');coldRender()}
     if(st==='reveal')show('reveal');
     if(st==='lobby'){
-      show('lobby');$('roomCode').textContent=code;const h=d.host===me,M=d.mode==='rand'?RAND:GAMES[d.mode];
+      show('lobby');$('roomCode').textContent=code;const h=d.host===me,M=MODES[d.mode]||GAMES[d.mode];
       $('players').innerHTML=ids.map(i=>`<span class="chip">${av(P[i].av,30)} ${esc(P[i].name)} ${i===d.host?'👑':(d.host===me?`<b style="cursor:pointer;color:#f87171" onclick="kick('${i}')">✖</b>`:'')}</span>`).join('')+`<p class="note">${ids.length}/8 لاعبين</p>`;
-      $('games').innerHTML=Object.entries({rand:RAND,...GAMES}).map(([k,g])=>`<div class="game ${k===d.mode?'sel':''}" onclick="pickGame('${k}')"><span class="ic">${g.ic}</span><b>${g.n}</b><small>${g.d}</small></div>`).join('');
+      const cat=d.cat||'all';$('catTabs').innerHTML=[['all','🌍 الكل'],['online','🌐 أونلاين'],['room','🏠 بنفس الغرفة']].map(([k,l])=>`<button class="${cat===k?'on':''}" onclick="setCat('${k}')">${l}</button>`).join('');$('games').innerHTML=Object.entries({rand:RAND,mix3:MIX,...GAMES}).filter(([k,g])=>!g.cat||cat==='all'||g.cat===cat).map(([k,g])=>`<div class="game ${k===d.mode?'sel':''}" onclick="pickGame('${k}')"><span class="ic">${g.ic}</span><b>${g.n}</b><small>${g.d}</small></div>`).join('');
       $('rN').innerHTML=[3,5,10,15].map(n=>`<button class="${N===n?'':'secondary'}" onclick="setN(${n})">${n} جولات</button>`).join('');
-      $('howBox').innerHTML=`<span class="t">كيف تُلعب «${M.n}»؟</span>${d.mode==='rand'?'كل جولة بتطلع لعبة مختلفة، فبتجرب كل الأنواع! ':HOW[d.mode]}`;
+      $('howBox').innerHTML=`<span class="t">كيف تُلعب «${M.n}»؟</span>${d.mode==='rand'?'كل جولة بتطلع لعبة مختلفة من القسم المختار! ':d.mode==='mix3'?'النظام بيسحب 3 ألعاب عشوائية وبيدوّرهم بالجولات. ':HOW[d.mode]}`;
       $('btnStart').classList.toggle('hidden',!h||ids.length<3);$('waitHost').classList.remove('hidden');
       $('waitHost').textContent=h?(ids.length<3?'لازم 3 لاعبين على الأقل ':'اختر اللعبة وعدد الجولات واضغط ابدأ'):'بانتظار صاحب الغرفة يختار ويبدأ...'}
     if(st==='cham'){
@@ -735,7 +747,7 @@ function coldRender(){
  if(cs.tab===0)h=c.s.map((s,i)=>`<div class="sus ${cs.mk&&cs.mk[i]?'x':''}"><div class="face">${av(s.av,64)}</div><div class="si"><b>${s.n}</b> · ${s.a} سنة · ${s.j}<br><small>${s.b}</small><div class="acts"><button ${nm?'disabled':''} onclick="quiz(${i})">🎤 استجوب ${cs.cnt['s'+i]||0}/${s.i.length}</button><button class="secondary mk" onclick="mk(${i})">${cs.mk&&cs.mk[i]?'❌':'❓'}</button><button class="secondary" ${off?'disabled':''} onclick="acc(${i})">⚖️ اتهم</button></div></div></div>`).join('');
  if(cs.tab===1)h=c.l.map((l,i)=>`<div class="sus"><span class="gi" style="font-size:2rem">${l.ic}</span><div class="si"><b>${l.n}</b><div class="acts"><button ${nm?'disabled':''} onclick="srch(${i})">🔦 فتّش ${cs.cnt['l'+i]||0}/${l.k.length}</button></div></div></div>`).join('');
  if(cs.tab===2)h=cs.log.length?cs.log.map(x=>`<div class="clue"><span>${x.h}</span>${x.t}</div>`).join(''):'<p class="note">دفترك فاضي، حقّق أو فتّش 🔍</p>';
- $('cBody').innerHTML=h;$('cLocked').classList.toggle('hidden',!done);$('hintBtn').disabled=nm||cs.used>3||!!cs.hint}
+ if(cs.h!==h){const y=window.scrollY;$('cBody').innerHTML=h;cs.h=h;window.scrollTo(0,y)}$('cLocked').classList.toggle('hidden',!done);$('hintBtn').disabled=nm||cs.used>3||!!cs.hint}
 function coldHtml(d,P){const c=CASES[d.cold.i],A=d.answers||{};return finale(c,P,A)}
 function finale(c,P,A){const k=c.s[c.c];
  return `<div class="rvt">🚨</div><div class="fcard"><div class="fin"><div class="fback">?</div><div class="ffront">${av(k.av,100)}<h2>${esc(k.n)}</h2><div class="stamp big">المجرم</div></div></div></div><p class="why">${c.w}</p>`+Object.entries(P).map(([p,x],i)=>{const a=A[p],g=a&&a.s===c.c,s=a?c.s[a.s]:null;
@@ -787,6 +799,58 @@ CH.push(
 {n:"مواقع تواصل",w:"فيسبوك انستا تويتر سناب تيك_توك لينكدان ريديت تيليجرام ديسكورد يوتيوب بنترست واتساب تويتش سكايب ثريدز".split(' ')},
 {n:"طقس وفصول",w:"شتاء صيف ربيع خريف مطر ثلج عاصفة غيوم ضباب برد حر رعد برق رياح قوس_قزح صقيع".split(' ')},
 {n:"وظائف خيالية",w:"ساحر نينجا قرصان رائد_فضاء بطل_خارق مغامر جاسوس فارس تنين_مدرب ملك سندباد أمير مهرج عالم ذكاء_اصطناعي ديناصور".split(' ')});
+
+CASES.push(
+{t:"حريق مطعم الياسمين",x:"اندلع حريق بمطعم الياسمين 02:10 من أسطوانة غاز. المالك مديون ومؤمّن، والكل عنده رواية جاهزة.",
+ s:[SS("خالد",52,"مالك المطعم","عليه ديون وبوليصة تأمين جديدة.",[3,2,1,0,2],"قال إنه كان بالمستشفى من 01:00 بألم بالصدر.","قال إنه غادر المطعم قبل منتصف الليل بدقائق."),
+ SS("سلمى",35,"رئيسة الطباخين","راتبها متأخر شهرين.",[1,3,3,1,0],"قالت إنها سلّمت مفتاح المطبخ لريان ومشيت.","قالت إن الأسطوانات تُغلق دائماً بعد التسليم."),
+ SS("نبيل",44,"مورّد الغاز","فاتورته عند المالك متأخرة.",[4,0,2,2,3],"قال إنه سلّم الأسطوانات 23:00 وما رجع.","قال إن المؤقتات الميكانيكية موجودة بكل مطعم."),
+ SS("ريان",23,"نادل","جديد ومحتاج الوظيفة.",[0,4,0,3,6],"قال إنه خرج مع سلمى معاً 00:30.","قال إنه يخاف من النار من صغره.")],
+ l:[LL("المطبخ","🍳","مؤقت ميكانيكي 90 دقيقة على أسطوانة مفتوحة، والحريق 02:10.","قفاز مطبخ ورطوبة تدل على فتحها يدوياً بعد 00:30."),
+ LL("سجل الأبواب","🚪","خروج بالبطاقة: خالد 00:20، سلمى 00:30، ريان 00:55.","بطاقة نبيل ما استُخدمت بعد 23:10."),
+ LL("المستشفى","🏥","خالد دخل الطوارئ 01:00 بألم صدر حقيقي وموثق.","الطبيب: وصل بسيارته ومعه مفاتيحه فقط.")],
+ c:3,w:"المؤقت 90 دقيقة والحريق 02:10 يعني الضبط 00:40. خالد وسلمى خرجا قبل ذلك ونبيل ما رجع، وريان بقي حتى 00:55 وكذب بقوله إنه خرج مع سلمى."},
+{t:"لوحة المتحف الوطني",x:"سُرقت لوحة نادرة من المتحف الوطني ليلاً وعُلّقت مكانها نسخة. الإنذار ما صرخ، وكل مشتبه عنده حجة.",
+ s:[SS("عصام",50,"حارس ليلي","مناوب كل ليلة وراتبه قليل.",[4,1,2,1,0],"قال إنه كان بالطابق الثاني 03:00.","قال إنه ما ضغط الإنذار لأن الحساسات صامتة."),
+ SS("هشام",41,"مرمّم لوحات","يرسم تقليداً لأعمال مشهورة هواية.",[2,3,4,2,1],"قال إنه ما دخل القاعة بعد 17:00.","قال إن صبغة اللازورد عنده للترميم الرسمي فقط."),
+ SS("دانة",38,"أمينة المعرض","بيدها صلاحية طلب الصبغات والأنظمة.",[1,0,5,1,4],"قالت إنها سافرت بعد الحفل 02:00.","قالت إن رمز الحساسات عندها وعند المدير فقط."),
+ SS("عمر",30,"دليل سياحي","مديون ويحب المزاح.",[0,4,1,3,3],"قال إنه ما يعرف شيئاً عن الصبغات.","قال إنه غادر 03:30 مع مجموعة سياح.")],
+ l:[LL("القاعة 4","🖼️","الأصل سُحب من الخلف، والنسخة مرسومة بأزرق اللازورد النادر.","حساسات الحركة أُوقفت 03:00 عن بعد بتطبيق الأمينة."),
+ LL("ورشة الترميم","🎨","هشام اشترى اللازورد بإذن رسمي موثق للمشروع.","بصماته على الإطار طبيعية فهو يعمل عليه يومياً."),
+ LL("المطار والكاميرات","✈️","دانة سجّلت مغادرة 02:00 وهاتفها اتصل بالإنترنت من الصالة 03:00.","عمر ظهر بالكاميرات بجولة موثقة حتى 03:30.")],
+ c:2,w:"الإيقاف تم عن بعد بتطبيق الأمينة 03:00 وهاتفها كان متصلاً بينما هي بالمطار، وبيدها صلاحية الصبغات. هشام موثق رسمياً وعمر بجولة وعصام ما يملك الرمز."},
+{t:"نقص شحنة الذهب",x:"وصلت حاوية ذهب للمخزن بختم سليم، لكن وزنها نقص 40 كغ. السائق والمفتش والوكيلة كلهم تحت الشك.",
+ s:[SS("ماجد",46,"مفتش جمارك","عليه تحقيق قديم بالرشوة.",[3,1,4,0,2],"قال إنه فتّش الحاوية بالميناء ثم ختمها.","قال إنه ما دخل المخزن أبداً."),
+ SS("فارس",39,"سائق الشاحنة","توقف بالطريق ويحب القهوة.",[2,4,0,2,5],"قال إنه توقف 11 دقيقة للقهوة.","قال إنه ما لمس الختم."),
+ SS("غسان",55,"مدير المخزن","مفاتيح الأقفاص بعهدته.",[0,2,3,3,1],"قال إن المفتاح الثاني بقي بخزنته.","قال إنه استلم الحاوية 02:00."),
+ SS("رنا",33,"وكيلة الشحن","عدّلت أوراق الشحنة في الليل.",[1,0,1,1,4],"قالت إنها عدّلت المانيفست 02:30 لتصحيح خطأ مطبعي.","قالت إن الوزن عند البوابة كان صحيحاً.")],
+ l:[LL("ميزان الميناء","⚖️","الحاوية 21.4 طن بالميناء، مطابقة للمانيفست والختم سليم.","كاميرا البوابة: الختم سليم عند الخروج وماجد ختمها."),
+ LL("محطة الوقود","⛽","توقف الشاحنة 11 دقيقة والسائق اشترى قهوة فقط.","GPS: لا انحراف عن المسار."),
+ LL("المخزن","🏭","وزن الخروج 21.36 طن، والقفص الداخلي له مفتاحين.","سجل المفاتيح: الثاني استُلم باسم غسان 02:05 وأُعيد 02:40.")],
+ c:2,w:"الوزن كان سليماً بالميناء ونقص بالمخزن، والمفتاح الثاني بعهدة غسان بين 02:05 و02:40 وهو كذب بقوله إنه بالخزنة. رنا صححت خطأ مطبعياً وفارس وماجد خارج المخزن."},
+{t:"تحويل مصرفي مشبوه",x:"خرجت 80 ألف دينار من حساب شركة 14:07 بتحويل مزدوج التوكن. كل التوكنات سليمة والأنظمة ما اخترقت من الخارج.",
+ s:[SS("وليد",42,"محاسب","اكتشف التحويل بنفسه.",[2,3,2,1,0],"قال إنه لاحظ التحويل 14:30 وأبلغ فوراً.","قال إنه ما يعرف طريقة عمل التوكن."),
+ SS("هالة",29,"مسؤولة الأنظمة","الوحيدة بصلاحية الإدارة.",[1,1,4,0,6],"قالت إنها كانت بالغداء من 13:00 لـ14:30.","قالت إن إعادة ضبط التوكن تحتاج موافقة المدير."),
+ SS("سعيد",57,"مدير الفرع","توكنه هو الأساسي.",[3,4,3,2,2],"قال إن توكنه معه طول الاجتماع.","قال إنه ما فتح النظام ذلك اليوم."),
+ SS("زياد",19,"ابن المدير","اعترف إنه دخل حساب أبيه فضولاً سابقاً.",[0,0,0,3,3],"قال إنه كان مع أصدقائه.","قال إنه ما يفهم بالبرمجة.")],
+ l:[LL("سجل النظام","💻","التحويل جُهّز بتوكن المدير بعد إعادة ضبطه 13:50 من لوحة الإدارة.","الضبط من لوحة الإدارة بصلاحية مسؤول النظام فقط."),
+ LL("بطاقات الدخول","🪪","غرفة السيرفرات: دخلتها هالة 13:45 وخرجت 14:12.","وليد وزياد ما دخلا، وسعيد باجتماع مصوّر 13:30-15:00."),
+ LL("الكافيتيريا","☕","فاتورة غداء هالة 13:20 ثم لا شيء بعدها.","كاميرا: زياد مع أصحابه ببث مباشر 13:00-14:30.")],
+ c:1,w:"إعادة ضبط توكن المدير 13:50 تحتاج مسؤول النظام، وهالة كانت بغرفة السيرفرات 13:45-14:12 وكذبت بالغداء. سعيد وزياد موثقان ووليد اكتشف فقط."},
+{t:"اختفاء الحصان الأصيل",x:"اختفى حصان عربي أصيل بمليون دينار من الإسطبل ليلاً بدون كسر قفل. الدافع عند الجميع.",
+ s:[SS("منصور",48,"مدرب","رفض عرض شراء كبير.",[3,0,1,1,1],"قال إنه نام بالمكتب بعد منتصف الليل.","قال إنه ما سمح لأحد بالدخول."),
+ SS("يعقوب",27,"سايس","راتبه ضعيف وخايف على وظيفته.",[1,3,0,2,4],"قال إنه سمع شخصاً ليلاً وظنه الطبيب.","قال إنه ما يعرف شيئاً عن المخدرات."),
+ SS("الشيخ ناصر",60,"مالك منافس","يتمنى الحصان من سنين.",[4,4,5,0,5],"قال إنه يشتهي الحصان لكن لا يسرق.","قال إن مقطورته معطلة."),
+ SS("د. لؤي",40,"طبيب بيطري","عيادته متعثرة ماليّاً.",[2,2,3,3,0],"قال إنه راجع الحصان 10 مساءً فقط.","قال إنه يحتاج المال لعيادته.")],
+ l:[LL("الإسطبل","🐎","المخدر زايلازين وبجرعة تحتاج حساب وزن الحصان بدقة.","لا كسر بالأبواب، والبيطري مسموح له بالدخول ليلاً بتصريح."),
+ LL("سجل الصيدلية","💊","لؤي سحب أمبولين بدل واحد ذلك الأسبوع.","ناصر ما عنده صلاحية أدوية بيطرية."),
+ LL("الطريق","🚚","فاتورة ورشة: مقطورة ناصر بالتصليح منذ أسبوع.","كاميرا الطريق: مقطورة بيضاء مستأجرة 03:10 باسم شركة وهمية.")],
+ c:3,w:"المخدر يحتاج خبرة وحساب وزن، وأمبول زائد سُحب باسم لؤي، ومقطورة ناصر معطلة فالمستأجرة ليست له. منصور وناصر مشتبهان بالدافع فقط، ويعقوب سمع فقط."});
+
+/* ====== 3D: مكعبات خلفية + ميلان البطاقات ====== */
+for(let i=0;i<9;i++){const c=document.createElement('div');c.className='bgc';c.style.cssText=`--s:${28+rnd(40)}px;left:${rnd(95)}%;top:${rnd(90)}%;animation-duration:${14+rnd(16)}s;animation-delay:-${rnd(20)}s`;c.innerHTML='<i></i>'.repeat(6);document.body.appendChild(c)}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const t=e.target.closest&&e.target.closest('.game,.gc');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});
+document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('.game,.gc');if(t)t.style.transform=''});
 </script>
 </body>
 </html>
