@@ -1210,70 +1210,110 @@ window.NXA=async(D,A,P,to)=>{
 
 /* ====== مملكة المعلومات: لعبة أساسية مستقلة ====== */
 const KC=['#ef4444','#3b82f6','#10b981','#a855f7','#f59e0b','#ec4899'],PICK_T=20,Q_T=15,KCATS=[...new Set(KDB.map(q=>q.category))];
-const KM={arab:{n:'🌍 العالم العربي',w:10,t:[['المغرب',0,2],['الجزائر',1,2],['تونس',2,1],['ليبيا',3,2],['مصر',4,2],['السودان',4,3],['موريتانيا',0,3],['لبنان',5,0],['فلسطين',5,1],['سوريا',6,0],['الأردن',6,1],['العراق',7,0],['السعودية',6,2],['الكويت',8,1],['الإمارات',8,2],['اليمن',7,3],['عُمان',9,3],['قطر',7,2],['جيبوتي',7,4],['الصومال',8,4]]},
- jor:{n:'🇯🇴 الأردن',w:4,t:[['إربد',1,0],['المفرق',3,0],['عجلون',0,1],['جرش',1,1],['الزرقاء',2,1],['عمّان',1,2],['البلقاء',0,2],['مادبا',1,3],['الكرك',1,4],['الطفيلة',1,5],['معان',2,5],['العقبة',2,6]]},
- fan:{n:'🐉 ممالك خيالية',w:4,t:[['🐉 التنين',0,0],['🌲 الغابة',1,0],['❄️ الجليد',2,0],['🏜️ الصحراء',3,0],['🏝️ الجزر',0,1],['🌙 القمر',1,1],['👑 الذهب',2,1],['🌑 الظلال',3,1],['🌋 البراكين',0,2],['☁️ الغيوم',1,2],['🗿 الأطلال',2,2],['💎 الجواهر',3,2]]}};
+const KM={
+arab:{n:'🌍 الشرق الأوسط',w:500,h:360,t:[
+['لبنان','120,40 155,40 155,85 120,85',137,65,[1,2]],
+['سوريا','155,20 275,20 265,95 155,85',215,58,[0,2,3,4]],
+['فلسطين','115,85 155,85 150,155 115,155',133,122,[0,1,3,5]],
+['الأردن','155,85 225,90 215,155 150,155',185,122,[1,2,4,6]],
+['العراق','275,20 385,35 375,135 265,95',325,78,[1,3,6,7]],
+['مصر','20,120 115,120 115,255 20,255',68,188,[2,6]],
+['السعودية','150,155 375,135 395,275 185,275',275,210,[3,4,5,7,8,9,10,11]],
+['الكويت','355,115 395,115 395,150 355,150',375,134,[4,6]],
+['قطر والبحرين','385,175 420,175 420,215 385,215',402,197,[6,9]],
+['الإمارات','395,215 455,215 450,255 395,255',425,237,[6,8,10]],
+['عُمان','395,255 475,255 455,330 380,315',430,290,[6,9,11]],
+['اليمن','215,275 380,275 370,340 215,340',295,310,[6,10]]]},
+jor:{n:'🇯🇴 خريطة الأردن (12 محافظة)',w:420,h:460,t:[
+['إربد','120,20 205,20 195,70 120,70',162,47,[1,2,3]],
+['المفرق','205,20 390,20 365,135 230,115 195,70',290,72,[0,3,4]],
+['عجلون','120,70 165,70 165,105 115,105',142,90,[0,3,5]],
+['جرش','165,70 210,70 210,105 165,105',188,90,[0,1,2,4,5]],
+['الزرقاء','210,105 365,135 340,210 210,185',280,160,[1,3,5,6]],
+['البلقاء','105,105 175,105 175,165 100,165',138,138,[2,3,4,6,7]],
+['عمّان','175,105 340,210 295,260 165,220 175,165',225,195,[4,5,7,8,10]],
+['مادبا','100,165 170,165 165,225 100,225',135,198,[5,6,8]],
+['الكرك','95,225 185,225 180,295 90,295',140,262,[6,7,9,10]],
+['الطفيلة','85,295 170,295 165,355 80,355',125,327,[8,10,11]],
+['معان','170,245 315,260 285,410 155,390',230,330,[6,8,9,11]],
+['العقبة','65,355 160,355 145,440 55,440',108,400,[9,10]]]},
+fan:{n:'🐉 جزيرة الممالك (تخيلية)',w:440,h:380,t:[
+['جبال التنين','140,20 290,20 265,95 165,95',215,60,[1,2,4]],
+['غابة الزمرد','50,65 165,65 165,165 40,150',105,118,[0,3,4]],
+['قمم الجليد','265,65 390,75 385,170 265,155',328,120,[0,4,5]],
+['ساحل القراصنة','35,150 140,165 130,265 25,250',82,210,[1,4,6]],
+['قلب المملكة','140,95 265,95 275,225 130,225',202,162,[0,1,2,3,5,6,7]],
+['وادي الحمم','265,155 395,170 385,275 275,255',332,218,[2,4,7]],
+['صحراء الذهب','35,250 185,225 175,350 55,340',115,295,[3,4,7]],
+['أطلال الظلال','185,225 375,275 345,355 175,350',268,305,[4,5,6]]]}};
+const adj=(T,a,b)=>(T[a][4]||[]).includes(+b)||(T[b][4]||[]).includes(+a);
 let kdKey='',kdR=0,kdS={t:[],sh:null,mode:0,dg:0},kdBusy=0,kdUsed={};
 const dist=(T,a,b)=>Math.max(Math.abs(T[a][1]-T[b][1]),Math.abs(T[a][2]-T[b][2]));
 window.createKD=async()=>{if(window.__authFail)return alert(AUTHMSG);const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
  await set(ref(db,`rooms/${code}`),{host:me,type:'kd',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',x:XT()}},kd:{map:'arab',R:6,cat:'all',ph:'lobby'}});listen(code)};
 window.kdSet=(a,v)=>{if(data?.host===me)update(R(),{['kd/'+a]:v})};
 window.kdLobby=()=>{const k=data.kd,u={kd:{map:k.map,R:k.R,cat:k.cat,ph:'lobby'}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
-const CL=5,TURNS=5,KDH2='🗺️ <b>الاستيلاء:</b> 5 أسئلة للكل، اللي يجاوب صح بالأسرع يختار بلد أول.<br>🎲 <b>الترتيب:</b> سؤال رقمي، الأقرب يبدأ.<br>⚔️ <b>الأدوار:</b> 5 أدوار لكل لاعب بالتناوب: هاجم أرض فاضية (سؤال إلك لحالك) أو أرض خصم مجاورة (سؤال للاثنين، وإذا صح الاثنين: سؤال أرقام والأقرب بيفوز).';
-const adj=(T,a,b)=>dist(T,a,b)<=1;
+const TURNS=4,KDH2='🏰 كل لاعب بياخد قلعة (3 أبراج = 1000 نقطة)، والأرض العادية 200.<br>🗺️ <b>التوسع:</b> أسئلة تخمين رقمي للكل، الأقرب بياخد أرضين والثاني أرض (لازم ملاصقة لأراضيه) لحد ما تخلص الأراضي الفاضية.<br>⚔️ <b>المعارك:</b> 4 جولات بترتيب متغير. هاجم أرض خصم ملاصقة بسؤال MCQ: المهاجم صح والمدافع غلط = بتستولي. المدافع صح = فشل الهجوم و+100 دفاع. الاثنين صح = سؤال أرقام والأقرب بيفوز.<br>💥 <b>القلعة:</b> كل انتصار عليها بيسقط برج، ولما تسقط الثلاثة بيطلع صاحبها وأراضيه بتروح للمهاجم.<br>🏁 الأعلى نقاطاً بيفوز.';
+function kdAvail(k,p){const T=KM[k.map].t,own=k.own||{},fr=T.map((_,i)=>i).filter(i=>!own[i]),a=fr.filter(i=>Object.keys(own).some(r=>own[r]===p&&adj(T,r,i)));return a.length?a:fr}
 function kdQ(pu,ty,ps,x={}){return{pu,ty,qi:kdPick(ty==='mcq'?'mcq':'numeric',data.kd.cat),ps,t0:now(),...x}}
-window.kdGo=async()=>{const d=data,k=d.kd,ids=Object.keys(d.players),col={},up={};ids.forEach((p,i)=>{col[p]=i;up[`players/${p}/score`]=0});kdUsed={};up.state='kd';up.kd={map:k.map,R:k.R,cat:k.cat,ph:'Q',cl:1,col,own:{},wn:{},Q:kdQ('claim','mcq',ids)};await update(R(),up)};
+window.kdGo=async()=>{const d=data,k=d.kd,ids=Object.keys(d.players),T=KM[k.map].t,col={},own={},cap={},tw={},pick=[],up={};ids.forEach((p,i)=>col[p]=i);
+ const D=(a,b)=>{const s={[a]:0},q=[a];while(q.length){const x=q.shift();if(x==b)return s[x];T.forEach((_,y)=>{if(s[y]===undefined&&adj(T,x,y)){s[y]=s[x]+1;q.push(y)}})}return 99};
+ let pool=T.map((_,i)=>i);while(pick.length<ids.length){let b=-1,bs=-1;pool.forEach(i=>{const s=pick.length?Math.min(...pick.map(j=>D(i,j))):rnd(9);if(s>bs){bs=s;b=i}});pick.push(b);pool=pool.filter(i=>i!==b)}
+ ids.forEach((p,i)=>{own[pick[i]]=p;cap[pick[i]]=1;tw[pick[i]]=3;up[`players/${p}/score`]=1000});kdUsed={};up.state='kd';
+ up.kd={map:k.map,R:k.R,cat:k.cat,ph:'Q',col,own,cap,tw,db:{},el:{},Q:kdQ('exp','num',ids)};await update(R(),up)};
 window.kdAns=v=>{const k=data.kd,Q=k.Q;if(k.ph!=='Q'||!Q.ps.includes(me)||(Q.a||{})[me])return;set(R('kd/Q/a/'+me),{v,t:now()})};
 window.kdNum=()=>{const v=parseFloat($('kdNum').value);if(!isNaN(v))window.kdAns(v)};
+window.kdSkip=()=>{const k=data.kd;if(k.ph==='turn'&&k.tu[k.ti]===me)update(R(),{'kd/t0':0})};
 window.kdTap=i=>{const k=data.kd,T=KM[k.map].t,own=k.own||{},o=own[i];
- if(k.ph==='pick'&&k.po[k.pi]===me){if(o)return toast('الأرض مأخوذة');return update(R(),{['kd/own/'+i]:me,'kd/pi':k.pi+1,'kd/t0':now()})}
- if(k.ph==='turn'&&k.tu[k.ti]===me){if(o===me)return toast('هاي أرضك! اختار هدف');
-  if(o&&!Object.keys(own).some(r=>own[r]===me&&adj(T,r,i)))return toast('لازم تكون مجاورة لأراضيك');
-  return update(R(),{'kd/ph':'Q','kd/Q':kdQ('atk','mcq',o?[me,o]:[me],{tg:i,at:me,df:o||null})})}};
-function kdSc(d,own,wn){const up={};Object.keys(d.players).forEach(p=>up[`players/${p}/score`]=Object.values(own).filter(o=>o===p).length*100+(wn[p]||0)*50);return up}
-async function kdNext(d,t,free){const k=d.kd,ids=Object.keys(d.players);if(k.cl<CL&&free.length)return update(R(),{'kd/cl':k.cl+1,'kd/ph':'Q','kd/po':null,'kd/Q':kdQ('claim','mcq',ids)});
- return update(R(),{'kd/ph':'Q','kd/po':null,'kd/Q':kdQ('ord','num',ids),...kdSc(d,k.own||{},k.wn||{})})}
-async function kdAfter(d,t){const k=d.kd,ti=k.ti+1;return update(R(),ti>=k.tu.length?{'kd/ph':'end','kd/t1':t,'kd/msg':null}:{'kd/ph':'turn','kd/ti':ti,'kd/t0':t,'kd/msg':null})}
+ if(k.ph==='pick'&&k.po[k.pi]===me){if(!kdAvail(k,me).includes(i))return toast(o?'الأرض مأخوذة':'لازم أرض ملاصقة لأراضيك');return update(R(),{['kd/own/'+i]:me,'kd/pi':k.pi+1,'kd/t0':now()})}
+ if(k.ph==='turn'&&k.tu[k.ti]===me){if(!o)return toast('الأراضي الفاضية خلصت، هاجم خصم');if(o===me)return toast('هاي أرضك! اختار هدف');
+  if(!Object.keys(own).some(r=>own[r]===me&&adj(T,r,i)))return toast('لازم تكون مجاورة لأراضيك');
+  return update(R(),{'kd/ph':'Q','kd/Q':kdQ('atk','mcq',[me,o],{tg:i,at:me,df:o})})}};
+function kdSc(d,own,cap,db){const up={};Object.keys(d.players).forEach(p=>up[`players/${p}/score`]=Object.keys(own).filter(i=>own[i]===p).reduce((s,i)=>s+(cap[i]?1000:200),0)+(db[p]||0)*100);return up}
+async function kdNext(d,t,free){const k=d.kd,ids=Object.keys(d.players);if(free.length)return update(R(),{'kd/ph':'Q','kd/po':null,'kd/Q':kdQ('exp','num',ids)});
+ const tu=[];for(let r=0;r<TURNS;r++)ids.forEach((_,i)=>tu.push(ids[(i+r)%ids.length]));
+ return update(R(),{'kd/ph':'turn','kd/po':null,'kd/Q':null,'kd/tu':tu,'kd/ti':0,'kd/ord':ids,'kd/t0':t,'kd/msg':null})}
+async function kdAfter(d,t){const k=d.kd,el=k.el||{},tu=k.tu;let ti=k.ti+1;while(ti<tu.length&&el[tu[ti]])ti++;const alive=Object.keys(d.players).filter(p=>!el[p]);
+ return update(R(),ti>=tu.length||alive.length<2?{'kd/ph':'end','kd/t1':t,'kd/msg':null}:{'kd/ph':'turn','kd/ti':ti,'kd/t0':t,'kd/msg':null})}
 async function kdRes(d,t){const k=d.kd,Q=k.Q,a=Q.a||{};if(!(Q.ps.every(p=>a[p])||t-Q.t0>=Q_T*1000))return;
- const B=KDB[Q.qi],ok=p=>a[p]&&a[p].v===B.correctIndex,own=k.own||{},wn=k.wn||{},P=d.players,nm=p=>P[p]?.name||'؟',dif=p=>a[p]?Math.abs(a[p].v-B.answer):1e18;
- if(Q.pu==='claim'){const po=Q.ps.filter(ok).sort((x,y)=>a[x].t-a[y].t),free=KM[k.map].t.map((_,i)=>i).filter(i=>!own[i]);
-  if(!po.length||!free.length)return kdNext(d,t,free);return update(R(),{'kd/ph':'pick','kd/po':po,'kd/pi':0,'kd/t0':t,'kd/Q':null})}
- if(Q.pu==='ord'){const o=[...Q.ps].sort((x,y)=>dif(x)-dif(y)),tu=[];for(let r=0;r<TURNS;r++)tu.push(...o);return update(R(),{'kd/ph':'turn','kd/tu':tu,'kd/ti':0,'kd/ord':o,'kd/t0':t,'kd/Q':null,'kd/msg':'🎲 الجواب: '+B.answer+(B.unit?' '+B.unit:'')})}
- const tn=KM[k.map].t[Q.tg][0],fin=(w,m)=>{const up={'kd/ph':'show','kd/t1':t,'kd/Q':null,'kd/msg':m,'kd/tg':Q.tg},o2={...own},w2={...wn};if(w===Q.at){up['kd/own/'+Q.tg]=Q.at;o2[Q.tg]=Q.at;w2[Q.at]=(wn[Q.at]||0)+1;up['kd/wn/'+Q.at]=w2[Q.at]}return update(R(),{...up,...kdSc(d,o2,w2)})};
- if(Q.pu==='tie'){const w=Q.ps.slice().sort((x,y)=>dif(x)-dif(y)||(x===Q.df?-1:1))[0];return fin(w,`🎯 الجواب ${B.answer}${B.unit?' '+B.unit:''} — ${nm(w)} الأقرب! ${w===Q.at?'سيطر على':'دافع عن'} «${tn}»`)}
+ const B=KDB[Q.qi],ok=p=>a[p]&&a[p].v===B.correctIndex,own=k.own||{},cp=k.cap||{},tw=k.tw||{},db=k.db||{},P=d.players,nm=p=>P[p]?.name||'؟',dif=p=>a[p]?Math.abs(a[p].v-B.answer):1e18,T=KM[k.map].t;
+ if(Q.pu==='exp'){const r=[...Q.ps].sort((x,y)=>dif(x)-dif(y)||(a[x]?.t||1e18)-(a[y]?.t||1e18)),fr=T.map((_,i)=>i).filter(i=>!own[i]),po=[r[0],r[0],...(r[1]?[r[1]]:[])].slice(0,fr.length);
+  return update(R(),{'kd/ph':'pick','kd/po':po,'kd/pi':0,'kd/t0':t,'kd/Q':null,'kd/msg':`🎯 الجواب ${B.answer}${B.unit?' '+B.unit:''} — الأقرب ${nm(r[0])}${r[1]?'، والثاني '+nm(r[1]):''}`})}
+ const tn=T[Q.tg][0],fin=(w,m)=>{const up={'kd/ph':'show','kd/t1':t,'kd/Q':null,'kd/tg':Q.tg},o2={...own},db2={...db};
+  if(w===Q.at){if(cp[Q.tg]){const n=(tw[Q.tg]??3)-1;up['kd/tw/'+Q.tg]=n;if(n>0)m+=` 🗼 سقط برج، باقي ${n}`;else{up['kd/el/'+Q.df]=1;Object.keys(own).forEach(r=>{if(own[r]===Q.df){o2[r]=Q.at;up['kd/own/'+r]=Q.at}});m+=` 💥 سقطت قلعة ${nm(Q.df)} وطلع من اللعبة!`}}else{o2[Q.tg]=Q.at;up['kd/own/'+Q.tg]=Q.at}}
+  else if(w===Q.df){db2[Q.df]=(db[Q.df]||0)+1;up['kd/db/'+Q.df]=db2[Q.df];m+=' (+100 دفاع)'}
+  up['kd/msg']=m;return update(R(),{...up,...kdSc(d,o2,cp,db2)})};
+ if(Q.pu==='tie'){const w=Q.ps.slice().sort((x,y)=>dif(x)-dif(y)||(x===Q.df?-1:1))[0];return fin(w,`🎯 الجواب ${B.answer}${B.unit?' '+B.unit:''} — ${nm(w)} الأقرب! ${w===Q.at?'هجوم ناجح على':'دفاع ناجح عن'} «${tn}»`)}
  const C=Q.ps.filter(ok);
- if(!Q.df)return C.length?fin(Q.at,`✅ ${nm(Q.at)} سيطر على «${tn}»`):fin(null,`❌ ${nm(Q.at)} جاوب غلط، «${tn}» بتبقى فاضية`);
  if(C.length===2)return update(R(),{'kd/Q':kdQ('tie','num',C,{tg:Q.tg,at:Q.at,df:Q.df})});
- if(C[0]===Q.at)return fin(Q.at,`⚔️ ${nm(Q.at)} جاوب صح والمدافع غلط — «${tn}» انسيطر عليها!`);
- return fin(null,C.length?`🛡️ ${nm(Q.df)} صمد وحمى «${tn}»`:`😅 الاثنين غلط، «${tn}» بتبقى لصاحبها`)}
+ if(C[0]===Q.at)return fin(Q.at,`⚔️ ${nm(Q.at)} جاوب صح والمدافع غلط — هجوم ناجح على «${tn}»!`);
+ return fin(C.length?Q.df:null,C.length?`🛡️ ${nm(Q.df)} صمد وفشل الهجوم على «${tn}»`:`😅 الاثنين غلط، «${tn}» بتبقى لصاحبها`)}
 async function kdHost(d){const k=d.kd;if(d.host!==me||kdBusy||!k||!k.ph||k.ph==='lobby'||k.ph==='end')return;kdBusy=1;try{const t=now(),own=k.own||{},free=KM[k.map].t.map((_,i)=>i).filter(i=>!own[i]);
  if(k.ph==='Q')await kdRes(d,t);
- else if(k.ph==='pick'){if(k.pi>=k.po.length||!free.length)await kdNext(d,t,free);else if(t-k.t0>=PICK_T*1000)await update(R(),{['kd/own/'+free[rnd(free.length)]]:k.po[k.pi],'kd/pi':k.pi+1,'kd/t0':t})}
+ else if(k.ph==='pick'){if(k.pi>=k.po.length||!free.length)await kdNext(d,t,free);else if(t-k.t0>=PICK_T*1000){const av=kdAvail(k,k.po[k.pi]);await update(R(),{['kd/own/'+av[rnd(av.length)]]:k.po[k.pi],'kd/pi':k.pi+1,'kd/t0':t})}}
  else if(k.ph==='turn'){if(t-k.t0>=PICK_T*1000)await kdAfter(d,t)}
  else if(k.ph==='show'&&t-k.t1>=5000)await kdAfter(d,t)}catch(e){console.error(e)}kdBusy=0}
 setInterval(()=>{if(data&&data.type==='kd')kdHost(data)},500);
-function mapH(d,hl=[]){const k=d.kd,M=KM[k.map],own=k.own||{},col=k.col||{},S=100,W=M.w*S,H=(Math.max(...M.t.map(x=>x[2]))+1)*S,fs=M.w>6?21:17,bg=EQ().mp?MAPT[EQ().mp]:'';
- const T=M.t.map(([n,x,y],i)=>({n,x:x*S,y:y*S,i,o:own[i]}));
- return `<svg viewBox="-50 -50 ${W+100} ${H+100}" style="width:100%;display:block;border-radius:18px;margin:10px 0;box-shadow:0 8px 20px #0006;background:${bg||'linear-gradient(160deg,#0b4a6f,#0a2f4d)'}"><defs><pattern id="wv" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10Q10 0 20 10T40 10" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/></pattern><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8c4"/><stop offset="1" stop-color="#d8c58b"/></linearGradient></defs><style>@keyframes kp{50%{stroke-opacity:.2}}.hl{animation:kp 1s infinite}</style><rect x="-50" y="-50" width="${W+100}" height="${H+100}" fill="url(#wv)"/>`
- +T.map(t=>`<rect x="${t.x}" y="${t.y}" width="${S}" height="${S}" rx="22" fill="#8a7440" stroke="#8a7440" stroke-width="26" stroke-linejoin="round" opacity=".55"/>`).join('')
- +T.map(t=>{const c=t.o?KC[col[t.o]??0]:'url(#lf)',h=hl.includes(t.i);return `<g onclick="kdTap(${t.i})" style="cursor:pointer"><rect x="${t.x+3}" y="${t.y+3}" width="${S-6}" height="${S-6}" rx="18" fill="${c}" stroke="#0007" stroke-width="3"/><rect x="${t.x+8}" y="${t.y+8}" width="${S-16}" height="${(S-16)/2}" rx="12" fill="#fff" opacity="${t.o?.2:.25}"/>${h?`<rect class="hl" x="${t.x+3}" y="${t.y+3}" width="${S-6}" height="${S-6}" rx="18" fill="none" stroke="#fde047" stroke-width="7"/>`:''}${t.o?`<text x="${t.x+S/2}" y="${t.y+26}" font-size="22" text-anchor="middle">🏰</text>`:''}<text x="${t.x+S/2}" y="${t.y+S/2+(t.o?14:8)}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${t.o?'#fff':'#4a3b1a'}" ${t.o?'stroke="#0008" stroke-width="3" paint-order="stroke"':''}>${t.n}</text></g>`}).join('')+'</svg>'}
+function mapH(d,hl=[]){const k=d.kd,M=KM[k.map],own=k.own||{},col=k.col||{},bg=EQ().mp?MAPT[EQ().mp]:'';
+return `<svg viewBox="0 0 ${M.w} ${M.h}" style="width:100%;height:auto;display:block;border-radius:18px;margin:10px 0;box-shadow:0 10px 25px #0008;background:${bg||'radial-gradient(circle at 50% 40%,#0e5a8a,#07253d)'}"><defs><pattern id="wv" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10Q10 0 20 10T40 10" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/></pattern><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8c4"/><stop offset="1" stop-color="#d4be80"/></linearGradient><filter id="shd" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/></filter></defs><style>@keyframes kp{50%{stroke-opacity:.25;stroke-width:6}}.hl{animation:kp 1s infinite}</style><rect width="${M.w}" height="${M.h}" fill="url(#wv)"/><g filter="url(#shd)">`
++M.t.map(([n,pts,cx,cy],i)=>{const o=own[i],c=o?KC[col[o]??0]:'url(#lf)',h=hl.includes(i);return `<g onclick="kdTap(${i})" style="cursor:pointer"><polygon points="${pts}" fill="${c}" stroke="${h?'#fde047':'#2b1d08'}" stroke-width="${h?4:2.5}" stroke-linejoin="round" class="${h?'hl':''}"/>${o?`<text x="${cx}" y="${cy-8}" font-size="${(k.cap||{})[i]?15:18}" text-anchor="middle">${(k.cap||{})[i]?'🏰'+'🗼'.repeat(Math.max(0,(k.tw||{})[i]??3)):'🚩'}</text>`:''}<text x="${cx}" y="${cy+(o?11:5)}" font-size="${M.w>450?12:13}" font-weight="900" text-anchor="middle" fill="${o?'#fff':'#3a280c'}" ${o?'stroke="#0009" stroke-width="3" paint-order="stroke"':''}>${n}</text></g>`}).join('')+'</g></svg>'}
 function kdRender(d){const k=d.kd,P=d.players||{},ids=Object.keys(P),B=$('kdBody'),host=d.host===me,T=KM[k.map].t,nm=i=>T[i][0],own=k.own||{},pn=p=>esc(P[p]?.name||'؟'),free=T.map((_,i)=>i).filter(i=>!own[i]);
  const leg=`<div style="text-align:center">${ids.map(p=>{const n=Object.values(own).filter(o=>o===p).length;return `<span class="chip" style="border:2px solid ${KC[(k.col||{})[p]??0]}">${SK3(P[p],26)} ${NP(P[p])}${k.ph==='lobby'?'':' · '+n+'🏰'}</span>`}).join('')}</div>`;
  const sorted=Object.values(P).sort((a,b)=>b.score-a.score),board=`<h3>ترتيب النقاط:</h3>`+sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>${p.score} نقطة</strong></div>`).join('');let h='';
  if(k.ph==='lobby')h=`<div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود المباراة ⚔️</div><div class="room-code">${room}</div></div><button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button><h3>اللاعبون (${ids.length}/6):</h3>${leg}`
   +(host?`<h3>الخريطة:</h3><div class="tabs">${Object.entries(KM).map(([m,x])=>`<button class="${k.map===m?'on':''}" onclick="kdSet('map','${m}')">${x.n}</button>`).join('')}</div><h3>تصنيف الأسئلة:</h3><select onchange="kdSet('cat',this.value)" style="width:100%;padding:12px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:12px">${['all',...KCATS].map(c=>`<option value="${c}" ${k.cat===c?'selected':''}>${c==='all'?'كل التصنيفات':c}</option>`).join('')}</select>`:`<p class="note">${KM[k.map].n} · ${k.cat==='all'?'كل التصنيفات':k.cat}</p>`)
   +`<div class="box">${KDH2}</div><button class="secondary" onclick="leave()">🚪 خروج</button>`+(host?`<button ${ids.length<2?'disabled':''} onclick="kdGo()">${ids.length<2?'لازم لاعبين على الأقل':'ابدأ المواجهة ⚔️'}</button>`:'<p class="note">بانتظار صاحب الغرفة...</p>');
- else if(k.ph==='Q'){const Q=k.Q,q=KDB[Q.qi],a=Q.a||{},mine=Q.ps.includes(me),tt={claim:`🗺️ جولة استيلاء ${k.cl}/${CL} — جاوب صح وبسرعة!`,ord:'🎲 سؤال الترتيب: الأقرب بيبدأ أول',atk:`⚔️ ${pn(Q.at)} بيهاجم «${nm(Q.tg)}»${Q.df?' ضد '+pn(Q.df):''}`,tie:`🎯 تعادل على «${nm(Q.tg||0)}»! الأقرب للرقم بيفوز`}[Q.pu];
+ else if(k.ph==='Q'){const Q=k.Q,q=KDB[Q.qi],a=Q.a||{},mine=Q.ps.includes(me),tt={exp:'🗺️ توسّع — خمّن الرقم: الأقرب بياخد أرضين والثاني أرض',atk:`⚔️ ${pn(Q.at)} بيهاجم «${nm(Q.tg||0)}»${(k.cap||{})[Q.tg]?' 🏰 (قلعة)':''} ضد ${pn(Q.df)}`,tie:`🎯 تعادل على «${nm(Q.tg||0)}»! الأقرب للرقم بيفوز`}[Q.pu];
   h=leg+`<h3>${tt}</h3><div class="tnum" id="kdT"></div><div class="box"><span class="t">${esc(q.category)}</span>${esc(q.question)}</div>`+(mine&&!a[me]?(Q.ty==='mcq'?q.options.map((t,i)=>`<div class="vote" onclick="kdAns(${i})">${esc(t)}</div>`).join(''):`<input type="number" id="kdNum" inputmode="decimal" placeholder="جوابك${q.unit?' ('+esc(q.unit)+')':''}"><button onclick="kdNum()">ثبّت 🎯</button>`):`<p class="msg">${mine?'تم تثبيت إجابتك ✅ بانتظار الباقي...':'👀 إنت بتتفرج'}</p>`)+`<div style="text-align:center">${Q.ps.map(p=>`<span class="chip">${pn(p)}${a[p]?' ✅':' ⏳'}</span>`).join('')}</div>`+mapH(d)}
- else if(k.ph==='pick'){const cp=k.po[k.pi];h=leg+`<h3>🗺️ اختيار البلاد (جولة ${k.cl}/${CL})</h3><div class="tnum" id="kdT"></div><div style="text-align:center">${k.po.map((p,i)=>`<span class="chip" style="${i===k.pi?'border:2px solid #fde047':i<k.pi?'opacity:.5':''}">${i+1}⚡ ${pn(p)}</span>`).join('')}</div><p class="msg">${cp===me?'🎯 دورك! اضغط على أرض فاضية':'⏳ '+pn(cp)+' بيختار...'}</p>`+mapH(d,cp===me?free:[])}
- else if(k.ph==='turn'){const n=k.ord.length,cp=k.tu[k.ti],mine=Object.keys(own).filter(r=>own[r]===me),hl=cp===me?T.map((_,i)=>i).filter(i=>own[i]!==me&&(!own[i]||mine.some(r=>adj(T,r,i)))):[];
-  h=leg+`<h3>⚔️ دور ${pn(cp)} — جولة ${Math.floor(k.ti/n)+1}/${TURNS}</h3><div class="tnum" id="kdT"></div>${k.msg?`<p class="note">${esc(k.msg)}</p>`:''}<p class="msg">${cp===me?'🎯 اختار أرض فاضية أو أرض خصم مجاورة لأراضيك (المضيئة)':'⏳ بانتظار هجوم '+pn(cp)}</p>`+mapH(d,hl)+board}
+ else if(k.ph==='pick'){const cp=k.po[k.pi];h=leg+`<h3>🗺️ توزيع الأراضي</h3><div class="tnum" id="kdT"></div>${k.msg?`<p class="note">${esc(k.msg)}</p>`:''}<div style="text-align:center">${k.po.map((p,i)=>`<span class="chip" style="${i===k.pi?'border:2px solid #fde047':i<k.pi?'opacity:.5':''}">${i+1} ${pn(p)}</span>`).join('')}</div><p class="msg">${cp===me?'🎯 دورك! اختار أرض فاضية ملاصقة لأراضيك (المضيئة)':'⏳ '+pn(cp)+' بيختار...'}</p>`+mapH(d,cp===me?kdAvail(k,me):[])}
+ else if(k.ph==='turn'){const n=k.ord.length,cp=k.tu[k.ti],mine=Object.keys(own).filter(r=>own[r]===me),hl=cp===me?T.map((_,i)=>i).filter(i=>own[i]&&own[i]!==me&&mine.some(r=>adj(T,r,i))):[];
+  h=leg+`<h3>⚔️ دور ${pn(cp)} — جولة ${Math.floor(k.ti/n)+1}/${TURNS}</h3><div class="tnum" id="kdT"></div><p class="msg">${cp===me?(hl.length?'🎯 اختار أرض خصم ملاصقة لأراضيك (المضيئة)':'ما في أهداف متاحة'):'⏳ بانتظار هجوم '+pn(cp)}</p>`+(cp===me&&!hl.length?'<button class="secondary" onclick="kdSkip()">تخطي الدور ⏭️</button>':'')+mapH(d,hl)+board}
  else if(k.ph==='show')h=leg+`<h3>📊 نتيجة الهجوم</h3><p class="msg">${esc(k.msg||'')}</p>`+mapH(d)+board+'<p class="note">الدور الجاي بعد لحظات...</p>';
  else{h=`<h3 style="color:var(--p)">🏁 انتهت المواجهة!</h3>`+podium(sorted)+mapH(d)+board+(host?'<button onclick="kdLobby()">رجوع للوبي 🔄</button>':'')+'<button class="secondary" onclick="leave()">🚪 خروج</button>';
   const key=room+'|'+k.t1;if(localStorage.getItem('jb_kdk')!==key){localStorage.setItem('jb_kdk',key);const s=ldS();const w=sorted[0]&&Object.keys(P).find(p=>P[p]===sorted[0])===me,t=Object.values(own).filter(o=>o===me).length*10;s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;s.kdt=(s.kdt||0)+t;setTimeout(()=>toast('🪙 +'+(20+(w?150:0)+t)+' عملة'),1500);svS(s);renderProfile();confetti();setTimeout(countUp,60)}}
  const v=$('kdNum')?.value;B.innerHTML=h;if(v&&$('kdNum'))$('kdNum').value=v}
-window.kdSnap=d=>{const k=d.kd||{};{const q=PAL[k.map];if(q)q.forEach((c,i)=>KC[i]=c)}musicSet(k.ph==='Q'?'cham':'lobby');show('kd');$('skipBtn').classList.add('hidden');$('sub').textContent=!k.ph||k.ph==='lobby'?'⚔️ مملكة المعلومات':'⚔️ مملكة المعلومات'+(k.ph==='turn'||k.ph==='show'?` — دور ${k.ti+1}/${(k.tu||[]).length}`:k.cl?` — استيلاء ${k.cl}/${CL}`:'');
- const key=JSON.stringify([k.ph,k.cl,k.ti,k.pi,k.Q&&[k.Q.pu,k.Q.qi,Object.keys(k.Q.a||{}).length],k.own,Object.keys(d.players||{}),k.map,k.cat,k.msg]);
+window.kdSnap=d=>{const k=d.kd||{};{const q=PAL[k.map];if(q)q.forEach((c,i)=>KC[i]=c)}musicSet(k.ph==='Q'?'cham':'lobby');show('kd');$('skipBtn').classList.add('hidden');$('sub').textContent=!k.ph||k.ph==='lobby'?'⚔️ مملكة المعلومات':'⚔️ مملكة المعلومات'+(k.ph==='turn'||k.ph==='show'?` — دور ${k.ti+1}/${(k.tu||[]).length}`:'');
+ const key=JSON.stringify([k.ph,k.cl,k.ti,k.pi,k.Q&&[k.Q.pu,k.Q.qi,Object.keys(k.Q.a||{}).length],k.own,Object.keys(d.players||{}),k.map,k.cat,k.msg,k.tw,k.el]);
  if(key!==kdKey){kdKey=key;kdRender(d)}kdHost(d)};
 setInterval(()=>{const e=$('kdT');if(!e||!data||data.type!=='kd')return;const k=data.kd;let l=null;if(k.ph==='Q'&&k.Q)l=Q_T-(now()-k.Q.t0)/1000;else if(k.ph==='pick'||k.ph==='turn')l=PICK_T-(now()-k.t0)/1000;if(l!==null)e.textContent='⏱️ '+Math.max(0,Math.ceil(l))+' ث'},300);
 function kdPick(ty,cat){const all=KDB.map((q,i)=>i).filter(i=>KDB[i].type===ty);let L=all.filter(i=>cat==='all'||KDB[i].category===cat);if(!L.length)L=all;const u=kdUsed[ty]=kdUsed[ty]||[];let F=L.filter(i=>!u.includes(i));if(!F.length){kdUsed[ty]=[];F=L}const i=F[rnd(F.length)];kdUsed[ty].push(i);return i}
