@@ -210,6 +210,30 @@ body.panic::after{animation:panic .7s infinite}
 @keyframes panic{50%{background:radial-gradient(ellipse at 50% 25%,transparent 30%,rgba(239,68,68,.65) 100%)}}
 @keyframes float3{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes shimmer{0%{background-position:0 0}100%{background-position:200% 200%}}@keyframes tx{to{background-position:200% 0}}
+/* ===== واجهة جديدة ===== */
+:root{--bg:#0b1020;--card:#141b2f;--card2:#0d1324;--line:#25304d;--p:#f5b942;--p2:#e0a02c;--muted:#8b97b5}
+body{background:radial-gradient(900px 500px at 85% -10%,#2a1f5c66,transparent),radial-gradient(800px 500px at 0 10%,#0e3a5f55,transparent),var(--bg);padding:0 14px 32px}
+.container{max-width:460px}#hero{padding:6px 0 0}#hero h1{font-size:1.6rem;margin:0}#hero .subtitle{font-size:.8rem;margin:2px 0 10px}
+.card{background:linear-gradient(180deg,#182038,#121a2e);border:1px solid #ffffff12;border-radius:22px;box-shadow:0 12px 30px #0006}
+button{border-radius:14px;background:linear-gradient(180deg,#fbc85a,#e8a423);box-shadow:0 4px 0 #a16207,0 8px 16px #0005}
+button:hover{background:linear-gradient(180deg,#fcd070,#eaa92e)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #a16207}
+button.secondary{background:#243049;color:#e2e8f0;box-shadow:0 3px 0 #131b2e}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;margin-bottom:8px;background:linear-gradient(#0b1020f2 75%,transparent);backdrop-filter:blur(8px)}
+#meChip{width:auto;margin:0;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 10px;border-radius:40px;background:#18213a;color:#fff;border:1px solid #ffffff1a;box-shadow:0 4px 14px #0006;font-weight:700}
+#meChip .mi{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3;font-size:.9rem}#meChip small{color:var(--p);font-weight:800}#meChip i{opacity:.5;font-style:normal}
+.tops{display:flex;gap:8px}.tbtn{width:auto;margin:0;padding:7px 12px;display:flex;flex-direction:column;align-items:center;font-size:1.1rem;background:#18213a;color:#fff;border:1px solid #ffffff1a;box-shadow:0 4px 14px #0006;border-radius:16px}.tbtn small{font-size:.6rem;color:#cbd5e1;font-weight:700}
+#muteBtn{top:auto!important;bottom:16px!important;left:14px!important;right:auto!important}
+.sheet{position:fixed;inset:0;z-index:100;background:#000b;backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.sh{width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#10172a;border-radius:26px 26px 0 0;border:1px solid #ffffff14;padding:12px 16px 30px;animation:slide .25s}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;position:sticky;top:-12px;background:#10172a;padding:8px 0;z-index:2}
+.stabs{display:flex;gap:6px}.stabs button{width:auto;margin:0;padding:8px 16px;background:#1b2540;color:#cbd5e1;box-shadow:none}.stabs button.on{background:var(--p);color:#0b1020}
+.x{width:40px!important;margin:0!important;padding:8px!important;background:#243049!important;color:#fff!important;box-shadow:none!important}
+.shg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shi{background:#17203a;border:1px solid #ffffff12;border-radius:18px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.82rem}
+.shi .pv{min-height:60px;display:flex;align-items:center;justify-content:center;font-size:2rem}.shi button{width:100%!important;padding:8px!important;margin:0!important;font-size:.9rem}
+.avbox{background:linear-gradient(135deg,#1b2342,#141b2f);border-radius:20px;padding:12px;margin-bottom:10px}
+.avtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.avtabs button{width:auto;white-space:nowrap;margin:0;padding:8px 14px;font-size:.85rem}
+.avt{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}.avo{background:#17203a;border-radius:16px;padding:6px 2px;border:2px solid transparent;text-align:center}.avo.on{border-color:var(--p);background:#2b2a1d}.avo small{display:block;font-size:.62rem;color:var(--muted)}
+details{border-radius:16px}
 </style>
 </head>
 <body>
@@ -219,13 +243,11 @@ body.panic::after{animation:panic .7s infinite}
   <p class="subtitle" id="sub">ألعاب أونلاين 🌐 وألعاب لمّة الغرفة 🏠 — من 3 لـ 8 لاعبين، بدون تحميل!</p></div>
 
   <div id="screen-home">
+    <div class="top"><button id="meChip" onclick="openSheet('me')"></button><div class="tops"><button class="tbtn" onclick="openSheet('shop')">🏪<small>المتجر</small></button><button class="tbtn" onclick="openSheet('me')">📊<small>ملفي</small></button></div></div>
     <div class="card">
       <div id="inviteBanner" class="invite hidden"> انت مدعو للغرفة <b id="inviteCode"></b> — اكتب اسمك وادخل!</div>
-      <label class="lbl">اسمك</label>
-      <input id="playerName" placeholder="اسمك" maxlength="15">
-      <label class="lbl">شخصيتك </label>
-      <div class="avbox"><div class="avcard"><div id="avBig"></div><div id="avNm">اسمك</div></div><div style="flex:1"><button class="secondary" onclick="rndMe()"> عشوائي</button></div></div>
-      <div id="avCtl" style="margin-bottom:12px"></div>
+      <h3>🎮 العب الآن</h3>
+      
       <div class="tabs"><button id="tNew" class="on" onclick="tab('new')"> غرفة جديدة</button><button id="tJoin" onclick="tab('join')"> عندي كود</button></div>
       <div id="pNew">
         <button onclick="createRoom()">ابدأ غرفة جديدة </button>
@@ -237,7 +259,7 @@ body.panic::after{animation:panic .7s infinite}
         <button onclick="joinRoom()">ادخل الغرفة </button>
       </div>
     </div>
-    <div class="card" id="profile"></div><div class="card" id="shopCard"></div>
+    
     <div class="card" style="background:linear-gradient(135deg,#3b1d6e,#1e1b4b);border:1px solid #a78bfa"><h3>⚔️ مملكة المعلومات <small style="color:var(--muted)">لعبة أساسية · 2–6 لاعبين</small></h3><p class="note" style="text-align:right">سيطر على الخريطة بالأسئلة الثقافية، تحدَّ خصومك، واحمِ أراضيك بالحصن الذهبي. لها كود مباراة خاص، ومن يدخل بالكود يلتحق تلقائياً.</p><button onclick="createKD()">ابدأ مباراة مملكة المعلومات ⚔️</button></div>
     <div class="sec"> الألعاب وكيف تلعبها</div>
     <div id="homeGames"></div>
@@ -306,6 +328,12 @@ body.panic::after{animation:panic .7s infinite}
   <div id="who"></div><button id="skipBtn" class="secondary hidden" onclick="skipVote()"></button>
 </div>
 
+<div id="sheet" class="sheet hidden" onclick="if(event.target===this)closeSheet()"><div class="sh"><div class="shh"><div class="stabs"><button id="stMe" onclick="openSheet('me')">👤 ملفي</button><button id="stShop" onclick="openSheet('shop')">🏪 المتجر</button></div><button class="x" onclick="closeSheet()">✕</button></div>
+<div id="shMe"><label class="lbl">اسمك</label>
+      <input id="playerName" placeholder="اسمك" maxlength="15">
+      <label class="lbl">شخصيتك </label>
+      <div class="avbox"><div class="avcard"><div id="avBig"></div><div id="avNm">اسمك</div></div><div style="flex:1"><button class="secondary" onclick="rndMe()"> عشوائي</button></div></div>
+      <div id="avCtl" style="margin-bottom:12px"></div><div id="profile" style="margin-top:14px"></div></div><div id="shShop" class="hidden"><div id="shopCard"></div></div></div></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -639,7 +667,7 @@ function av(a,s=48){a=a||[1,1,0,0,0];
  return `<svg viewBox="0 -12 100 112" width="${s}" height="${s}" style="flex:none;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))">${defs}<circle cx="50" cy="50" r="50" fill="url(#${u}b)"/><g clip-path="url(#${u}c)">${back}${body}<path d="M18 104Q24 90 32 84M82 104Q76 90 68 84M50 98V105" stroke="#000" stroke-opacity=".16" stroke-width="1.4" fill="none" stroke-linecap="round"/>${neck}${ears}${face}${bdb}${ey}${nose}${mouth}${mu}${front}${acc}</g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/><ellipse cx="32" cy="12" rx="22" ry="9" fill="#fff" opacity=".08" transform="rotate(-25 32 12)"/></svg>`}
 let AV,AVT=0;try{AV=JSON.parse(localStorage.getItem('jb_av'))}catch(e){}
 if(!Array.isArray(AV)||AV.length!==6)AV=AN.map(n=>Math.floor(Math.random()*n));AV=AV.map((v,i)=>(v|0)%AN[i]);
-function avEd(){try{localStorage.setItem('jb_av',JSON.stringify(AV))}catch(e){}
+function avEd(){try{localStorage.setItem('jb_av',JSON.stringify(AV))}catch(e){}chipR();
  $('avBig').innerHTML=SK3({av:AV,sk:EQ().sk,fr:EQ().fr},150);const nm=($('playerName').value||'').trim();$('avNm').innerHTML=NP({name:nm||'اسمك',np:EQ().np});
  $('avCtl').innerHTML=`<div class="avtabs">${AL.map((l,i)=>`<button class="secondary ${i===AVT?'on':''}" onclick="avTab(${i})">${l}</button>`).join('')}</div><div class="avt">${Array.from({length:AN[AVT]},(_,v)=>{const x=[...AV];x[AVT]=v;const n=(NM[AVT]||[])[v]||'';return `<div class="avo ${AV[AVT]===v?'on':''}" onclick="avPick(${AVT},${v})">${av(x,58)}<small>${n}</small></div>`}).join('')}</div>`}
 window.avTab=i=>{AVT=i;avEd()};window.avPick=(i,v)=>{AV[i]=v;avEd()};
@@ -650,7 +678,7 @@ $('homeGames').innerHTML=Object.entries(GAMES).map(([k,g])=>`<details><summary>$
 
 /* ====== الغرفة ====== */
 window.createRoom=async()=>{if(window.__authFail)return alert(AUTHMSG);
-  const name=$('playerName').value.trim();if(!name)return alert('اكتب اسمك أولاً!');
+  const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};
   localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
   await set(ref(db,`rooms/${code}`),{host:me,state:'lobby',rd:0,mode:'rand',n:5,game:'ending',players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',x:XT()}}});listen(code)};
 window.joinRoom=async()=>{if(window.__authFail)return alert(AUTHMSG);
@@ -1187,7 +1215,7 @@ const KM={arab:{n:'🌍 العالم العربي',w:10,t:[['المغرب',0,2],
  fan:{n:'🐉 ممالك خيالية',w:4,t:[['🐉 التنين',0,0],['🌲 الغابة',1,0],['❄️ الجليد',2,0],['🏜️ الصحراء',3,0],['🏝️ الجزر',0,1],['🌙 القمر',1,1],['👑 الذهب',2,1],['🌑 الظلال',3,1],['🌋 البراكين',0,2],['☁️ الغيوم',1,2],['🗿 الأطلال',2,2],['💎 الجواهر',3,2]]}};
 let kdKey='',kdR=0,kdS={t:[],sh:null,mode:0,dg:0},kdBusy=0,kdUsed={};
 const dist=(T,a,b)=>Math.max(Math.abs(T[a][1]-T[b][1]),Math.abs(T[a][2]-T[b][2]));
-window.createKD=async()=>{if(window.__authFail)return alert(AUTHMSG);const name=$('playerName').value.trim();if(!name)return alert('اكتب اسمك أولاً!');localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+window.createKD=async()=>{if(window.__authFail)return alert(AUTHMSG);const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
  await set(ref(db,`rooms/${code}`),{host:me,type:'kd',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',x:XT()}},kd:{map:'arab',R:6,cat:'all',ph:'lobby'}});listen(code)};
 window.kdSet=(a,v)=>{if(data?.host===me)update(R(),{['kd/'+a]:v})};
 window.kdLobby=()=>{const k=data.kd,u={kd:{map:k.map,R:k.R,cat:k.cat,ph:'lobby'}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
@@ -1266,15 +1294,15 @@ function EQ(){try{return ldS().eq||{}}catch(e){return{}}}
 function XT(){try{const o=ldS().own||[];return[o.includes('pd')?1:0,o.includes('ps')?1:0]}catch(e){return[0,0]}}
 function MAPBG(m){return MAPT[EQ().mp]||(MSY[m]||{}).bg||'transparent'}
 function TILE(c){return `linear-gradient(160deg,${c},${c}bb 60%,#0004)`}
-function SK3a(p,sz){const h=av(p.av,sz),r=RING[p.sk];if(!r)return h;const g=Math.max(2,Math.round(sz/14));return `<span style="position:relative;display:inline-flex;vertical-align:middle;padding:${g}px;border-radius:50%;background:${r[0]};box-shadow:0 0 ${sz/2}px ${r[1]}aa,0 ${g}px 0 #0007,inset 0 -${g}px ${g*2}px #0006,inset 0 ${g}px ${g*2}px #fff6;animation:float3 3s ease-in-out infinite"><span style="position:absolute;top:-${sz*.32}px;left:50%;transform:translateX(-50%);font-size:${sz*.42}px;filter:drop-shadow(0 2px 2px #000)">${r[2]}</span>${h}</span>`}
+function SK3a(p,sz){const h0=av(p.av,sz),h=`<span style="display:inline-flex;vertical-align:middle;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b4a6b,#111827);box-shadow:inset 0 0 0 2px #ffffff26,0 3px 8px #0006">${h0}</span>`,r=RING[p.sk];if(!r)return h;const g=Math.max(2,Math.round(sz/14));return `<span style="position:relative;display:inline-flex;vertical-align:middle;padding:${g}px;border-radius:50%;background:${r[0]};box-shadow:0 0 ${sz/2}px ${r[1]}aa,0 ${g}px 0 #0007,inset 0 -${g}px ${g*2}px #0006,inset 0 ${g}px ${g*2}px #fff6;animation:float3 3s ease-in-out infinite"><span style="position:absolute;top:-${sz*.32}px;left:50%;transform:translateX(-50%);font-size:${sz*.42}px;filter:drop-shadow(0 2px 2px #000)">${r[2]}</span>${h}</span>`}
 function SK3(p,sz){const h=SK3a(p,sz),f=FRM[p.fr];if(!f)return h;const g=Math.max(3,Math.round(sz/9)),o=q=>`<i style="position:absolute;${q};font-size:${sz*.3}px;font-style:normal;filter:drop-shadow(0 1px 2px #000);z-index:2">${f[2]}</i>`;
  return `<span style="position:relative;display:inline-flex;vertical-align:middle;margin:${g}px;padding:${g}px;border-radius:${sz*.3}px;background:${f[0]};box-shadow:0 0 ${sz/3}px ${f[1]}aa,0 ${g}px 0 #000a,inset 0 ${g/2}px ${g}px #fff7,inset 0 -${g/2}px ${g}px #0008;${f[3]}">${o(`top:-${g}px;right:-${g}px`)}${o(`top:-${g}px;left:-${g}px`)}${o(`bottom:-${g}px;right:-${g}px`)}${o(`bottom:-${g}px;left:-${g}px`)}<span style="display:inline-flex;border-radius:${sz*.22}px;background:#0f172a;padding:1px">${h}</span></span>`}
 function NP(p){const n=esc(p.name||'؟'),t=NPS[p.np];if(!t)return n;return `<span style="display:inline-block;padding:2px 12px;border-radius:8px;background:${t[0]};${t[3]}color:${t[1]};font-weight:900;text-shadow:0 1px 2px #000a;box-shadow:0 0 10px ${t[2]},0 3px 0 #0007,inset 0 1px 0 #fff6;border:1px solid #fff5">${t[4]}${n}</span>`}
 function pushSk(){try{if(room&&data?.players?.[me]){const e=EQ();update(R('players/'+me),{sk:e.sk||'',fr:e.fr||'',np:e.np||'',x:XT()})}}catch(e){}}
 function shopR(){const s=ldS(),o=s.own||[],e=s.eq||{},T={sk:'✨ هالات الشخصية',fr:'🖼️ إطارات الشكل (نادرة)',np:'🏷️ لوحات الاسم (نادرة)',mp:'🗺️ ثيمات الخريطة',pw:'⚔️ تعزيزات المعركة'},nm=($('playerName')?.value||'').trim()||'اسمك',c=coinsOf(s);
  let h=`<h3>🏪 متجر مملكة المعلومات <span style="float:left;color:var(--p)">🪙 ${c}</span></h3><p class="note" style="text-align:right">عملات بعد كل مباراة: 20 للمشاركة + 150 للفوز + 10 لكل منطقة. الإطارات واللوحات بدها لعب كثير!</p>`;
- Object.keys(T).forEach(t=>{h+=`<h3 style="margin-top:14px">${T[t]}</h3>`+SHOP.filter(x=>x[3]===t).map(([id,n,pr])=>{const has=o.includes(id),on=e[t]===id,pv=t==='fr'?SK3({av:AV,fr:id},34):t==='np'?NP({name:nm,np:id}):'',g=Math.ceil(Math.max(0,pr-c)/130);
-  return `<div class="score" style="gap:8px"><span>${pv?pv+' ':''}${t==='np'?'':n}</span>${has?(t==='pw'?'<b>✅ مملوك</b>':`<button class="secondary" style="width:auto;margin:0;padding:8px 14px" onclick="equip('${t}','${on?'':id}')">${on?'إلغاء':'تجهيز'}</button>`):`<button style="width:auto;margin:0;padding:8px 14px" onclick="buy('${id}')">🪙 ${pr}${pr>c?`<small style="display:block;font-weight:400">≈ ${g} مباراة</small>`:''}</button>`}</div>`}).join('')});
+ Object.keys(T).forEach(t=>{h+=`<h3 style="margin-top:14px">${T[t]}</h3><div class="shg">`+SHOP.filter(x=>x[3]===t).map(([id,n,pr])=>{const has=o.includes(id),on=e[t]===id,pv=t==='fr'?SK3({av:AV,fr:id},34):t==='np'?NP({name:nm,np:id}):'',g=Math.ceil(Math.max(0,pr-c)/130);
+  return `<div class="shi"><div class="pv">${pv||n.split(' ')[0]}</div><b>${n.replace(/^\S+\s/,'')}</b>${has?(t==='pw'?'<b>✅ مملوك</b>':`<button class="secondary" style="width:auto;margin:0;padding:8px 14px" onclick="equip('${t}','${on?'':id}')">${on?'إلغاء':'تجهيز'}</button>`):`<button style="width:auto;margin:0;padding:8px 14px" onclick="buy('${id}')">🪙 ${pr}${pr>c?`<small style="display:block;font-weight:400">≈ ${g} مباراة</small>`:''}</button>`}</div>`}).join('')+'</div>'});
  $('shopCard').innerHTML=h}
 window.buy=id=>{const s=ldS(),it=SHOP.find(x=>x[0]===id);s.own=s.own||[];if(s.own.includes(id))return;if(coinsOf(s)<it[2])return toast('رصيدك ما بيكفي 🪙');s.spent=(s.spent||0)+it[2];s.own.push(id);if(it[3]!=='pw'){s.eq=s.eq||{};s.eq[it[3]]=id}svS(s);renderProfile();shopR();avEd();pushSk();toast('✅ تم الشراء')};
 window.equip=(t,id)=>{const s=ldS();s.eq=s.eq||{};s.eq[t]=id;svS(s);shopR();avEd();pushSk()};
@@ -1290,8 +1318,12 @@ setInterval(async()=>{const d=data;if(!d||!room||!d.players?.[me])return;
  const P=d.players,gone=!P[d.host]||P[d.host].off;if(!gone){hg=0;return}
  if(!hg)hg=Date.now();if(Date.now()-hg<6000)return;
  const live=Object.keys(P).filter(p=>!P[p].off).sort();if(live[0]===me){await update(R(),{host:me});hg=0}},2500);
+window.openSheet=t=>{t=t||'me';$('sheet').classList.remove('hidden');$('shMe').classList.toggle('hidden',t!=='me');$('shShop').classList.toggle('hidden',t!=='shop');$('stMe').classList.toggle('on',t==='me');$('stShop').classList.toggle('on',t==='shop');if(t==='shop')shopR();else renderProfile()};
+window.closeSheet=()=>{$('sheet').classList.add('hidden');chipR()};
+function chipR(){try{const e=EQ(),nm=($('playerName').value||'').trim()||'لاعب جديد';$('meChip').innerHTML=SK3({av:AV,sk:e.sk,fr:e.fr},38)+`<span class="mi"><b>${NP({name:nm,np:e.np})}</b><small>🪙 ${coinsOf(ldS())}</small></span><i>⌄</i>`}catch(x){}}
+$('playerName').addEventListener('input',chipR);
 shopR();
-homeG();renderProfile();avEd();
+homeG();renderProfile();avEd();chipR();if(!($('playerName').value||'').trim())setTimeout(()=>openSheet('me'),500);
 
 
 </script>
