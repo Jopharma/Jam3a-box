@@ -505,6 +505,42 @@ body.lite.fl-panic::after,.lite.fl-panic::after{animation:none;opacity:.5}
 .kd-map-poly{transition:transform .15s,filter .18s}
 .kd-map-poly.sel{transform:translateY(-4px)}
 .kd-stage{box-shadow:0 22px 44px rgba(0,0,0,.7),0 0 0 1px rgba(251,191,36,.25)}
+@keyframes auspin{to{transform:rotate(360deg)}}
+@keyframes aupulse{50%{opacity:.95;transform:scale(1.1)}}
+@keyframes ausp{0%{transform:rotate(0) translateX(var(--rd)) scale(.5);opacity:0}30%{opacity:1}100%{transform:rotate(360deg) translateX(var(--rd)) scale(.5);opacity:0}}
+@keyframes fmsh{0%,50%{left:-45%}100%{left:140%}}
+.au{position:relative;display:inline-flex;vertical-align:middle;border-radius:50%;padding:var(--p);line-height:1;animation:float3 3s ease-in-out infinite}
+.au>i{position:absolute;pointer-events:none;border-radius:50%}
+.au>.ag{inset:-24%;background:radial-gradient(circle,var(--c),transparent 66%);opacity:.55;filter:blur(5px);animation:aupulse 2.4s ease-in-out infinite}
+.au>.ar{inset:0;background:var(--g);animation:auspin 6s linear infinite;box-shadow:0 0 14px var(--c)}
+.au>.ar2{inset:-14%;border:2px dashed var(--c);opacity:.75;animation:auspin 10s linear infinite reverse}
+.au>.as{position:absolute;left:50%;top:50%;margin:-.12em;font-size:.24em;color:#fff;text-shadow:0 0 6px var(--c);animation:ausp 3.2s linear infinite;pointer-events:none}
+.au>.ae{position:absolute;top:-.34em;left:50%;transform:translateX(-50%);font-size:.42em;z-index:3;filter:drop-shadow(0 2px 2px #000)}
+.au>.hv{position:relative;z-index:1;display:inline-flex;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b4a6b,#111827);box-shadow:inset 0 0 0 2px #ffffff26}
+.fm{position:relative;display:inline-flex;vertical-align:middle;margin:var(--p);padding:var(--p);border-radius:var(--rad);box-shadow:0 0 var(--gl) var(--c),0 var(--p) 0 #000a,inset 0 2px 3px #fff8,inset 0 -2px 3px #0009}
+.fm::before{content:"";position:absolute;inset:calc(var(--p)*.5);border-radius:calc(var(--rad)*.85);border:1px solid #fff6;pointer-events:none;z-index:2}
+.fm>.sh{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
+.fm>.sh::after{content:"";position:absolute;top:-50%;bottom:-50%;width:30%;left:-45%;background:linear-gradient(100deg,transparent,#ffffffa0,transparent);transform:skewX(-20deg);animation:fmsh 3.4s ease-in-out infinite}
+.fm.r1>.sh,.fm.r2>.sh{display:none}
+.fm>.cg{position:absolute;z-index:4;font-style:normal;filter:drop-shadow(0 1px 2px #000)}
+.fm>.in{display:inline-flex;border-radius:calc(var(--rad)*.7);background:#0f172a;padding:1px;position:relative;z-index:1}
+.lite .au *,.lite .fm *,.lite .au,.lite .fm>.sh::after{animation:none!important}
+.shme{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;margin:6px 0 12px;background:radial-gradient(circle at 20% 30%,#2a3a6b,#131a33);border:1px solid #ffffff1a}.shme small{display:block;color:var(--muted);margin-top:4px}
+.cat-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-t{position:relative;border-radius:22px;padding:14px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,var(--a),#0b1020 85%);border:1.5px solid var(--b);box-shadow:0 10px 22px #0007,inset 0 1px 0 #ffffff30;transition:transform .15s}
+.cat-t:active{transform:scale(.96)}.cat-t .ct-pv{min-height:62px;display:flex;align-items:center;justify-content:center}.cat-t b{font-size:1rem}.cat-t small{color:#cbd5e1;font-size:.72rem}
+.cat-t em{position:absolute;top:8px;left:8px;font-style:normal;font-size:.7rem;font-weight:900;background:#000a;border-radius:20px;padding:2px 8px;color:var(--b)}
+.shbar{display:flex;align-items:center;gap:10px;margin:6px 0 8px}.shbar button{width:auto;margin:0;padding:8px 14px}.shbar b{font-size:1.05rem}
+.shc{position:relative;border-radius:20px;padding:0 0 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;background:linear-gradient(180deg,#1b2745,#121a30);border:1.5px solid var(--rc);box-shadow:0 8px 20px #0006,inset 0 1px 0 #ffffff18;overflow:hidden;font-size:.82rem}
+.shc.eq{box-shadow:0 0 0 2px var(--rc),0 0 20px var(--rc)}
+.shc .stg{position:relative;width:100%;min-height:104px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ffffff05 0 6px,transparent 6px 12px)}
+.shc .stg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--rc),transparent 70%);opacity:.28}.shc .stg>*{position:relative}
+.shc .rt{position:absolute;top:8px;right:8px;z-index:2;font-size:.66rem;font-weight:900;padding:2px 9px;border-radius:20px;background:var(--rc);color:#0b1020}
+.shc .nm{padding:0 6px;font-size:.85rem}.shc .ok{color:#4ade80}
+.shc button{width:calc(100% - 20px)!important;margin:0 10px!important;padding:9px!important;font-size:.88rem}
+.shc button.buy{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#1c1003}.shc button.poor{filter:saturate(.55);opacity:.88}.shc button small{display:block;font-weight:400;font-size:.68rem}
+.wal{margin:8px 0;background:#17203a;border-radius:16px;padding:10px;border:1px dashed #ffffff30}.wal summary{font-weight:900;cursor:pointer;color:#fde68a}
+.mpv{width:86%;height:64px;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px #fff3,0 6px 14px #0007}.mpv i{position:absolute;width:22px;height:18px;border-radius:40% 60% 50% 50%;background:#fff3;border:1px solid #fff5}.mpv i:nth-child(1){left:14%;top:20%}.mpv i:nth-child(2){left:42%;top:46%}.mpv i:nth-child(3){left:68%;top:18%}
 </style>
 </head>
 <body>
@@ -1778,16 +1814,17 @@ function EQ(){try{return ldS().eq||{}}catch(e){return{}}}
 function XT(){try{const o=ldS().own||[];return[o.includes('pd')?1:0,o.includes('ps')?1:0]}catch(e){return[0,0]}}
 function MAPBG(m){return MAPT[EQ().mp]||(MSY[m]||{}).bg||'transparent'}
 function TILE(c){return `linear-gradient(160deg,${c},${c}bb 60%,#0004)`}
-function SK3a(p,sz){const h0=av(p.av,sz,p),h=`<span style="display:inline-flex;vertical-align:middle;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b4a6b,#111827);box-shadow:inset 0 0 0 2px #ffffff26,0 3px 8px #0006">${h0}</span>`,r=RING[p.sk];if(!r)return h;const g=Math.max(2,Math.round(sz/14));return `<span style="position:relative;display:inline-flex;vertical-align:middle;padding:${g}px;border-radius:50%;background:${r[0]};box-shadow:0 0 ${sz/2}px ${r[1]}aa,0 ${g}px 0 #0007,inset 0 -${g}px ${g*2}px #0006,inset 0 ${g}px ${g*2}px #fff6;animation:float3 3s ease-in-out infinite"><span style="position:absolute;top:-${sz*.32}px;left:50%;transform:translateX(-50%);font-size:${sz*.42}px;filter:drop-shadow(0 2px 2px #000)">${r[2]}</span>${h}</span>`}
+function RARP(p){return p>=16000?5:p>=8000?4:p>=3000?3:p>=1000?2:1}
+function RAR(id){const it=SHOP.find(x=>x[0]===id);return RARP(it?it[2]:0)}
+function SK3a(p,sz){const h0=av(p.av,sz,p),r=RING[p.sk];if(!r)return `<span style="display:inline-flex;vertical-align:middle;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b4a6b,#111827);box-shadow:inset 0 0 0 2px #ffffff26,0 3px 8px #0006">${h0}</span>`;const g=Math.max(3,Math.round(sz/10)),n=RAR(p.sk);return `<span class="au r${n}" style="--g:${r[0]};--c:${r[1]};--p:${g}px;--rd:${Math.round(sz*.68)}px;font-size:${sz}px"><i class="ag"></i>${n>=3?'<i class="ar2"></i>':''}<i class="ar"></i>${n>=4?'<b class="as">✦</b><b class="as" style="animation-delay:-1.6s">✧</b>':''}<span class="ae">${r[2]}</span><span class="hv">${h0}</span></span>`}
 function SK3(p,sz){const h=SK3a(p,sz),f=FRM[p.fr],b=BDG[p.bdg];let out=h;if(f){const g=Math.max(3,Math.round(sz/9)),o=q=>`<i style="position:absolute;${q};font-size:${sz*.3}px;font-style:normal;filter:drop-shadow(0 1px 2px #000);z-index:2">${f[2]}</i>`;
- out=`<span style="position:relative;display:inline-flex;vertical-align:middle;margin:${g}px;padding:${g}px;border-radius:${sz*.3}px;background:${f[0]};box-shadow:0 0 ${sz/3}px ${f[1]}aa,0 ${g}px 0 #000a,inset 0 ${g/2}px ${g}px #fff7,inset 0 -${g/2}px ${g}px #0008;${f[3]}">${o(`top:-${g}px;right:-${g}px`)}${o(`top:-${g}px;left:-${g}px`)}${o(`bottom:-${g}px;right:-${g}px`)}${o(`bottom:-${g}px;left:-${g}px`)}<span style="display:inline-flex;border-radius:${sz*.22}px;background:#0f172a;padding:1px">${h}</span></span>`}
+  out=`<span class="fm r${RAR(p.fr)}" style="--c:${f[1]};--p:${g}px;--rad:${Math.round(sz*.3)}px;--gl:${Math.round(sz/2.5)}px;background:${f[0]};${f[3]}"><i class="sh"></i>${['top:-'+g+'px;right:-'+g+'px','top:-'+g+'px;left:-'+g+'px','bottom:-'+g+'px;right:-'+g+'px','bottom:-'+g+'px;left:-'+g+'px'].map(q=>`<i class="cg" style="${q};font-size:${Math.round(sz*.3)}px">${f[2]}</i>`).join('')}<span class="in">${h}</span></span>`}
  if(b){const bs=Math.max(14,Math.round(sz*.38));out=`<span style="position:relative;display:inline-flex;vertical-align:middle">${out}<i style="position:absolute;bottom:-${Math.round(bs*.15)}px;left:-${Math.round(bs*.15)}px;width:${bs}px;height:${bs}px;border-radius:50%;background:linear-gradient(135deg,#fde047,#b45309);border:1.5px solid #fff;box-shadow:0 3px 8px #000a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:${Math.round(bs*.65)}px;z-index:3">${b}</i></span>`}
  return out}
 function NP0(p){const n=esc(p.name||'؟'),vp=p.vip?'<em class="vip-tag">VIP</em>':'',t=NPS[p.np];if(!t)return n+vp;return `<span style="display:inline-block;padding:2px 12px;border-radius:8px;background:${t[0]};${t[3]}color:${t[1]};font-weight:900;text-shadow:0 1px 2px #000a;box-shadow:0 0 10px ${t[2]},0 3px 0 #0007,inset 0 1px 0 #fff6;border:1px solid #fff5">${t[4]}${n}</span>${vp}`}
 function pushSk(){try{if(room&&data?.players?.[me]){const e=EQ();update(R('players/'+me),{sk:e.sk||'',fr:e.fr||'',np:e.np||'',bdg:e.bdg||'',ti:e.ti||'',hs:e.hs||'',ax:e.ax||'',vip:isVip(ldS()),x:XT()})}}catch(e){}}
 function shopR(){try{const s=ldS(),o=arrOf(s.own),e=s.eq||{},T=TN(),nm=($('playerName')?.value||'').trim()||'اسمك',c=coinsOf(s),vp=isVip(s),vDays=vp?Math.max(1,Math.ceil((s.vip-now())/86400000)):0;
- let h=`<h3>🏪 متجر جمعة بوكس <span style="float:left;color:var(--p)">🪙 ${c}</span></h3>
- <div class="vip-card">
+ const home=(window.shopCat||'home')==='home';let h=`<h3>🏪 متجر جمعة بوكس <span style="float:left;color:var(--p)">🪙 ${c}</span></h3>${home?'<details class="wal"><summary>💰 شحن العملات وعضوية VIP</summary>':'<div class="hidden">'}<div class="vip-card">
   <div style="display:flex;justify-content:space-between;align-items:center"><b>👑 عضوية VIP Pass</b><span class="vip-tag">${vp?'مفعّلة ('+vDays+' يوم)':'2.99 دينار / شهر'}</span></div>
   <p class="note" style="text-align:right;margin:6px 0 8px;color:#fde68a">مضاعفة العملات 2x بعد كل مباراة · شارة VIP ذهبية · أولوية تثبيت غرفك العامة بالأعلى</p>
   ${vp?'<b style="color:#fde047;font-size:.88rem">✅ حسابك VIP حالياً — استمتع بمضاعفة العملات!</b>':`<button style="margin:0;padding:9px;font-size:.9rem" onclick="pickBundle('عضوية VIP — 2.99 دينار/شهر')">ترقية إلى VIP 👑</button>`}
@@ -1803,10 +1840,8 @@ function shopR(){try{const s=ldS(),o=arrOf(s.own),e=s.eq||{},T=TN(),nm=($('playe
   <label class="lbl" style="color:#fde68a">🔑 عندك كود شحن عملات أو VIP؟</label>
   <div class="row"><input id="vouchIn" placeholder="أدخل كود الشحن مثل: JB-VIP-2026" style="text-transform:uppercase"><button onclick="redeemVoucher()">تفعيل</button></div>
  </div>
- <p class="note" style="text-align:right">أو اربح عملات مجاناً باللعب: 10 لكل جولة + 100 للفوز بالجلسة + 30 لكل قضية تحلها!</p>`;
- h+=CHIPS(o);Object.keys(T).filter(t=>(window.shopCat||'all')==='all'||window.shopCat===t).forEach(t=>{h+=`<h3 style="margin-top:14px">${T[t]}</h3><div class="shg">`+SHOP.filter(x=>x[3]===t).sort((a,b)=>a[2]-b[2]).map(([id,n,pr])=>{const has=o.includes(id),on=e[t]===id,pv=t==='fr'?SK3({av:AV,fr:id},38):t==='sk'?SK3({av:AV,sk:id},38):t==='bdg'?SK3({av:AV,bdg:id},38):t==='hs'?SK3({av:AV,hs:id},48):t==='ax'?SK3({av:AV,ax:id},48):t==='np'?NP({name:nm,np:id}):'',g=Math.ceil(Math.max(0,pr-c)/130);
-  return `<div class="shi"><div class="pv">${pv||n.split(' ')[0]}</div><b>${n.replace(/^\S+\s/,'')}</b>${has?(t==='pw'?'<b>✅ مملوك</b>':`<button class="secondary" style="width:auto;margin:0;padding:8px 14px" onclick="equip('${t}','${on?'':id}')">${on?'إلغاء':'تجهيز'}</button>`):`<button style="width:auto;margin:0;padding:8px 14px" onclick="buy('${id}')">🪙 ${pr}${pr>c?`<small style="display:block;font-weight:400">≈ ${g} مباراة</small>`:''}</button>`}</div>`}).join('')+'</div>'});
- $('shopCard').innerHTML=h}catch(err){console.error('shopR:',err)}}
+ <p class="note" style="text-align:right">أو اربح عملات مجاناً باللعب: 10 لكل جولة + 100 للفوز بالجلسة + 30 لكل قضية تحلها!</p>${home?'</details>':'</div>'}`;
+ h+=shopBody(o,s,e,c,nm);$('shopCard').innerHTML=h}catch(err){console.error('shopR:',err)}}
 window.pickBundle=lbl=>{$('vouchIn')?.focus();toast('اخترت '+lbl+' — تواصل للشحن واحصل على كود التفعيل 🔑')};
 window.redeemVoucher=async()=>{
  const raw=($('vouchIn')?.value||'').trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
@@ -1918,6 +1953,33 @@ window.XL=(x,H)=>x?((window.HS[x.hs]?window.HS[x.hs](H):'')+(window.AX[x.ax]?win
 (()=>{const A=(pre,cat,list)=>list.forEach((x,i)=>SHOP.push([pre+(i+1),x[0]+' '+x[1],x[2],cat]));
 A('hs','hs',[['🦱','أفرو ضخم',700],['🦔','موهوك',900],['💇‍♀️','شعر طويل ناعم',1100],['🎀','كعكة عالية',1300],['🌀','شعر مجعّد',1500],['🎸','بومباضور',1800],['👯','كعكتين',2100],['🪢','ضفائر',2500],['🌊','غرّة جانبية',2900],['⚡','شعر شائك',3400],['✂️','أندركت أنيق',4000],['🌾','شعر مموّج',4800],['🐎','ذيل حصان',5700],['🐍','ضفائر دريد',7000]]);
 A('ax','ax',[['👓','نظارة دائرية',500],['🕶️','نظارة شمس سوداء',800],['😎','نظارة طيّار ذهبية',1500],['👑','تاج ملكي',6500],['🧢','كاب أحمر',700],['🎿','طاقية صوف',600],['🎧','سماعات رأس',1200],['🎩','قبعة فيدورا',2400],['🧣','كوفية وعقال',3000],['💍','حلق ذهب',900],['😷','كمامة',400],['🎀','ربطة عنق فراشة',1000],['⛓️','سلسلة ذهب',2800],['🥷','عصبة النينجا',1600],['🏴‍☠️','عصابة قرصان',1800],['🧐','مونوكل',2200],['🌸','تاج ورد',2000],['🐱','أذنين قطة',1400],['🎓','قبعة التخرّج',3600],['🥽','نظارة VR',4200],['🧶','شال أحمر',1100],['😇','هالة ملاك',8000]]);})();
+/* ===== v5: إعادة تصميم المتجر ===== */
+(()=>{
+ SHOP.forEach(x=>{x[2]=Math.round(x[2]*1.4/50)*50});
+ const an='background-size:200% 200%;animation:shimmer 2.5s linear infinite';
+ [['sk23','🌑 هالة الكسوف',22000],['sk24','🦅 هالة العنقاء',28000],['sk25','✨ هالة الأرواح الذهبية',36000],['fr23','🔱 إطار بوسيدون',32000],['fr24','🌠 إطار الشهاب',40000],['fr25','🏆 إطار البطل الأسطوري',52000]].forEach(([id,n,p])=>SHOP.push([id,n,p,id.slice(0,2)]));
+ RING.sk23=['conic-gradient(#0f0c29,#7c3aed,#f43f5e,#fde047,#0f0c29)','#a855f7','🌑'];
+ RING.sk24=['conic-gradient(#fde047,#f97316,#dc2626,#7f1d1d,#fde047)','#f97316','🦅'];
+ RING.sk25=['conic-gradient(#fef08a,#fff,#f59e0b,#fff,#fef08a)','#fde047','✨'];
+ FRM.fr23=['linear-gradient(135deg,#22d3ee,#0e7490,#67e8f9,#164e63)','#22d3ee','🔱',an];
+ FRM.fr24=['linear-gradient(135deg,#312e81,#a855f7,#22d3ee,#fde047)','#a855f7','🌠',an];
+ FRM.fr25=['linear-gradient(135deg,#fde047,#f43f5e,#a855f7,#22d3ee,#fde047)','#fbbf24','🏆',an];
+ const CM={sk:['✨','هالات الشخصية','هالات متحركة تلمع حولك','#7c3aed','#60a5fa'],fr:['🖼️','إطارات 3D','إطارات لامعة بعمق وبريق','#b45309','#fbbf24'],np:['🏷️','لوحات الاسم','خلّي اسمك يضوي','#be185d','#fb923c'],bdg:['🎖️','شارات','شارة على صورتك','#0e7490','#22d3ee'],ti:['📛','ألقاب','لقب تحت اسمك','#4d7c0f','#a3e635'],hs:['💇','تسريحات شعر','غيّر ستايلك','#9d174d','#f9a8d4'],ax:['🕶️','إكسسوارات','نظارات وقبعات وتيجان','#1d4ed8','#93c5fd'],mp:['🗺️','ثيمات الخريطة','ألوان لمملكة المعلومات','#15803d','#86efac'],pw:['⚔️','تعزيزات المعركة','سيوف وحصون إضافية','#b91c1c','#fca5a5']},
+ RN=['','عادي','نادر','ملحمي','أسطوري','خرافي'],RC=['','#94a3b8','#38bdf8','#c084fc','#fbbf24','#f43f5e'];
+ const PV=(t,id,nm,sz)=>{sz=sz||64;return t==='sk'?SK3({av:AV,sk:id},sz):t==='fr'?SK3({av:AV,fr:id},sz):t==='bdg'?SK3({av:AV,bdg:id},sz):t==='hs'||t==='ax'?SK3({av:AV,[t]:id},sz+8):t==='np'?NP({name:nm,np:id}):t==='ti'?NP({name:nm,ti:id}):t==='mp'?`<div class="mpv" style="background:${MAPT[id]||'#0b4f78'}"><i></i><i></i><i></i></div>`:`<span style="font-size:2.6rem">${(SHOP.find(x=>x[0]===id)||['','🎁'])[1].split(' ')[0]}</span>`};
+ window.shopGo=k=>{window.shopCat=k;shopR();try{$('shopCard').scrollIntoView({block:'start'})}catch(x){}};
+ window.shopSet=(k,v)=>{window['shop'+k]=v;shopR()};
+ window.shopBody=(o,s,e,c,nm)=>{const cat=window.shopCat||'home';
+  if(cat==='home'||!CM[cat]){
+   let h=`<div class="shme">${SK3({av:AV,sk:e.sk,fr:e.fr,bdg:e.bdg,hs:e.hs,ax:e.ax},76)}<div><b>${NP({name:nm,np:e.np,ti:e.ti,vip:isVip(s)})}</b><small>هيك شكلك هلأ — اختار قسم وجرّب</small></div></div><div class="cat-g">`;
+   return h+Object.keys(CM).map(k=>{const L=SHOP.filter(x=>x[3]===k),ow=L.filter(x=>o.includes(x[0])).length,top=L.slice().sort((a,b)=>b[2]-a[2])[0],m=CM[k],pv=(k==='sk'||k==='fr')&&top?PV(k,top[0],nm,48):`<span style="font-size:2.3rem">${m[0]}</span>`;
+    return `<div class="cat-t" style="--a:${m[3]};--b:${m[4]}" onclick="shopGo('${k}')"><div class="ct-pv">${pv}</div><b>${m[1]}</b><small>${m[2]}</small><em>${ow}/${L.length}</em></div>`}).join('')+'</div>'}
+  const m=CM[cat],F=window.shopF||'all',S=window.shopS||'asc';
+  let L=SHOP.filter(x=>x[3]===cat);if(F==='buy')L=L.filter(x=>!o.includes(x[0]));if(F==='own')L=L.filter(x=>o.includes(x[0]));L.sort((a,b)=>S==='asc'?a[2]-b[2]:b[2]-a[2]);
+  const ch=(k,v,l,cur)=>`<button class="secondary ${cur===v?'on':''}" onclick="shopSet('${k}','${v}')">${l}</button>`;
+  return `<div class="shbar"><button class="secondary" onclick="shopGo('home')">↩ رجوع</button><b>${m[0]} ${m[1]}</b></div><div class="schips">${ch('F','all','الكل',F)}${ch('F','buy','🛒 المتاح',F)}${ch('F','own','✅ مملوكاتي',F)}${ch('S','asc','⬆ الأرخص',S)}${ch('S','desc','⬇ الأغلى',S)}</div><div class="shg">`+(L.length?L.map(([id,n,pr])=>{const has=o.includes(id),on=e[cat]===id,r=RARP(pr),ex=Math.ceil(Math.max(0,pr-c)/130);
+   return `<div class="shc ${on?'eq':''}" style="--rc:${RC[r]}"><span class="rt">${RN[r]}</span><div class="stg">${PV(cat,id,nm)}</div><b class="nm">${n.replace(/^\S+\s/,'')}</b>${has?(cat==='pw'?'<b class="ok">✅ مملوك</b>':`<button class="${on?'secondary':''}" onclick="equip('${cat}','${on?'':id}')">${on?'✔ مُجهَّز — إلغاء':'تجهيز'}</button>`):`<button class="buy ${pr>c?'poor':''}" onclick="buy('${id}')">🪙 ${pr}${pr>c?`<small>≈ ${ex} مباراة</small>`:''}</button>`}</div>`}).join(''):'<p class="note">ما في عناصر هون</p>')+'</div>'};
+})();
 /* ===== 20 قضية باردة صعبة ===== */
 CASES.push(
 {t:"ذهب لا يلمع",x:"سبائك الخزنة اتبدلت برصاص مطلي وما في أي كسر. الجرد الأحد 5م كان سليم، والاكتشاف الإثنين 9ص.",
