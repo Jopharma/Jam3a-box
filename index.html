@@ -326,6 +326,39 @@ details{border-radius:16px}
 .mh-pick{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .mh-sp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mh-sp button{margin:0}
 .mh-steal{background:#b91c1c!important;color:#fff!important}
+
+/* ===== حيتان السوق ===== */
+.ws-tick{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.ws-st{flex:none;min-width:112px;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;cursor:pointer;transition:.15s}
+.ws-st.on{border-color:#22d3ee;background:#0c2233;box-shadow:0 0 14px rgba(34,211,238,.35)}
+.ws-st b{display:block;font-size:.82rem;margin:2px 0}.ws-st strong{font-size:1.15rem;color:#fde047}
+.ws-up{color:#10b981;font-size:.74rem;font-weight:800}.ws-dn{color:#ef4444;font-size:.74rem;font-weight:800}
+.ws-news{background:linear-gradient(90deg,#1e1b4b,#311042);border-right:4px solid #ec4899;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:.85rem;line-height:1.5}
+.ws-clue{background:linear-gradient(135deg,#064e3b,#022c22);border:1.5px dashed #10b981;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:.85rem;line-height:1.5}
+.ws-frz{background:#1e3a8a;border:2px solid #38bdf8;border-radius:12px;padding:10px;text-align:center;margin-bottom:10px;font-weight:800;animation:pulseRed 1s infinite}
+.ws-act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.ws-act button{margin:0;padding:9px 4px;font-size:.8rem}
+.ws-wh{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.82rem;line-height:1.5}
+/* ===== ساعة الحسم (The Floor) ===== */
+.fl-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:12px}
+.fl-p{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;transition:.2s}
+.fl-p.on{border-color:#10b981;background:#052e1f;box-shadow:0 0 22px rgba(16,185,129,.45);transform:scale(1.03)}
+.fl-clk{font-size:1.75rem;font-weight:900;font-variant-numeric:tabular-nums;color:#fde047;margin-top:4px}
+.fl-p.on .fl-clk{color:#4ade80}
+.fl-p.low .fl-clk{color:#ef4444;animation:kpulse .6s infinite}
+.fl-card{background:radial-gradient(circle at 50% 25%,#1e293b,#0b1020);border:2px solid #f59e0b;border-radius:20px;padding:22px 14px;text-align:center;margin-bottom:12px;box-shadow:0 14px 30px #0008}
+.fl-em{font-size:4.4rem;line-height:1.15;margin-bottom:8px;display:block;animation:pop .25s}
+.fl-q{font-size:1.15rem;font-weight:800;line-height:1.5}
+.fl-sub{color:var(--muted);font-size:.82rem;margin-top:4px}
+.fl-btns{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.fl-btns button{margin:0}
+
+.fl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.fl-mini{background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;font-size:.76rem;transition:.18s}
+.fl-mini.on{border-color:#10b981;background:#052e1f;box-shadow:0 0 16px rgba(16,185,129,.45);transform:scale(1.04)}
+.fl-mini.out{opacity:.38;filter:grayscale(1);text-decoration:line-through}
+.fl-mini.tA{border-top:3px solid #ef4444}.fl-mini.tB{border-top:3px solid #3b82f6}
+.fl-mini .fl-clk{font-size:1.15rem;margin-top:2px}
 </style>
 </head>
 <body>
@@ -358,7 +391,9 @@ details{border-radius:16px}
     
     <div class="card" style="background:linear-gradient(135deg,#3b1d6e,#1e1b4b);border:1px solid #a78bfa"><h3>⚔️ مملكة المعلومات <small style="color:var(--muted)">لعبة أساسية · 2–6 لاعبين</small></h3><p class="note" style="text-align:right">سيطر على الخريطة بالأسئلة الثقافية، تحدَّ خصومك، واحمِ أراضيك بالحصن الذهبي. لها كود مباراة خاص، ومن يدخل بالكود يلتحق تلقائياً.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubKD"></label><button onclick="createKD()">ابدأ مباراة مملكة المعلومات ⚔️</button></div>
     <div class="card" style="background:linear-gradient(135deg,#422006,#1c1917);border:1px solid #f59e0b"><h3>💰 رهينة المليون <small style="color:var(--muted)">لعبة أساسية · 3–8 لاعبين</small></h3><p class="note" style="text-align:right">خزينة مشتركة تجمعوها بالأسئلة لحد المليون… لكن بينكم جاسوس مخرّب! استعينوا بوسائل المساعدة، وصوّتوا على الجاسوس بعد الجولة 5 والجولة 10، وبالنهاية: تقاسم أو سرقة؟</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubMH"></label><button onclick="createMH()">ابدأ رهينة المليون 💰</button></div>
-    <div class="sec"> الألعاب وكيف تلعبها</div>
+        <div class="card" style="background:linear-gradient(135deg,#0c4a6e,#0f172a);border:1px solid #38bdf8"><h3>🦈 حيتان السوق <small style="color:var(--muted)">لعبة أساسية · 2–8 لاعبين</small></h3><p class="note" style="text-align:right">بورصة أونلاين لحظية! اشترِ وبِع الأسهم، اقرأ تسريباتك السرية، ارسل همسات أو صفقات ضمان، واستخدم التجميد والإشاعات لتتصدر الثروة.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubWS"></label><button onclick="createWS()">ابدأ حيتان السوق 🦈</button></div>
+    <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f172a);border:1px solid #10b981"><h3>⏳ ساعة الحسم <small style="color:var(--muted)">لعبة أساسية · 2–16 لاعباً</small></h3><p class="note" style="text-align:right">العب فردي (لحد 6 لاعبين مع بعض)، أو فرق 2 ضد 2، أو تحدي 1 ضد 1! كل لاعب معه 60 ثانية، جاوب بسرعة لتنقل الدور لخصمك، واللي يخلص وقته يطلع لحد ما يبقى بطل واحد.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubFL"></label><button onclick="createFL()">ابدأ ساعة الحسم ⚡</button></div>
+<div class="sec"> الألعاب وكيف تلعبها</div>
     <div id="homeGames"></div>
   </div>
 
@@ -423,6 +458,8 @@ details{border-radius:16px}
   </div>
   <div id="screen-kd" class="card hidden"><div id="kdBody"></div></div>
   <div id="screen-mh" class="card hidden"><div id="mhBody"></div></div>
+  <div id="screen-ws" class="card hidden"><div id="wsBody"></div></div>
+  <div id="screen-fl" class="card hidden"><div id="flBody"></div></div>
   <div id="who"></div><button id="skipBtn" class="secondary hidden" onclick="skipVote()"></button>
 </div>
 
@@ -855,7 +892,7 @@ window.joinRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
   const name=$('playerName').value.trim(),code=$('joinCodeInput').value.trim();
   if(!name||code.length!==4)return toast('تأكد من الاسم وكود الغرفة (4 أرقام)!');
   const s=await get(ref(db,`rooms/${code}`));if(!s.exists())return toast('الغرفة غير موجودة!');
-  const pl=s.val().players||{};const KT=s.val().type==='kd',MT=s.val().type==='mh';if(!pl[me]&&Object.keys(pl).length>=(KT?6:8))return toast('الغرفة ممتلئة!');if(KT&&!pl[me]&&s.val().kd.ph!=='lobby')return toast('المباراة بدأت!');if(MT&&!pl[me]&&s.val().mh.ph!=='lobby')return toast('المباراة بدأت!');if(!KT&&!MT&&!pl[me]&&s.val().state!=='lobby')return toast('المباراة بدأت، انتظر الجولة الجاية!');
+  const pl=s.val().players||{};const tp=s.val().type,KT=tp==='kd',MT=tp==='mh',WT=tp==='ws',FT=tp==='fl';if(!pl[me]&&Object.keys(pl).length>=(KT?6:FT?16:8))return toast('الغرفة ممتلئة!');if((KT||MT||WT||FT)&&!pl[me]&&s.val()[tp]?.ph!=='lobby')return toast('المباراة بدأت!');if(!KT&&!MT&&!WT&&!FT&&!pl[me]&&s.val().state!=='lobby')return toast('المباراة بدأت، انتظر الجولة الجاية!');
   localStorage.setItem('jb_name',name);room=code;
   await update(ref(db,`rooms/${code}/players/${me}`),{name,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT(),score:pl[me]?.score||0});listen(code)};
 window.copyInvite=()=>{navigator.clipboard?.writeText(`${location.origin}${location.pathname}?room=${room}`);toast('تم نسخ الرابط! ابعته للشباب بالواتساب ')};
@@ -954,7 +991,7 @@ function showcase(){const d=data,A=d.answers||{},ks=Object.keys(A).filter(k=>k!=
  else if(d.host===me)advance('vote2')}
 setInterval(()=>{if(data&&data.state==='showcase')showcase()},250);
 setInterval(live,250);
-function show(id){['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
+function show(id){['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh','ws','fl'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
 
 /* ====== منطق الهوست ====== */
 async function advance(to){
@@ -993,11 +1030,11 @@ setInterval(()=>{
 function syncPub(code,d){
  if(!code||!d||d.host!==me)return;
  const pr=ref(db,'publicRooms/'+code);
- const isKd=d.type==='kd',isMh=d.type==='mh',inLobby=isKd?(d.kd?.ph==='lobby'):isMh?(d.mh?.ph==='lobby'):(d.state==='lobby');
- const cnt=Object.keys(d.players||{}).length,mx=isKd?6:8;
+ const tp=d.type,isKd=tp==='kd',isMh=tp==='mh',isWs=tp==='ws',isFl=tp==='fl',inLobby=(isKd||isMh||isWs||isFl)?(d[tp]?.ph==='lobby'):(d.state==='lobby');
+ const cnt=Object.keys(d.players||{}).length,mx=isKd?6:isFl?16:8;
  if(!d.pub||!inLobby||cnt>=mx){set(pr,null).catch(()=>{});return}
  onDisconnect(pr).remove().catch(()=>{});
- set(pr,{code,type:isKd?'kd':isMh?'mh':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:isKd?(KM[d.kd?.map||'arab']?.n||''):isMh?'تحدي المليون والجاسوس':'جمعة بوكس',cnt,mx,ts:now()}).catch(()=>{});
+ set(pr,{code,type:isKd?'kd':isMh?'mh':isWs?'ws':isFl?'fl':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:isKd?(KM[d.kd?.map||'arab']?.n||''):isMh?'تحدي المليون والجاسوس':isWs?'بورصة ومضاربات':isFl?'مواجهات 60 ثانية':'جمعة بوكس',cnt,mx,ts:now()}).catch(()=>{});
 }
 window.PUBH=p=>`<span class="swk ${p?'on':''}"><i></i></span><span>${p?'🌐 غرفة عامة — الكل بيشوفها':'🔒 غرفة خاصة — بالكود فقط'}<small>اضغط مرة وحدة للتبديل</small></span>`;
 window.toggleRoomPub=async()=>{if(!data||data.host!==me||window.__pb)return;window.__pb=1;const v=!data.pub;
@@ -1013,13 +1050,13 @@ onValue(ref(db,'publicRooms'),sn=>{
  const el=$('pubList');if(!el)return;
  const v=sn.val()||{},list=Object.values(v).filter(r=>r&&r.cnt<r.mx&&(!r.ts||now()-r.ts<7200000)).sort((a,b)=>(b.vip?1:0)-(a.vip?1:0)||(b.ts||0)-(a.ts||0));
  if(!list.length){el.innerHTML='<p class="note">ما في غرف عامة مفتوحة حالياً — أنشئ أول غرفة عامة! 🌐</p>';return}
- el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':'🎲 جمعة بوكس'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
+ el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='ws'?'🦈 حيتان السوق':r.type==='fl'?'⏳ ساعة الحسم':'🎲 جمعة بوكس'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
 },()=>{const el=$('pubList');if(el)el.innerHTML='<p class="note">فعّل قواعد publicRooms في Firebase لعرض الغرف العامة 🌐</p>'});
 
 function listen(code){localStorage.setItem('jb_room',code);
   onValue(R(),snap=>{
     const d=snap.val();if(!d)return;if(!(d.players||{})[me]){toast('تم إخراجك من الغرفة');leave();return}data=d;if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
-    if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}
+    if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}if(d.type==='ws'){wsSnap(d);return}if(d.type==='fl'){flSnap(d);return}
     const P=d.players||{},ids=Object.keys(P),A=d.answers||{},V=d.votes||{},S=d.skip||{},st=d.state,N=d.n||5;
     const sk=Object.keys(S).filter(k=>P[k]).length;
     if(d.host===me){
@@ -1920,6 +1957,497 @@ function mhSnap(d){const m=d.mh||{};musicSet(['Q','vote','split'].includes(m.ph)
  if(key!==mhKey){mhKey=key;mhRender(d)}mhHost(d)}
 setInterval(()=>{if(data&&data.type==='mh')mhHost(data)},500);
 setInterval(()=>{const e=$('mhT');if(!e||!data||data.type!=='mh')return;const m=data.mh,t=now();let l=null;if(m.ph==='Q'&&m.Q)l=MH_Q+(m.Q.ext||0)-(t-m.Q.t0)/1000;else{const L={role:MH_ROLE,rev:MH_REV,vote:MH_V,vres:MH_VR,split:MH_S}[m.ph];if(L)l=L-(t-(m.t0||t))/1000}if(l!==null)e.textContent='⏱️ '+Math.max(0,Math.ceil(l))+' ث'},300);
+
+
+/* ====== 🦈 حيتان السوق (Whale Market) ====== */
+const WS_ST=[
+ {id:'ENG',n:'طاقة المستقبل',ic:'⚡',p0:100},
+ {id:'TEC',n:'تيك العرب',ic:'💻',p0:120},
+ {id:'BNK',n:'بنك الذهب',ic:'🏦',p0:90},
+ {id:'LOG',n:'لوجستيك إكس',ic:'🚚',p0:80},
+ {id:'PHR',n:'فارما بلس',ic:'💊',p0:110}
+];
+const WS_T=45,WS_ST_T=6,WS_CASH0=1000;
+const WS_HOW='💵 كل مستثمر يبدأ بـ <b>1,000 كاش</b>.<br>📈 كل جولة <b>45 ثانية</b>: اشترِ وبِع الأسهم حسب الأخبار وتسريبك السري الخاص.<br>🤫 <b>الهمسات</b>: راسل أي لاعب لنصيحة أو خدعة (Pump & Dump).<br>🤝 <b>صفقات الضمان (Escrow)</b>: تبادل أسهم أو كاش بأمان.<br>💥 <b>قدرات التخريب</b> (3 شحنات): ❄️ تجميد محفظة · 📢 إشاعة تقلب السعر · 🕵️ تجسس.';
+let wsKey='',wsBusy=0,wsSel=0,wsTab='tr';
+
+function wsGenRound(pr){
+ const nx=WS_ST.map(()=>Math.round((Math.random()*52-24))); // -24%..+28%
+ const best=nx.map((v,i)=>[v,i]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));
+ const newsPool=[
+  `📰 تقارير عن عقود كبرى لـ ${WS_ST[best[0][1]].n} وتحركات حذر في السوق`,
+  `📰 تقلبات حادة متوقعة في قطاعي ${WS_ST[0].n} و${WS_ST[1].n}`,
+  `📰 تسريبات مالية تهز ثقة المستثمرين ببعض الشركات`,
+  `📰 موجة سيولة جديدة تدخل البورصة وسط ترقب النتائج`
+ ];
+ return{nx,news:newsPool[rnd(newsPool.length)]};
+}
+function wsMakeClues(ids,nx){
+ const clues={};
+ ids.forEach((p,k)=>{
+  const i=(k+rnd(WS_ST.length))%WS_ST.length,v=nx[i];
+  const txt=v>=8?`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سيرتفع بقوة (+${v}% تقريباً) الجولة القادمة!`:v<=-8?`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سينهار (${v}% تقريباً) الجولة القادمة!`:`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سيبقى مستقراً نسبياً الجولة القادمة.`;
+  clues[p]={txt,si:i,v};
+ });
+ return clues;
+}
+window.createWS=async()=>{
+ if(window.__authFail)return toast(AUTHMSG);
+ const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
+ localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+ const pub=!!$('pubWS')?.checked;
+ await set(ref(db,`rooms/${code}`),{host:me,pub,type:'ws',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},ws:{ph:'lobby',R:6}});
+ if(pub)syncPub(code,{pub:1,type:'ws',host:me,players:{[me]:{name,vip:isVip(ldS())}},ws:{ph:'lobby'}});
+ listen(code);
+};
+window.wsSet=(a,v)=>{if(data?.host===me)update(R(),{['ws/'+a]:v})};
+window.wsLobby=()=>{const w=data.ws,u={ws:{ph:'lobby',R:w.R||6}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.wsGo=async()=>{
+ const d=data,ids=Object.keys(d.players);if(ids.length<2)return toast('لازم لاعبين على الأقل');
+ const pr=WS_ST.map(s=>s.p0),{nx,news}=wsGenRound(pr),clues=wsMakeClues(ids,nx),pf={},up={};
+ ids.forEach(p=>{pf[p]={cash:WS_CASH0,sh:[0,0,0,0,0],frz:0,act:3};up[`players/${p}/score`]=WS_CASH0});
+ up.ws={ph:'trade',rd:1,R:d.ws.R||6,t0:now(),pr,pv:[...pr],rum:[0,0,0,0,0],hist:pr.map(x=>[x]),news,nx,clues,pf,wh:[],esc:{},spy:{}};
+ await update(R(),up);
+};
+const wsPrice=(w,i)=>Math.max(20,Math.round((w.pr[i]||100)*(1+((w.rum||[])[i]||0)/100)));
+const wsWorth=(w,p)=>{const f=(w.pf||{})[p]||{cash:0,sh:[]};return Math.round((f.cash||0)+WS_ST.reduce((s,_,i)=>s+(f.sh?.[i]||0)*wsPrice(w,i),0))};
+window.wsPickSt=i=>{wsSel=i;wsKey='';wsRender(data)};
+window.wsSwitchTab=t=>{wsTab=t;wsKey='';wsRender(data)};
+window.wsTrade=(side,qty)=>{
+ const w=data?.ws;if(!w||w.ph!=='trade')return;
+ const f=(w.pf||{})[me];if(!f)return;
+ if((f.frz||0)>now())return toast('❄️ محفظتك مجمّدة حالياً!');
+ const p=wsPrice(w,wsSel),sh=[...(f.sh||[0,0,0,0,0])];
+ if(side==='buy'){
+  const cost=p*qty;if(f.cash<cost)return toast('الكاش ما بيكفي 💵');
+  f.cash-=cost;sh[wsSel]+=qty;fx('send',[15]);
+ }else{
+  const n=qty===999?sh[wsSel]:Math.min(qty,sh[wsSel]);if(n<=0)return toast('ما عندك أسهم من هالشركة');
+  f.cash+=p*n;sh[wsSel]-=n;fx('tap',[15]);
+ }
+ update(R(`ws/pf/${me}`),{cash:f.cash,sh});
+};
+window.wsWhisper=()=>{
+ const w=data?.ws;if(!w||w.ph!=='trade')return;
+ const to=$('wsWhTo')?.value,txt=($('wsWhTxt')?.value||'').trim();
+ if(!to||!txt)return toast('اختار المستلم واكتب همستك 🤫');
+ const wh=[...(w.wh||[]),{from:me,to,txt:txt.slice(0,80),t:now()}].slice(-20);
+ $('wsWhTxt').value='';fx('send',[15]);set(R('ws/wh'),wh);
+};
+window.wsProposeEsc=()=>{
+ const w=data?.ws;if(!w||w.ph!=='trade')return;
+ const to=$('wsEsTo')?.value,si=+($('wsEsSt')?.value||0),shN=+($('wsEsSh')?.value||0),cashN=+($('wsEsCa')?.value||0),dir=$('wsEsDir')?.value||'sell';
+ if(!to||shN<1||cashN<1)return toast('تأكد من بيانات الصفقة');
+ const f=w.pf[me];
+ if(dir==='sell'&&(f.sh?.[si]||0)<shN)return toast('ما عندك أسهم كافية للبيع');
+ if(dir==='buy'&&f.cash<cashN)return toast('ما عندك كاش كافي للشراء');
+ const id='e_'+Math.random().toString(36).slice(2,8);
+ fx('send',[20]);
+ set(R('ws/esc/'+id),{id,from:me,to,dir,si,shN,cashN,st:'open'});
+ toast('تم إرسال عرض الضمان 🤝');
+};
+window.wsAnsEsc=async(id,acc)=>{
+ const w=data?.ws,e=(w?.esc||{})[id];if(!e||e.st!=='open'||e.to!==me)return;
+ if(!acc){await set(R(`ws/esc/${id}/st`),'no');return}
+ const pfA={...(w.pf[e.from]||{})},pfB={...(w.pf[me]||{})};
+ const shA=[...(pfA.sh||[0,0,0,0,0])],shB=[...(pfB.sh||[0,0,0,0,0])];
+ if(e.dir==='sell'){
+  if((shA[e.si]||0)<e.shN||(pfB.cash||0)<e.cashN)return toast('أحد الطرفين لم يعد يملك الرصيد الكافي ❌');
+  shA[e.si]-=e.shN;pfA.cash+=e.cashN;shB[e.si]+=e.shN;pfB.cash-=e.cashN;
+ }else{
+  if((pfA.cash||0)<e.cashN||(shB[e.si]||0)<e.shN)return toast('أحد الطرفين لم يعد يملك الرصيد الكافي ❌');
+  pfA.cash-=e.cashN;shA[e.si]+=e.shN;pfB.cash+=e.cashN;shB[e.si]-=e.shN;
+ }
+ await update(R(),{[`ws/pf/${e.from}/cash`]:pfA.cash,[`ws/pf/${e.from}/sh`]:shA,[`ws/pf/${me}/cash`]:pfB.cash,[`ws/pf/${me}/sh`]:shB,[`ws/esc/${id}/st`]:'ok'});
+ fx('win',[40]);toast('تمت صفقة الضمان بنجاح 🤝');
+};
+window.wsPower=async kind=>{
+ const w=data?.ws,f=(w?.pf||{})[me];if(!w||w.ph!=='trade'||!f)return;
+ if((f.act||0)<1)return toast('خلصت قدراتك الهجومية!');
+ const tg=$('wsPwTg')?.value;if(!tg&&kind!=='rumor')return toast('اختار منافساً أولاً');
+ const u={[`ws/pf/${me}/act`]:f.act-1};
+ if(kind==='freeze'){
+  u[`ws/pf/${tg}/frz`]=now()+10000;
+  toast('❄️ جمّدت محفظة '+esc(data.players[tg]?.name||'المنافس')+' لـ 10 ثوانٍ!');
+ }else if(kind==='rumor'){
+  const si=+($('wsPwSt')?.value||0),sgn=Math.random()<.5?18:-18;
+  u[`ws/rum/${si}`]=((w.rum||[])[si]||0)+sgn;
+  u['ws/news']=`📢 إشاعة عاجلة في السوق حول ${WS_ST[si].ic} ${WS_ST[si].n}!`;
+  toast('📢 أطلقت إشاعة على '+WS_ST[si].n);
+ }else if(kind==='spy'){
+  const tf=w.pf[tg]||{},cl=(w.clues||{})[tg]?.txt||'لا يوجد';
+  u[`ws/spy/${me}`]={tg,cash:tf.cash||0,sh:tf.sh||[0,0,0,0,0],cl,t:now()};
+  toast('🕵️ تم التجسس على '+esc(data.players[tg]?.name||'المنافس'));
+ }
+ fx('drum',[35]);await update(R(),u);
+};
+async function wsHost(d){
+ const w=d.ws;if(d.host!==me||wsBusy||!w||!w.ph||w.ph==='lobby'||w.ph==='end')return;wsBusy=1;
+ try{
+  const t=now(),el=t-(w.t0||0),ids=Object.keys(d.players||{});
+  if(w.ph==='trade'&&el>=WS_T*1000){
+   const pv=[...w.pr],pr=w.pr.map((p,i)=>Math.max(20,Math.round(p*(1+(w.nx[i]||0)/100)))),hist=(w.hist||pr.map(()=>[])).map((a,i)=>[...a,pr[i]].slice(-8)),up={};
+   ids.forEach(p=>up[`players/${p}/score`]=wsWorth({...w,pr,rum:[0,0,0,0,0]},p));
+   if((w.rd||1)>=(w.R||6)){
+    await update(R(),{...up,'ws/ph':'end','ws/pr':pr,'ws/pv':pv,'ws/rum':[0,0,0,0,0],'ws/hist':hist,'ws/t0':t});
+   }else{
+    const {nx,news}=wsGenRound(pr),clues=wsMakeClues(ids,nx);
+    await update(R(),{...up,'ws/ph':'settle','ws/pr':pr,'ws/pv':pv,'ws/rum':[0,0,0,0,0],'ws/hist':hist,'ws/nx':nx,'ws/news':news,'ws/clues':clues,'ws/t0':t});
+   }
+  }else if(w.ph==='settle'&&el>=WS_ST_T*1000){
+   await update(R(),{'ws/ph':'trade','ws/rd':(w.rd||1)+1,'ws/t0':t,'ws/esc':{}});
+  }
+ }catch(e){console.warn('ws',e)}
+ wsBusy=0;
+}
+function wsSpark(arr,col){
+ if(!arr||arr.length<2)return '';
+ const mn=Math.min(...arr),mx=Math.max(...arr),sp=Math.max(1,mx-mn);
+ const pts=arr.map((v,i)=>`${Math.round(i/(arr.length-1)*90)},${Math.round(24-(v-mn)/sp*20)}`).join(' ');
+ return `<svg viewBox="0 0 90 28" style="width:90px;height:28px;display:block;margin:2px auto"><polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts}"/></svg>`;
+}
+function wsRender(d){
+ const w=d.ws,P=d.players||{},ids=Object.keys(P),host=d.host===me,B=$('wsBody'),pn=p=>esc(P[p]?.name||'؟'),Rtot=w.R||6;
+ const chips=`<div style="text-align:center">${ids.map(p=>`<span class="chip">${SK3(P[p],28)} ${NP(P[p])} · 💵${wsWorth(w,p)}</span>`).join('')}</div>`;
+ let h='';
+ if(w.ph==='lobby'){
+  h=`<div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود البورصة 🦈</div><div class="room-code">${room}</div></div><button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button>${host?`<button class="secondary pubsw" onclick="toggleRoomPub()">${PUBH(d.pub)}</button>`:''}<h3>المستثمرون (${ids.length}/8):</h3>`
+   +`<div style="text-align:center">${ids.map(p=>`<span class="chip">${SK3(P[p],28)} ${NP(P[p])}</span>`).join('')}</div>`
+   +(host?`<h3>عدد الجولات:</h3><div class="tabs">${[4,6,8].map(r=>`<button class="${Rtot===r?'on':''}" onclick="wsSet('R',${r})">${r} جولات</button>`).join('')}</div>`:`<p class="note">${Rtot} جولات</p>`)
+   +`<div class="box">${WS_HOW}</div><button class="secondary" onclick="leave()">🚪 خروج</button>`
+   +(host?`<button ${ids.length<2?'disabled':''} onclick="wsGo()">${ids.length<2?'لازم لاعبين على الأقل':'افتح البورصة 🦈'}</button>`:'<p class="note">بانتظار صاحب الغرفة...</p>');
+ }else if(w.ph==='trade'||w.ph==='settle'){
+  const f=(w.pf||{})[me]||{cash:0,sh:[0,0,0,0,0],frz:0,act:0},frz=(f.frz||0)>now(),cur=WS_ST[wsSel],pNow=wsPrice(w,wsSel),worth=wsWorth(w,me);
+  const ticker=`<div class="ws-tick">${WS_ST.map((s,i)=>{const p=wsPrice(w,i),pv=(w.pv||[])[i]||p,df=Math.round((p-pv)/pv*100);return `<div class="ws-st${wsSel===i?' on':''}" onclick="wsPickSt(${i})">${s.ic}<b>${s.n}</b><strong>${p}</strong>${wsSpark((w.hist||[])[i],df>=0?'#10b981':'#ef4444')}<div class="${df>=0?'ws-up':'ws-dn'}">${df>=0?'▲ +':'▼ '}${df}%</div><small style="color:var(--muted)">معك: ${f.sh?.[i]||0}</small></div>`}).join('')}</div>`;
+  const clue=(w.clues||{})[me];
+  h=`<div class="cscore"><span>🦈 جولة ${w.rd}/${Rtot}</span><span id="wsT"></span><span>💰 ثروتك: ${worth}</span></div>`
+   +`<div class="ws-news">${esc(w.news||'')}</div>`
+   +(clue?`<div class="ws-clue">${esc(clue.txt)}</div>`:'')
+   +(frz?`<div class="ws-frz">❄️ محفظتك مجمّدة مؤقتاً!</div>`:'')
+   +ticker;
+  if(w.ph==='settle'){
+   h+=`<div class="box"><span class="t">🔔 إغلاق الجولة ${w.rd}</span>تم تحديث أسعار السوق! الجولة التالية تبدأ بعد لحظات...</div>${chips}`;
+  }else{
+   const myWh=(w.wh||[]).filter(x=>x.to===me||x.from===me).slice(-4).reverse();
+   const openEsc=Object.values(w.esc||{}).filter(e=>e.st==='open'&&(e.to===me||e.from===me));
+   const spy=(w.spy||{})[me];
+   const others=ids.filter(p=>p!==me);
+   h+=`<div class="tabs"><button class="${wsTab==='tr'?'on':''}" onclick="wsSwitchTab('tr')">📈 تداول</button><button class="${wsTab==='wh'?'on':''}" onclick="wsSwitchTab('wh')">🤫 همس (${myWh.length})</button><button class="${wsTab==='es'?'on':''}" onclick="wsSwitchTab('es')">🤝 ضمان (${openEsc.length})</button><button class="${wsTab==='pw'?'on':''}" onclick="wsSwitchTab('pw')">💥 تخريب (${f.act||0})</button></div>`;
+   if(wsTab==='tr'){
+    h+=`<div class="box" style="margin-bottom:8px"><span class="t">${cur.ic} ${cur.n} — السعر: ${pNow} 💵</span>الكاش المتاح: <b>${f.cash}</b> · أسهمك من ${cur.n}: <b>${f.sh?.[wsSel]||0}</b></div>`
+     +`<div class="ws-act"><button ${frz?'disabled':''} onclick="wsTrade('buy',1)">شراء 1</button><button ${frz?'disabled':''} onclick="wsTrade('buy',5)">شراء 5</button><button class="secondary" ${frz?'disabled':''} onclick="wsTrade('sell',1)">بيع 1</button><button class="secondary" ${frz?'disabled':''} onclick="wsTrade('sell',999)">بيع الكل</button></div>`;
+   }else if(wsTab==='wh'){
+    h+=`<label class="lbl">همس لـ:</label><select id="wsWhTo" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select>`
+     +`<div class="row" style="margin-bottom:10px"><input id="wsWhTxt" placeholder="نصيحة أو خدعة..." maxlength="80"><button onclick="wsWhisper()">إرسال</button></div>`
+     +(myWh.length?myWh.map(x=>`<div class="ws-wh"><b>${x.from===me?'أنت ← '+pn(x.to):pn(x.from)+' ← أنت'}:</b> ${esc(x.txt)}</div>`).join(''):'<p class="note">ما في همسات بعد</p>');
+   }else if(wsTab==='es'){
+    h+=`<div class="box" style="padding:10px"><div class="row" style="margin-bottom:6px"><select id="wsEsDir" style="padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)"><option value="sell">أبيع أسهم</option><option value="buy">أشتري أسهم</option></select><select id="wsEsTo" style="flex:1;padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select></div><div class="row" style="margin-bottom:6px"><select id="wsEsSt" style="flex:1;padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)">${WS_ST.map((s,i)=>`<option value="${i}">${s.ic} ${s.n}</option>`).join('')}</select><input id="wsEsSh" type="number" min="1" value="2" style="width:70px" placeholder="العدد"><input id="wsEsCa" type="number" min="10" value="200" style="width:85px" placeholder="كاش"></div><button style="margin:0;padding:10px" onclick="wsProposeEsc()">إرسال صفقة مضمونة 🤝</button></div>`
+     +openEsc.map(e=>`<div class="ws-wh"><b>${e.from===me?'عرضك لـ '+pn(e.to):pn(e.from)+' يعرض عليك'}:</b> ${e.dir==='sell'?`${e.shN} ${WS_ST[e.si].n} مقابل ${e.cashN} كاش`:`${e.cashN} كاش مقابل ${e.shN} ${WS_ST[e.si].n}`}${e.to===me?`<div class="acts"><button onclick="wsAnsEsc('${e.id}',1)">قبول ✅</button><button class="secondary" onclick="wsAnsEsc('${e.id}',0)">رفض ❌</button></div>`:' <small>(بانتظار الرد)</small>'}</div>`).join('');
+   }else{
+    h+=`<label class="lbl">المنافس المستهدف:</label><select id="wsPwTg" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select>`
+     +`<label class="lbl">السهم للإشاعة:</label><select id="wsPwSt" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${WS_ST.map((s,i)=>`<option value="${i}">${s.ic} ${s.n}</option>`).join('')}</select>`
+     +`<div class="acts"><button ${f.act<1?'disabled':''} onclick="wsPower('freeze')">❄️ تجميد 10ث</button><button ${f.act<1?'disabled':''} onclick="wsPower('rumor')">📢 إشاعة</button><button class="secondary" ${f.act<1?'disabled':''} onclick="wsPower('spy')">🕵️ تجسس</button></div>`
+     +(spy?`<div class="ws-clue" style="margin-top:8px"><b>🕵️ تقرير التجسس على ${pn(spy.tg)}:</b><br>كاش: ${spy.cash} · أسهم: ${WS_ST.map((s,i)=>s.ic+(spy.sh?.[i]||0)).join(' ')}<br>تسريبه: ${esc(spy.cl)}</div>`:'');
+   }
+  }
+ }else{
+  const sorted=Object.values(P).sort((a,b)=>b.score-a.score);
+  h=`<h3 style="color:var(--p)">🦈 أغلق السوق — الترتيب النهائي!</h3>`+podium(sorted)
+   +`<h3>صافي الثروة:</h3>`+sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>💵 ${p.score}</strong></div>`).join('')
+   +(host?'<button onclick="wsLobby()">رجوع للوبي 🔄</button>':'')+'<button class="secondary" onclick="leave()">🚪 خروج</button>';
+  const key=room+'|'+w.t0;if(localStorage.getItem('jb_wsk')!==key){localStorage.setItem('jb_wsk',key);const s=ldS(),win=sorted[0]&&Object.keys(P).find(p=>P[p]===sorted[0])===me,base=20+(win?150:0)+Math.round((P[me]?.score||0)/100),vp=isVip(s);s.kdw=(s.kdw||0)+(win?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'+(vp?' (2x VIP 👑)':'')),1500);svS(s);renderProfile();confetti();setTimeout(countUp,60)}
+ }
+ B.innerHTML=h;
+}
+function wsSnap(d){
+ const w=d.ws||{};musicSet(w.ph==='trade'?'pitch':'lobby');show('ws');$('skipBtn').classList.add('hidden');
+ $('sub').textContent='🦈 حيتان السوق'+(w.rd&&w.ph!=='lobby'?` — جولة ${w.rd}/${w.R||6}`:'');
+ const key=JSON.stringify([w.ph,w.rd,w.pr,w.rum,w.news,(w.pf||{})[me],(w.wh||[]).length,w.esc,(w.spy||{})[me],Object.keys(d.players||{}),d.pub,wsSel,wsTab]);
+ if(key!==wsKey){wsKey=key;wsRender(d)}wsHost(d);
+}
+setInterval(()=>{if(data&&data.type==='ws')wsHost(data)},500);
+setInterval(()=>{const e=$('wsT');if(!e||!data||data.type!=='ws')return;const w=data.ws;if(!['trade','settle'].includes(w.ph))return;const lim=w.ph==='trade'?WS_T:WS_ST_T,l=Math.max(0,Math.ceil(lim-(now()-(w.t0||0))/1000));e.textContent='⏱️ '+l+' ث'},300);
+
+/* ====== ⏳ ساعة الحسم (The Floor) ====== */
+const FL_CATS={
+ flags:{n:'🏳️ أعلام الدول',items:[
+  ['🇯🇴','علم أي دولة؟',['الأردن','الاردن','jordan']],['🇪🇬','علم أي دولة؟',['مصر','egypt']],['🇸🇦','علم أي دولة؟',['السعودية','السعوديه','saudi']],['🇦🇪','علم أي دولة؟',['الإمارات','الامارات','uae']],['🇶🇦','علم أي دولة؟',['قطر','qatar']],['🇰🇼','علم أي دولة؟',['الكويت','kuwait']],['🇱🇧','علم أي دولة؟',['لبنان','lebanon']],['🇵🇸','علم أي دولة؟',['فلسطين','palestine']],['🇲🇦','علم أي دولة؟',['المغرب','morocco']],['🇩🇿','علم أي دولة؟',['الجزائر','algeria']],['🇹🇳','علم أي دولة؟',['تونس','tunisia']],['🇮🇶','علم أي دولة؟',['العراق','iraq']],['🇸🇾','علم أي دولة؟',['سوريا','syria']],['🇴🇲','علم أي دولة؟',['عمان','عُمان','oman']],['🇧🇭','علم أي دولة؟',['البحرين','bahrain']],['🇾🇪','علم أي دولة؟',['اليمن','yemen']],['🇹🇷','علم أي دولة؟',['تركيا','turkey']],['🇯🇵','علم أي دولة؟',['اليابان','japan']],['🇫🇷','علم أي دولة؟',['فرنسا','france']],['🇩🇪','علم أي دولة؟',['ألمانيا','المانيا','germany']],['🇮🇹','علم أي دولة؟',['إيطاليا','ايطاليا','italy']],['🇪🇸','علم أي دولة؟',['إسبانيا','اسبانيا','spain']],['🇧🇷','علم أي دولة؟',['البرازيل','brazil']],['🇦🇷','علم أي دولة؟',['الأرجنتين','الارجنتين','argentina']],['🇺🇸','علم أي دولة؟',['أمريكا','امريكا','الولايات المتحدة','usa']],['🇬🇧','علم أي دولة؟',['بريطانيا','المملكة المتحدة','انجلترا','uk']],['🇰🇷','علم أي دولة؟',['كوريا الجنوبية','كوريا','korea']],['🇨🇦','علم أي دولة؟',['كندا','canada']],['🇵🇹','علم أي دولة؟',['البرتغال','portugal']],['🇲🇽','علم أي دولة؟',['المكسيك','mexico']]
+ ]},
+ cars:{n:'🚗 سيارات وشعارات',items:[
+  ['⭐🔵','نجمة ثلاثية ألمانية فاخرة',['مرسيدس','mercedes']],['🔵⚪','مروحة زرقاء وبيضاء ألمانية',['بي ام دبليو','بي ام','bmw']],['⭕⭕⭕⭕','أربع حلقات متداخلة',['أودي','اودي','audi']],['🐎🛡️','حصان أسود على خلفية صفراء إيطالية',['فيراري','ferrari']],['🐂','ثور هائج إيطالي',['لامبورغيني','لمبرجيني','lamborghini']],['⚡🚗','سيارات كهربائية أسسها إيلون ماسك',['تسلا','tesla']],['🌍🇯🇵','أكبر شركة سيارات يابانية (كورولا/كامري)',['تويوتا','toyota']],['🇭','سيارة سيفيك وأكورد اليابانية',['هوندا','honda']],['🇰🇷🔥','الشركة الكورية صاحبة إلنترا وتوسان',['هيونداي','hyundai']],['🇰🇷✨','الشركة الكورية صاحبة سبورتاج وسيراتو',['كيا','kia']],['👑🦁','شعار الأسد الفرنسي',['بيجو','peugeot']],['🐎🇺🇸','سيارة موستانغ الأمريكية',['فورد','ford']],['➕🇺🇸','شعار الصليب الذهبي الأمريكي',['شيفروليه','شفروليه','chevrolet']],['🏔️🚙','سيارة الدفع الرباعي الشهيرة رانجلر',['جيب','jeep']],['🌞🇯🇵','صاحبة صني وباترول وجي تي آر',['نيسان','nissan']],['🛡️🇸🇪','أشهر سيارة أمان سويدية',['فولفو','volvo']],['🦅🇬🇧','سيارة جيمس بوند البريطانية',['أستون مارتن','استون مارتن','aston martin']],['🦇🇬🇧','سيارة فاخرة بتمثال روح السعادة',['رولز رويس','rolls royce']],['🏎️🇩🇪','صاحبة 911 وكايين الألمانية',['بورش','بورشه','porsche']],['👑🇬🇧','سيارة رينج روفر البريطانية',['لاند روفر','رينج روفر','land rover']],['💨🇯🇵','صاحبة لانسر وباجيرو',['ميتسوبيشي','mitsubishi']],['🔷🇫🇷','صاحبة كليو وميغان الفرنسية',['رينو','renault']]
+ ]},
+ foot:{n:'⚽ مشاهير الكرة',items:[
+  ['🐐🇦🇷','أسطورة الأرجنتين رقم 10 (برشلونة سابقاً)',['ميسي','ليونيل ميسي','messi']],['🇵🇹👑','الدون البرتغالي هداف التاريخ',['رونالدو','كريستيانو','كريستيانو رونالدو','ronaldo']],['🇪🇬👑','فخر العرب ونجم ليفربول',['محمد صلاح','صلاح','salah']],['🇫🇷⚡','نجم فرنسا السريع في ريال مدريد',['مبابي','كيليان مبابي','mbappe']],['🇳🇴🤖','هداف مانشستر سيتي النرويجي',['هالاند','إيرلينغ هالاند','haaland']],['🇧🇷💃','نجم السامبا البرازيلي (برشلونة/الهلال)',['نيمار','neymar']],['🇧🇷⚡','جناح ريال مدريد البرازيلي رقم 7',['فينيسيوس','فيني','vinicius']],['🏴󠁧󠁢󠁥󠁮󠁧󠁿🎩','نجم ريال مدريد الإنجليزي رقم 5',['بيلينجهام','بيلينغهام','bellingham']],['🇫🇷🪄','مدرب وأسطورة فرنسا صاحب ضربة الرأس 2006',['زيدان','زين الدين زيدان','zidane']],['🇧🇷✨','الساحر البرازيلي المبتسم دائماً',['رونالدينيو','ronaldinho']],['🇦🇷✋','أسطورة الأرجنتين الراحل 1986',['مارادونا','دييغو مارادونا','maradona']],['🇭🇷🎼','مايسترو كرواتيا وريال مدريد رقم 10',['مودريتش','لوكا مودريتش','modric']],['🇵🇱🎯','هداف برشلونة وبايرن البولندي',['ليفاندوفسكي','lewandowski']],['🇫🇷🌟','فائز بالكرة الذهبية 2022 ونجم الاتحاد',['بنزيما','كريم بنزيما','benzema']],['🇩🇪🧤','حارس ألمانيا وبايرن الأسطوري',['نوير','مانويل نوير','neuer']],['🇧🇪🎯','صانع ألعاب مانشستر سيتي البلجيكي',['دي بروين','كيفن دي بروين','de bruyne']],['🇲🇦🦁','ظهير المغرب وباريس سان جيرمان',['حكيمي','أشرف حكيمي','hakimi']],['🇩🇿⚽','نجم الجزائر ومانشستر سيتي السابق',['محرز','رياض محرز','mahrez']],['🇯🇴🦅','نجم المنتخب الأردني في مونبلييه/العربي',['التعمري','موسى التعمري','tamari']],['🇪🇸🌟','موهبة برشلونة الشابة رقم 19',['يامال','لامين يامال','yamal']]
+ ]},
+ food:{n:'🍽️ أكلات عربية وعالمية',items:[
+  ['🍚🐑🥛','الأكلة الأردنية الأشهر بالجميد',['منسف','المنسف']],['🧀🍯🔥','حلوى نابلسية بالجبن والقطر',['كنافة','الكنافة','كنافه']],['🍚🍆🍗','أرز مقلوب مع باذنجان أو زهرة',['مقلوبة','مقلوبه','المقلوبة']],['🌯🧄','ساندويش دجاج أو لحم مشوي على السيخ',['شاورما','الشاورما']],['🧆🥙','أقراص مقلية من الحمص أو الفول',['فلافل','الفلافل','طعمية']],['🥣🍋','مهروس الحمص بالطحينة والليمون',['حمص','الحمص']],['🍕🧀🍅','فطيرة إيطالية بالجبن والصلصة',['بيتزا','البيتزا','pizza']],['🍔🍟','ساندويش لحم مدوّر عالمي',['برغر','برجر','همبرغر','burger']],['🍣🐟🍚','أكلة يابانية بالسمك والأرز',['سوشي','السوشي','sushi']],['🍝🍅','معكرونة إيطالية طويلة',['سباغيتي','معكرونة','باستا','pasta']],['🍗🧅🥖','أكلة فلسطينية بالخبز والسماق والبصل',['مسخن','المسخن']],['🌿🍚','أكلة خضراء مفرومة بالأرز والدجاج',['ملوخية','ملوخيه','الملوخية']],['🥟🥩','عجينة مقلية محشوة لحم مفروم وصنوبر',['كبة','كبه','الكبة']],['🥗🥖','سلطة عربية مع خبز مقلي ودبس رمان',['فتوش','الفتوش']],['🥗🌿','سلطة بالبقدونس والبرغل والطماطم',['تبولة','تبوله','التبولة']],['🥐☕','معجنات فرنسية على شكل هلال',['كرواسون','كروسان','croissant']],['🍲🫘','أكلة مصرية بالعدس والأرز والمعكرونة',['كشري','كشرى']],['🍢🔥','لحم مفروم مشوي على أسياخ',['كباب','كفتة']],['🍯🥞','حلوى رمضانية مقرمشة بالقطر',['قطايف','القطايف']],['🍚🍗🌶️','أكلة خليجية بالأرز والبهارات والدجاج',['كبسة','كبسه','مجبوس']]
+ ]},
+ toon:{n:'🎬 شخصيات كرتون وأفلام',items:[
+  ['🧽🍍','إسفنجة صفراء تعيش في أناناسة بالبحر',['سبونج بوب','سبونجبوب','spongebob']],['🐱🐭','القط الذي يطارد الفأر دائماً',['توم','توم وجيري','tom']],['🦁👑','شبل الأسد ملك الغابة',['سيمبا','simba']],['🦇🌃','بطل مدينة غوثام الخارق',['باتمان','الرجل الوطواط','batman']],['🕷️🕸️','البطل الخارق الذي يتسلق الجدران',['سبايدرمان','الرجل العنكبوت','spiderman']],['❄️👸','أميرة الجليد في فيلم فروزن',['إلسا','السا','elsa']],['🔎👦','المحقق الصغير بنظارات وربطة عنق حمراء',['كونان','المحقق كونان','conan']],['🍥🦊','النينجا الأشقر صاحب الثعلب ذي التسع ذيول',['ناروتو','naruto']],['🏴‍☠️👒','قرصان قبعة القش الباحث عن ون بيس',['لوفي','مونكي دي لوفي','luffy']],['⚡🐭','فأر كهربائي أصفر من بوكيمون',['بيكاتشو','pikachu']],['🟢👹','غول أخضر يعيش في المستنقع',['شريك','shrek']],['🚀🤠','راعي البقر في توي ستوري',['وودي','woody']],['🚗⚡','سيارة السباق الحمراء رقم 95',['لايتننغ ماكوين','برق بنزين','ماكوين']],['🐼🥋','الباندا المحارب التنين',['بو','كونغ فو باندا','po']],['🤖🌱','الروبوت المنظّف الوحيد على الأرض',['وول اي','وولي','wall-e']],['🧞‍♂️🪔','صاحب المصباح السحري وبساط الريح',['علاء الدين','aladdin']],['⚡👓','الساحر الشاب في مدرسة هوغوورتس',['هاري بوتر','هاري','harry potter']],['🔴🦾','المليونير الذكي صاحب الدرع الحديدي',['ايرون مان','الرجل الحديدي','iron man']],['🐉🔥','بطل دراغون بول السايان',['غوكو','goku']],['🌊🏴‍☠️','قبطان قراصنة الكاريبي الغريب',['جاك سبارو','jack sparrow']]
+ ]},
+ kitch:{n:'🍳 أشياء في المطبخ والبيت',items:[
+  ['❄️🥛','جهاز يحفظ الطعام بارداً',['ثلاجة','تلاجة','براد']],['🔥🍳','جهاز لطبخ الخبز والطعام بالحرارة',['فرن','الفرن','غاز']],['🥄🍲','أداة لتناول الشوربة والأرز',['ملعقة','معلقة']],['🍴🥩','أداة ذات أسنان لتناول الطعام',['شوكة','شوكه']],['🔪🍅','أداة حادة لتقطيع الخضار واللحم',['سكين','سكينة']],['☕🫖','إبريق لتحضير وغلي الشاي',['ابريق','براد شاي','غلاية']],['🌪️🍓','جهاز كهربائي لعمل العصائر',['خلاط','الخلاط']],['🍽️🥣','وعاء مسطح يوضع فيه الطعام',['صحن','طبق']],['🥛💧','وعاء زجاجي لشرب الماء',['كأس','كاس','كوب','كباية']],['🍳🔥','أداة مسطحة لقلي البيض',['مقلاة','مقلاية','طاسة']],['🍲🔥','وعاء عميق للطبخ',['طنجرة','قدر','حلة']],['⚡🌊','جهاز لتسخين الطعام بسرعة بالموجات',['مايكرويف','ميكروويف']],['☕⚡','جهاز لغلي الماء بالكهرباء',['غلاية','كتل','سخان ماء']],['🧹🏠','أداة لتنظيف الأرض من الغبار',['مكنسة','مقشة']],['🧺👕','جهاز لتنظيف الملابس بالماء والصابون',['غسالة','الغسالة']],['🛋️📺','جهاز لعرض القنوات والأفلام',['تلفزيون','تلفاز','شاشة']],['❄️🌬️','جهاز لتبريد الغرفة في الصيف',['مكيف','المكيف']],['🛏️😴','قطعة أثاث للنوم',['سرير','تخت']],['🪞✨','سطح زجاجي يعكس صورتك',['مرآة','مراية','مرايه']],['🔑🚪','أداة معدنية لفتح القفل',['مفتاح','المفتاح']]
+ ]},
+ anim:{n:'🦁 حيوانات وطيور',items:[
+  ['🦁','ملك الغابة',['أسد','اسد','lion']],['🐯','حيوان مفترس مخطط',['نمر','tiger']],['🐘','أضخم حيوان بري بخرطوم طويل',['فيل','elephant']],['🦒','أطول حيوان برقبة طويلة جداً',['زرافة','زرافه','giraffe']],['🐪','سفينة الصحراء',['جمل','بعير','camel']],['🐎','حيوان سريع للركوب والسباق',['حصان','خيل','فرس','horse']],['🐬','كائن بحري ذكي وصديق للإنسان',['دلفين','dolphin']],['🦈','مفترس البحار بأسنان حادة',['قرش','سمك قرش','shark']],['🦅','طائر جارح يرمز للقوة',['نسر','صقر','eagle']],['🦉','طائر ليلي بعينين كبيرتين',['بومة','بومه','owl']],['🐧','طائر يعيش في الجليد ولا يطير',['بطريق','penguin']],['🦘','حيوان أسترالي يقفز ويحمل صغاره بجيب',['كنغر','kangaroo']],['🐊','زاحف مفترس يعيش في الأنهار',['تمساح','crocodile']],['🦊','حيوان ذكي معروف بالمكر',['ثعلب','fox']],['🐺','حيوان مفترس يعيش في قطيع',['ذئب','ذيب','wolf']],['🐼','دب أبيض وأسود يأكل الخيزران',['باندا','panda']],['🐝','حشرة تصنع العسل',['نحلة','نحله','bee']],['🐙','كائن بحري له 8 أذرع',['أخطبوط','اخطبوط','octopus']]
+ ]},
+ geo:{n:'🏛️ معالم وعواصم شهيرة',items:[
+  ['🗼🇫🇷','برج حديدي شهير في باريس',['برج ايفل','ايفل','eiffel']],['🏜️🇪🇬','أشهر معلم فرعوني في الجيزة',['الأهرامات','اهرامات','هرم']],['🏛️🇯🇴','المدينة الوردية المنحوتة في الصخر',['البتراء','بترا','petra']],['🗽🇺🇸','تمثال شهير في نيويورك',['تمثال الحرية','الحرية']],['🕌🇸🇦','القبلة التي يتجه إليها المسلمون',['الكعبة','مكة','الكعبه']],['🏯🇨🇳','أطول بناء تاريخي دفاعي في العالم',['سور الصين','سور الصين العظيم']],['🏟️🇮🇹','مدرج روماني قديم في روما',['الكولوسيوم','كولوسيوم']],['🕌🇮🇳','ضريح أبيض شهير من الرخام في الهند',['تاج محل','taj mahal']],['🏜️🇦🇪','أطول برج في العالم بدبي',['برج خليفة','برج خليفه']],['🌉🇺🇸','الجسر الأحمر الشهير في سان فرانسيسكو',['جولدن جيت','البوابة الذهبية']],['🕰️🇬🇧','ساعة لندن الشهيرة',['بيغ بن','بج بن','big ben']],['🗼🇮🇹','برج مائل شهير في إيطاليا',['برج بيزا','بيزا']]
+ ]},
+ tech:{n:'📱 تطبيقات وتقنية',items:[
+  ['💬💚','تطبيق المراسلة الأخضر الأشهر',['واتساب','واتس اب','whatsapp']],['📸🌈','تطبيق الصور والريلز من ميتا',['انستغرام','انستقرام','انستا','instagram']],['🎵🖤','تطبيق الفيديوهات القصيرة الشهير',['تيك توك','تيكتوك','tiktok']],['👻💛','تطبيق الرسائل المختفية الأصفر',['سناب شات','سناب','snapchat']],['▶️❤️','أكبر منصة لمشاركة الفيديو',['يوتيوب','youtube']],['🐦✖️','منصة التغريدات (سابقاً تويتر)',['اكس','تويتر','x','twitter']],['🎬🔴','أشهر منصة بث أفلام ومسلسلات',['نتفلكس','نتفليكس','netflix']],['🎧💚','أشهر تطبيق لبث الموسيقى',['سبوتيفاي','spotify']],['🍎📱','الشركة المصنعة للآيفون',['ابل','أبل','apple']],['🔍🌈','أكبر محرك بحث في العالم',['جوجل','قوقل','google']],['🚗📱','تطبيق طلب سيارات أجرة عالمي',['أوبر','اوبر','uber']],['🎮🟩','لعبة المكعبات والبناء الأشهر',['ماينكرافت','ماين كرافت','minecraft']],['🪂🔫','لعبة الباتل رويال الشهيرة بالهاتف',['ببجي','pubg']],['🤖✨','أشهر روبوت محادثة بالذكاء الاصطناعي',['شات جي بي تي','chatgpt','جيميناي','gemini']]
+ ]},
+ jobs:{n:'💼 مهن ووظائف',items:[
+  ['🩺🏥','يعالج المرضى في المستشفى',['طبيب','دكتور','doctor']],['👷🏗️','يصمم المباني والجسور',['مهندس','engineer']],['🏫📚','يشرح الدروس للطلاب',['معلم','أستاذ','مدرس']],['⚖️🏛️','يدافع عن المتهمين في المحكمة',['محامي','محام']],['✈️☁️','يقود الطائرة في السماء',['طيار','كابتن']],['🚒🔥','يطفئ الحرائق وينقذ الناس',['إطفائي','رجل اطفاء','اطفائي']],['👮‍♂️🚓','يحفظ الأمن ويقبض على المجرمين',['شرطي','الشرطة']],['👨‍🍳🍳','يطبخ الطعام في المطعم',['طباخ','شيف']],['💇‍♂️✂️','يقص الشعر ويصففه',['حلاق','كوافير']],['🚀🌌','يسافر إلى الفضاء الخارجي',['رائد فضاء']],['🦷🪥','يعالج الأسنان',['طبيب اسنان','دكتور اسنان']],['📸🎥','يلتقط الصور الاحترافية',['مصور','فوتوغرافي']],['💻⌨️','يكتب الأكواد ويصنع التطبيقات',['مبرمج','مطور']],['🚜🌾','يزرع الأرض ويحصد المحاصيل',['مزارع','فلاح']]
+ ]}
+};
+const FL_CAT_KEYS=Object.keys(FL_CATS),FL_T=60,FL_CAT_T=15,FL_RES_T=5;
+let flKey='',flBusy=0;
+
+function flNorm(s){
+ return String(s||'').trim().toLowerCase()
+  .replace(/[\u064B-\u065F\u0670]/g,'')
+  .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/^ال(?=\S{2,})/,'').replace(/\s+/g,' ').trim();
+}
+function flMatch(inp,item){
+ const u=flNorm(inp);if(!u)return false;
+ return (item.a||[]).some(ans=>{
+  const a=flNorm(ans);
+  return u===a||(a.length>=4&&u.includes(a))||(u.length>=4&&a.includes(u));
+ });
+}
+function flPickItem(cat,usedIdx=[]){
+ const pool=FL_CATS[cat].items;
+ let avail=pool.map((_,i)=>i).filter(i=>!usedIdx.includes(i));
+ if(!avail.length){usedIdx=[];avail=pool.map((_,i)=>i)}
+ const i=avail[rnd(avail.length)],x=pool[i];
+ return{idx:i,item:{e:x[0],q:x[1],a:x[2]}};
+}
+window.createFL=async()=>{
+ if(window.__authFail)return toast(AUTHMSG);
+ const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
+ localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+ const pub=!!$('pubFL')?.checked;
+ await set(ref(db,`rooms/${code}`),{host:me,pub,type:'fl',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},fl:{ph:'lobby',md:'ffa'}});
+ if(pub)syncPub(code,{pub:1,type:'fl',host:me,players:{[me]:{name,vip:isVip(ldS())}},fl:{ph:'lobby'}});
+ listen(code);
+};
+window.flSet=(a,v)=>{if(data?.host===me)update(R(),{['fl/'+a]:v})};
+window.flTeamPick=t=>{const f=data?.fl;if(!f||f.ph!=='lobby')return;set(R(`fl/tm/${me}`),t)};
+window.flLobby=()=>{const f=data.fl,u={fl:{ph:'lobby',md:f.md||'ffa',tm:f.tm||null}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.flGo=async()=>{
+ const d=data,f=d.fl,md=f.md||'ffa',ids=Object.keys(d.players||{}).sort(()=>Math.random()-.5);
+ if(ids.length<2)return toast('لازم لاعبين على الأقل');
+ if(md==='ffa'&&ids.length>6)return toast('الوضع الجماعي لحد 6 لاعبين! اختار 1 ضد 1 أو فرق');
+ if(md==='team'&&ids.length<4)return toast('وضع الفرق يحتاج 4 لاعبين على الأقل (2 ضد 2)');
+ const cats=FL_CAT_KEYS.slice().sort(()=>Math.random()-.5).slice(0,3),up={};
+ ids.forEach(p=>up[`players/${p}/score`]=0);
+ if(md==='duel'){
+  up.fl={ph:'cat',md,ord:ids,ki:0,ci:1,el:{},wins:{},cats,t0:now()};
+ }else{
+  const tm={},tA=[],tB=[];
+  if(md==='team'){
+   const curTm=f.tm||{};
+   ids.forEach((p,i)=>{const t=curTm[p]||(i%2===0?'A':'B');tm[p]=t;(t==='A'?tA:tB).push(p)});
+   // balance if one side empty
+   if(!tA.length||!tB.length){tA.length=0;tB.length=0;ids.forEach((p,i)=>{tm[p]=i%2===0?'A':'B';(i%2===0?tA:tB).push(p)})}
+  }
+  const ord=[];
+  if(md==='team'){const mx=Math.max(tA.length,tB.length);for(let i=0;i<mx;i++){if(tA[i])ord.push(tA[i]);if(tB[i])ord.push(tB[i])}}
+  else ord.push(...ids);
+  const ts={};ord.forEach(p=>ts[p]=FL_T);
+  up.fl={ph:'cat',md,ord,tm:md==='team'?tm:null,ti:0,ts,el:{},wins:{},cats,t0:now()};
+ }
+ await update(R(),up);
+};
+window.flPickCat=async c=>{
+ const f=data?.fl;if(!f||f.ph!=='cat')return;
+ const picker=f.md==='duel'?f.ord[f.ci]:f.ord[0];
+ if(picker!==me&&data.host!==me)return;
+ const {idx,item}=flPickItem(c,[]);fx('start',[40]);
+ if(f.md==='duel'){
+  await update(R(),{'fl/ph':'duel','fl/cat':c,'fl/turn':'A','fl/tA':FL_T,'fl/tB':FL_T,'fl/turnT0':now(),'fl/item':item,'fl/used':[idx],'fl/lastMsg':''});
+ }else{
+  await update(R(),{'fl/ph':'duel','fl/cat':c,'fl/ti':0,'fl/turnT0':now(),'fl/item':item,'fl/used':[idx],'fl/lastMsg':''});
+ }
+};
+const flActiveP=f=>f.md==='duel'?(f.turn==='A'?f.ord[f.ki]:f.ord[f.ci]):f.ord[f.ti];
+function flNextIdx(f,el){
+ const n=f.ord.length;
+ for(let k=1;k<=n;k++){const j=(f.ti+k)%n;if(!el[f.ord[j]])return j}
+ return f.ti;
+}
+function flCheckTeamEnd(f,el){
+ const tm=f.tm||{};
+ const aAlive=f.ord.filter(p=>tm[p]==='A'&&!el[p]);
+ const bAlive=f.ord.filter(p=>tm[p]==='B'&&!el[p]);
+ if(!aAlive.length)return 'B';
+ if(!bAlive.length)return 'A';
+ return null;
+}
+window.flSendAns=()=>{
+ const f=data?.fl;if(!f||f.ph!=='duel')return;
+ const active=flActiveP(f);if(active!==me)return;
+ const inp=$('flIn')?.value||'';if(!inp.trim())return;
+ if(!flMatch(inp,f.item)){fx('alarm',[30]);$('flIn').value='';$('flIn').focus();toast('❌ حاول مرة ثانية!');return}
+ const t=now(),el=(t-(f.turnT0||t))/1000;
+ const used=[...(f.used||[])],{idx,item}=flPickItem(f.cat,used);used.push(idx);
+ fx('win',[25]);$('flIn').value='';
+ if(f.md==='duel'){
+  const curBank=f.turn==='A'?f.tA:f.tB,rem=Math.max(0.2,+(curBank-el).toFixed(1)),nextTurn=f.turn==='A'?'B':'A';
+  update(R(),{[f.turn==='A'?'fl/tA':'fl/tB']:rem,'fl/turn':nextTurn,'fl/turnT0':t,'fl/item':item,'fl/used':used.slice(-20),'fl/lastMsg':`✅ ${esc(data.players[me]?.name||'')} أجاب: ${f.item.a[0]}`});
+ }else{
+  const curBank=(f.ts||{})[me]??FL_T,rem=Math.max(0.2,+(curBank-el).toFixed(1)),nx=flNextIdx(f,f.el||{});
+  update(R(),{[`fl/ts/${me}`]:rem,'fl/ti':nx,'fl/turnT0':t,'fl/item':item,'fl/used':used.slice(-20),'fl/lastMsg':`✅ ${esc(data.players[me]?.name||'')} أجاب: ${f.item.a[0]}`});
+ }
+};
+window.flSkip=()=>{
+ const f=data?.fl;if(!f||f.ph!=='duel')return;
+ const active=flActiveP(f);if(active!==me)return;
+ const t=now(),el=(t-(f.turnT0||t))/1000;
+ if(f.md==='duel'){
+  const curBank=f.turn==='A'?f.tA:f.tB,rem=+(curBank-el-3).toFixed(1);
+  if(rem<=0){flFinishDuel(f,f.turn==='A'?f.ord[f.ci]:f.ord[f.ki],active,'⏱️ انتهى الوقت بعد التخطي!');return}
+  const used=[...(f.used||[])],{idx,item}=flPickItem(f.cat,used);used.push(idx);fx('tap',[20]);
+  update(R(),{[f.turn==='A'?'fl/tA':'fl/tB']:rem,'fl/turnT0':t,'fl/item':item,'fl/used':used.slice(-20),'fl/lastMsg':`⏭️ تخطي (-3 ثوانٍ) — كانت: ${f.item.a[0]}`});
+ }else{
+  const curBank=(f.ts||{})[me]??FL_T,rem=+(curBank-el-3).toFixed(1);
+  if(rem<=0){flElimMulti(data,me,'⏱️ انتهى الوقت بعد التخطي!');return}
+  const used=[...(f.used||[])],{idx,item}=flPickItem(f.cat,used);used.push(idx);fx('tap',[20]);
+  update(R(),{[`fl/ts/${me}`]:rem,'fl/turnT0':t,'fl/item':item,'fl/used':used.slice(-20),'fl/lastMsg':`⏭️ تخطي (-3 ثوانٍ) — كانت: ${f.item.a[0]}`});
+ }
+};
+async function flElimMulti(d,loseP,reason){
+ const f=d.fl,t=now(),el={...(f.el||{})};el[loseP]=1;
+ const u={[`fl/el/${loseP}`]:1,[`fl/ts/${loseP}`]:0,'fl/lastMsg':`🚪 ${esc(d.players[loseP]?.name||'')} طلع من الجولة (${reason})`};
+ const alive=f.ord.filter(p=>!el[p]);
+ if(f.md==='team'){
+  const winT=flCheckTeamEnd(f,el);
+  if(winT){
+   f.ord.filter(p=>f.tm[p]===winT).forEach(p=>u[`players/${p}/score`]=300);
+   await update(R(),{...u,'fl/ph':'end','fl/t0':t,'fl/winT':winT});return;
+  }
+ }else if(alive.length<2){
+  if(alive[0])u[`players/${alive[0]}/score`]=300;
+  await update(R(),{...u,'fl/ph':'end','fl/t0':t});return;
+ }
+ const nx=flNextIdx(f,el);
+ const {idx,item}=flPickItem(f.cat,f.used||[]);
+ await update(R(),{...u,'fl/ti':nx,'fl/turnT0':t,'fl/item':item,'fl/used':[...(f.used||[]),idx].slice(-20)});
+}
+async function flFinishDuel(f,winP,loseP,reason){
+ const t=now(),wins={...(f.wins||{})};wins[winP]=(wins[winP]||0)+1;
+ const el={...(f.el||{})};el[loseP]=1;
+ const nextKi=winP===f.ord[f.ki]?f.ki:f.ci;
+ await update(R(),{'fl/ph':'dres','fl/t0':t,'fl/el':el,'fl/wins':wins,'fl/ki':nextKi,'fl/win':{w:winP,l:loseP,reason},[`players/${winP}/score`]:wins[winP]*100});
+}
+async function flHost(d){
+ const f=d.fl;if(d.host!==me||flBusy||!f||!f.ph||f.ph==='lobby'||f.ph==='end')return;flBusy=1;
+ try{
+  const t=now();
+  if(f.ph==='cat'&&t-(f.t0||0)>=FL_CAT_T*1000){
+   const c=f.cats[rnd(f.cats.length)],{idx,item}=flPickItem(c,[]);
+   if(f.md==='duel')await update(R(),{'fl/ph':'duel','fl/cat':c,'fl/turn':'A','fl/tA':FL_T,'fl/tB':FL_T,'fl/turnT0':t,'fl/item':item,'fl/used':[idx],'fl/lastMsg':''});
+   else await update(R(),{'fl/ph':'duel','fl/cat':c,'fl/ti':0,'fl/turnT0':t,'fl/item':item,'fl/used':[idx],'fl/lastMsg':''});
+  }else if(f.ph==='duel'){
+   const el=(t-(f.turnT0||t))/1000;
+   if(f.md==='duel'){
+    const bank=f.turn==='A'?f.tA:f.tB;
+    if(bank-el<=0){
+     const winP=f.turn==='A'?f.ord[f.ci]:f.ord[f.ki],loseP=f.turn==='A'?f.ord[f.ki]:f.ord[f.ci];
+     await flFinishDuel(f,winP,loseP,'⏱️ انتهى وقت '+esc(d.players[loseP]?.name||'المنافس')+'!');
+    }
+   }else{
+    const active=f.ord[f.ti],bank=(f.ts||{})[active]??FL_T;
+    if(bank-el<=0)await flElimMulti(d,active,'انتهى الوقت');
+   }
+  }else if(f.ph==='dres'&&t-(f.t0||0)>=FL_RES_T*1000){
+   const alive=f.ord.filter(p=>!(f.el||{})[p]);
+   if(alive.length<2){
+    await update(R(),{'fl/ph':'end','fl/t0':t});
+   }else{
+    const nextCi=f.ord.findIndex((p,i)=>i!==f.ki&&!(f.el||{})[p]);
+    const cats=FL_CAT_KEYS.slice().sort(()=>Math.random()-.5).slice(0,3);
+    await update(R(),{'fl/ph':'cat','fl/ci':nextCi,'fl/cats':cats,'fl/t0':t});
+   }
+  }
+ }catch(e){console.warn('fl',e)}
+ flBusy=0;
+}
+function flRender(d){
+ const f=d.fl,P=d.players||{},ids=Object.keys(P),host=d.host===me,B=$('flBody'),pn=p=>esc(P[p]?.name||'؟'),md=f.md||'ffa';
+ let h='';
+ if(f.ph==='lobby'){
+  const tm=f.tm||{};
+  h=`<div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود ساعة الحسم ⏳</div><div class="room-code">${room}</div></div><button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button>${host?`<button class="secondary pubsw" onclick="toggleRoomPub()">${PUBH(d.pub)}</button>`:''}<h3>اللاعبون (${ids.length}/16):</h3><div style="text-align:center">${ids.map((p,i)=>{const t=tm[p]||(i%2===0?'A':'B');return `<span class="chip">${SK3(P[p],28)} ${NP(P[p])}${md==='team'?(t==='A'?' 🔴':' 🔵'):''}</span>`}).join('')}</div>`
+   +(host?`<h3>نظام اللعب:</h3><div class="tabs"><button class="${md==='ffa'?'on':''}" onclick="flSet('md','ffa')">🔥 فردي (2–6)</button><button class="${md==='team'?'on':''}" onclick="flSet('md','team')">🔴🔵 فرق 2v2</button><button class="${md==='duel'?'on':''}" onclick="flSet('md','duel')">⚔️ 1 ضد 1</button></div>`:`<p class="note">${md==='ffa'?'🔥 فردي جماعي (حتى 6 لاعبين)':md==='team'?'🔴🔵 فرق (2 ضد 2 / 3 ضد 3)':'⚔️ 1 ضد 1 (البقاء للأقوى)'}</p>`)
+   +(md==='team'?`<div class="acts" style="margin-bottom:10px"><button class="secondary" onclick="flTeamPick('A')">انضم للأحمر 🔴</button><button class="secondary" onclick="flTeamPick('B')">انضم للأزرق 🔵</button></div>`:'')
+   +`<div class="box">⏳ <b>ساعة الحسم:</b><br>1- كل لاعب يبدأ برصيد <b>60.0 ثانية</b><br>2- الدور يمشي بالترتيب: جاوب صح لتوقف ساعتك وتنقل الدور للي بعدك<br>3- زر <b>تخطي (-3 ثوانٍ)</b> يبدل السؤال فوراً<br>4- اللي يخلص وقته يطلع فوراً حتى يبقى الفائز!<br>5- إملاء عربي ذكي يتجاهل الهمزات والتاء المربوطة و«الـ»</div><button class="secondary" onclick="leave()">🚪 خروج</button>`
+   +(host?`<button ${ids.length<2?'disabled':''} onclick="flGo()">${ids.length<2?'لازم لاعبين على الأقل':'ابدأ ساعة الحسم ⏳'}</button>`:'<p class="note">بانتظار صاحب الغرفة...</p>');
+ }else if(f.ph==='cat'){
+  const picker=md==='duel'?f.ord[f.ci]:f.ord[0],mine=picker===me;
+  h=`<h3>⏳ اختيار الفئة</h3><div class="tnum" id="flT"></div>`
+   +(md==='duel'?`<div class="kd-duel"><div class="kd-side">${SK3(P[f.ord[f.ki]],44)}<b>👑 ${pn(f.ord[f.ki])}</b></div><div class="kd-vs">⚡</div><div class="kd-side">${SK3(P[f.ord[f.ci]],44)}<b>🔥 ${pn(f.ord[f.ci])}</b></div></div>`:'')
+   +`<p class="msg">${mine?'🎯 دورك! اختار فئة التحدي:':'⏳ '+pn(picker)+' يختار الفئة...'}</p>`
+   +f.cats.map(c=>`<button class="secondary" ${mine?'':'disabled'} onclick="flPickCat('${c}')">${FL_CATS[c].n}</button>`).join('')
+   +`<div style="text-align:center;margin-top:8px">${f.ord.map(p=>`<span class="chip${(f.el||{})[p]?' mh-out':''}">${pn(p)}${md==='team'?(f.tm?.[p]==='A'?' 🔴':' 🔵'):''}</span>`).join('')}</div>`;
+ }else if(f.ph==='duel'){
+  const active=flActiveP(f),mine=active===me,it=f.item||{};
+  let boardHtml='';
+  if(md==='duel'){
+   const kP=f.ord[f.ki],cP=f.ord[f.ci];
+   boardHtml=`<div class="fl-duel"><div class="fl-p${f.turn==='A'?' on':''}" id="flPA">${SK3(P[kP],40)}<br><b>${pn(kP)}</b><div class="fl-clk" id="flCA">${(f.tA||0).toFixed(1)}</div></div><div class="kd-vs">⚡</div><div class="fl-p${f.turn==='B'?' on':''}" id="flPB">${SK3(P[cP],40)}<br><b>${pn(cP)}</b><div class="fl-clk" id="flCB">${(f.tB||0).toFixed(1)}</div></div></div>`;
+  }else{
+   boardHtml=`<div class="fl-grid">${f.ord.map(p=>{const out=!!(f.el||{})[p],on=!out&&p===active,tmC=md==='team'?(f.tm?.[p]==='A'?' tA':' tB'):'',tVal=((f.ts||{})[p]??FL_T).toFixed(1);return `<div class="fl-mini${on?' on':''}${out?' out':''}${tmC}" id="flM_${p}">${SK3(P[p],30)}<br><b>${pn(p)}</b><div class="fl-clk" id="flC_${p}">${out?'🚪':tVal}</div></div>`}).join('')}</div>`;
+  }
+  h=`<div style="text-align:center;margin-bottom:6px"><span class="chip">${FL_CATS[f.cat]?.n||''}</span></div>`
+   +boardHtml
+   +`<div class="fl-card"><span class="fl-em">${esc(it.e||'❓')}</span><div class="fl-q">${esc(it.q||'')}</div>${f.lastMsg?`<div class="fl-sub">${esc(f.lastMsg)}</div>`:''}</div>`
+   +(mine?`<input id="flIn" placeholder="اكتب إجابتك بسرعة..." autocomplete="off" onkeydown="if(event.key==='Enter')flSendAns()"><div class="fl-btns"><button onclick="flSendAns()">إرسال ⚡</button><button class="secondary" onclick="flSkip()">تخطي -3ث ⏭️</button></div>`:`<p class="msg">👀 الدور الآن عند ${pn(active)}!</p>`);
+ }else if(f.ph==='dres'){
+  const w=f.win||{};
+  h=`<h3>🏆 انتهت المواجهة!</h3><div class="tnum" id="flT"></div><div class="mh-role"><span>🏆</span><b>فاز ${pn(w.w)}!</b><p>${esc(w.reason||'')}<br>خرج ${pn(w.l)} من البطولة 🚪</p></div>`
+   +`<div style="text-align:center">${f.ord.map(p=>`<span class="chip${(f.el||{})[p]?' mh-out':''}">${pn(p)}${(f.wins||{})[p]?' ⭐'+f.wins[p]:''}</span>`).join('')}</div>`;
+ }else{
+  const sorted=Object.values(P).sort((a,b)=>b.score-a.score);
+  const winBanner=md==='team'?`🏆 فاز الفريق ${f.winT==='A'?'الأحمر 🔴':'الأزرق 🔵'}!`:`👑 بطل ساعة الحسم!`;
+  h=`<h3 style="color:var(--p)">${winBanner}</h3>`+podium(sorted)
+   +`<h3>الترتيب:</h3>`+sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>${p.score} نقطة</strong></div>`).join('')
+   +(host?'<button onclick="flLobby()">رجوع للوبي 🔄</button>':'')+'<button class="secondary" onclick="leave()">🚪 خروج</button>';
+  const key=room+'|'+f.t0;if(localStorage.getItem('jb_flk')!==key){localStorage.setItem('jb_flk',key);const s=ldS(),win=(P[me]?.score||0)>0&&(P[me]?.score||0)===(sorted[0]?.score||0),base=20+(win?150:0)+((f.wins||{})[me]||0)*30,vp=isVip(s);s.kdw=(s.kdw||0)+(win?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'+(vp?' (2x VIP 👑)':'')),1500);svS(s);renderProfile();confetti();setTimeout(countUp,60)}
+ }
+ B.innerHTML=h;
+ if(f.ph==='duel'&&flActiveP(f)===me){setTimeout(()=>$('flIn')?.focus(),40)}
+}
+function flSnap(d){
+ const f=d.fl||{};musicSet(f.ph==='duel'?'gif':'lobby');show('fl');$('skipBtn').classList.add('hidden');
+ $('sub').textContent='⏳ ساعة الحسم';
+ const key=JSON.stringify([f.ph,f.md,f.ki,f.ci,f.ti,f.turn,f.tA,f.tB,f.ts,f.tm,f.item,f.cat,f.lastMsg,f.el,f.wins,Object.keys(d.players||{}),d.pub]);
+ if(key!==flKey){flKey=key;flRender(d)}flHost(d);
+}
+setInterval(()=>{if(data&&data.type==='fl')flHost(data)},250);
+setInterval(()=>{
+ if(!data||data.type!=='fl')return;
+ const f=data.fl;
+ if(f.ph==='duel'){
+  const el=(now()-(f.turnT0||now()))/1000;
+  if(f.md==='duel'){
+   const cur=Math.max(0,(f.turn==='A'?f.tA:f.tB)-el);
+   const cEl=$(f.turn==='A'?'flCA':'flCB'),pEl=$(f.turn==='A'?'flPA':'flPB');
+   if(cEl)cEl.textContent=cur.toFixed(1);
+   if(pEl)pEl.classList.toggle('low',cur<=10);
+  }else{
+   const active=f.ord[f.ti],cur=Math.max(0,((f.ts||{})[active]??FL_T)-el);
+   const cEl=$('flC_'+active),pEl=$('flM_'+active);
+   if(cEl)cEl.textContent=cur.toFixed(1);
+   if(pEl)pEl.classList.toggle('low',cur<=10);
+  }
+ }else{
+  const e=$('flT');if(!e)return;const L=f.ph==='cat'?FL_CAT_T:f.ph==='dres'?FL_RES_T:0;
+  if(L)e.textContent='⏱️ '+Math.max(0,Math.ceil(L-(now()-(f.t0||0))/1000))+' ث';
+ }
+},100);
 
 </script>
 </body>
