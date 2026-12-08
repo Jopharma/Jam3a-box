@@ -539,6 +539,17 @@ body.lite.fl-panic::after,.lite.fl-panic::after{animation:none;opacity:.5}
 .shc button.buy{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#1c1003}.shc button.poor{filter:saturate(.55);opacity:.88}.shc button small{display:block;font-weight:400;font-size:.68rem}
 .wal{margin:8px 0;background:#17203a;border-radius:16px;padding:10px;border:1px dashed #ffffff30}.wal summary{font-weight:900;cursor:pointer;color:#fde68a}
 .mpv{width:86%;height:64px;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px #fff3,0 6px 14px #0007}.mpv i{position:absolute;width:22px;height:18px;border-radius:40% 60% 50% 50%;background:#fff3;border:1px solid #fff5}.mpv i:nth-child(1){left:14%;top:20%}.mpv i:nth-child(2){left:42%;top:46%}.mpv i:nth-child(3){left:68%;top:18%}
+
+/* ===== زر الخروج العام + شاشة فوز بالانسحاب ===== */
+#exitBtn{position:fixed;top:10px;left:10px;z-index:60;width:auto;margin:0;padding:8px 13px;border-radius:12px;background:rgba(127,29,29,.94);color:#fff;font-size:.85rem;border:1px solid #ef4444;display:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#exitBtn:hover{background:#991b1b}
+body.inroom #exitBtn{display:block}
+body.inroom{padding-top:58px}
+#ffOv{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+#ffOv .ffbox{background:var(--card);border:2px solid var(--p);border-radius:20px;padding:26px 20px;max-width:380px;width:100%;text-align:center;animation:pop .35s ease}
+#ffOv .ffic{font-size:3.6rem}
+#ffOv h2{margin:8px 0}
+#ffOv p{color:var(--muted);margin:0 0 16px}
 </style>
 <style>
 /* Kingdom of Knowledge — field atlas */
@@ -670,6 +681,7 @@ body.ka-online #muteBtn{top:auto;bottom:14px;right:12px;left:auto}
 </style>
 <style>.ka-plot .ka-svg{touch-action:none}.ka-region.ka-captured .ka-base{animation:ka-capture .75s ease-out}.ka-trail{animation:ka-march 1.2s linear infinite}@keyframes ka-march{to{stroke-dashoffset:-22}}@keyframes ka-capture{from{filter:brightness(1.85)}to{filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.ka-region.ka-captured .ka-base,.ka-trail{animation:none}}</style><style>.ka-europe .ka-name{pointer-events:bounding-box;cursor:pointer;fill:#172c30;stroke:#fff2d1;stroke-width:3.4;font-size:16px}.ka-europe .ka-base{stroke:#364940;stroke-width:1.45;vector-effect:non-scaling-stroke}.ka-europe .ka-region:focus-visible .ka-base,.ka-europe .ka-region:hover .ka-base{stroke:#ffe9a4;stroke-width:2.5}.ka-zoomed .ka-europe .ka-name{font-size:13px}</style></head>
 <body>
+<button id="exitBtn" onclick="exitRoom()">🚪 خروج</button>
 <div class="container">
   <button id="muteBtn" onclick="toggleMute()">🔊</button><canvas id="cv"></canvas><div id="toast"></div>
   <div id="hero"><h1><span class="cube3"><u>⚀</u><u>⚅</u><u>⚂</u><u>⚃</u><u>⚄</u><u>⚁</u></span> <b>جمعة بوكس</b></h1>
@@ -1624,8 +1636,10 @@ window.joinRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
   localStorage.setItem('jb_name',name);
   const profile={...(KT?{kv:2}:{}),name,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT(),score:pl[me]?.score||0};
   if(KT){
-   const result=await runTransaction(ref(db,'rooms/'+code),d=>{
-    if(!d||d.type!=='kd')return;
+   const seed=s.val();
+    const result=await runTransaction(ref(db,'rooms/'+code),d=>{
+     if(d===null)return seed;/* أول محاولة بتكون null عند اللي ما معه listener: نرجّع النسخة المقروءة ليعيد المحاولة ببيانات السيرفر بدل ما يلغي */
+     if(d.type!=='kd'||!d.kd)return;
     const players=d.players||{};
     if(!players[me]&&(d.kd.ph!=='lobby'||Object.keys(players).length>=kdLimit(d.kd.map)))return;
     players[me]={...players[me],...profile,score:players[me]?.score||0};d.players=players;return d;
@@ -1729,7 +1743,7 @@ function showcase(){const d=data,A=d.answers||{},ks=Object.keys(A).filter(k=>k!=
  else if(d.host===me)advance('vote2')}
 setInterval(()=>{if(data&&data.state==='showcase')showcase()},250);
 setInterval(live,250);
-function show(id){document.body.classList.toggle('ka-online',id==='kd');['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh','ws','fl'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
+function show(id){document.body.classList.toggle('ka-online',id==='kd');document.body.classList.toggle('inroom',id!=='home');['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh','ws','fl'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
 
 /* ====== منطق الهوست ====== */
 async function advance(to){
@@ -1793,7 +1807,7 @@ onValue(ref(db,'publicRooms'),sn=>{
 
 function listen(code){localStorage.setItem('jb_room',code);
   onValue(R(),snap=>{
-    const d=snap.val();if(!d)return;if(!(d.players||{})[me]){toast('تم إخراجك من الغرفة');leave();return}data=d;if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
+    if(window.__leaving)return;const d=snap.val();if(!d)return;if(!(d.players||{})[me]){toast('تم إخراجك من الغرفة');leave();return}data=d;try{forfeitCheck(d)}catch(e){}if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
     if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}if(d.type==='ws'){wsSnap(d);return}if(d.type==='fl'){flSnap(d);return}
     const P=d.players||{},ids=Object.keys(P),A=d.answers||{},V=d.votes||{},S=d.skip||{},st=d.state,N=d.n||5;
     const sk=Object.keys(S).filter(k=>P[k]).length;
@@ -1920,7 +1934,35 @@ const rb=document.createElement('div');rb.id='rbar';rb.innerHTML=['😂','🔥',
 setInterval(()=>{rb.style.display=data?'flex':'none'},500);
 window.react=e=>{if(room)set(R('react/'+me),{e,t:now()})};
 function floatR(e,n){const x=document.createElement('div');x.className='fl';x.innerHTML=e+'<small>'+esc(n)+'</small>';x.style.cssText=`left:${20+Math.random()*60}%;top:${60+Math.random()*20}%;--dx:${(Math.random()-.5)*80}px;--r:${(Math.random()-.5)*40}deg;font-size:2.2rem`;document.body.appendChild(x);setTimeout(()=>x.remove(),1200);fx('tap')}
-window.leave=async()=>{try{if(data&&data.host===me&&room)await set(ref(db,'publicRooms/'+room),null);if(data&&data.host!==me&&room)await set(R('players/'+me),null)}catch(e){}localStorage.removeItem('jb_room');location.href=location.pathname};
+window.leave=async()=>{window.__leaving=1;try{
+ const d=data;
+ if(d&&room&&d.players?.[me]){
+  const rest=Object.keys(d.players).filter(p=>p!==me);
+  if(!rest.length){await set(ref(db,'publicRooms/'+room),null).catch(()=>{});await set(ref(db,'rooms/'+room),null).catch(()=>{})}
+  else{const up={['players/'+me]:null};if(d.host===me){up.host=rest.find(p=>!d.players[p].off)||rest[0];await set(ref(db,'publicRooms/'+room),null).catch(()=>{})}await update(R(),up)}
+ }}catch(e){}localStorage.removeItem('jb_room');location.href=location.pathname};
+/* ===== الخروج + الفوز بالانسحاب ===== */
+const ACTIVE=d=>{const t=d.type;if(t==='kd'||t==='mh'||t==='ws'||t==='fl'){const p=d[t]?.ph;return !!p&&p!=='lobby'&&p!=='end'}return ['writing','voting','cold','cham','showcase','reveal'].includes(d.state)};
+window.exitRoom=()=>{const d=data;if(!room||!d)return leave();const act=ACTIVE(d)&&Object.keys(d.players||{}).length>1;if(confirm(act?'إذا طلعت من المباراة بتنلغي وخصمك بيعتبر فايز. بدك تطلع؟':'بدك تطلع من الغرفة؟'))leave()};
+let ffMulti='',ffT0=0,ffSince=0,ffShown='';
+function ffClose(){$('ffOv')?.remove()}
+window.ffBack=()=>{ffClose();const t=data?.type;try{if(t==='kd')kdLobby();else if(t==='mh')mhLobby();else if(t==='ws')wsLobby();else if(t==='fl')flLobby();else backToLobby()}catch(e){}};
+function forfeitCheck(d){
+ if(!d||!room||window.__leaving)return;
+ if(!ACTIVE(d)){ffMulti='';ffSince=0;ffShown='';ffClose();return}
+ const P=d.players||{},ids=Object.keys(P);
+ if(ids.length>=2&&ffMulti!==room){ffMulti=room;ffT0=Date.now()}
+ if(ffMulti!==room||!P[me]||ffShown===room)return;
+ const gone=ids.length<2||ids.filter(p=>!P[p].off).length<2;
+ if(!gone){ffSince=0;return}
+ if(ids.length>=2){if(!ffSince)ffSince=Date.now();if(Date.now()-ffSince<10000)return}
+ ffShown=room;
+ let rw='';if(Date.now()-ffT0>30000){const st=ldS();st.kdw=(st.kdw||0)+1;st.kdn=(st.kdn||0)+1;svS(st);try{renderProfile()}catch(e){}rw='🪙 +170 عملة';}
+ const o=document.createElement('div');o.id='ffOv';
+ o.innerHTML=`<div class="ffbox"><div class="ffic">🏆</div><h2>فزت بالانسحاب!</h2><p>خصمك طلع من المباراة، فانلغت وانحسبت فوز إلك.${rw?'<br><b style="color:var(--p)">'+rw+'</b>':''}</p><button onclick="ffBack()">🔄 رجوع للوبي</button><button class="secondary" onclick="leave()">🏠 للرئيسية</button></div>`;
+ document.body.appendChild(o);fx('start',[60,40,80]);
+}
+setInterval(()=>{try{forfeitCheck(data)}catch(e){}},1500);
 window.kick=p=>{if(data?.host===me)set(R('players/'+p),null)};
 window.mk=i=>{cs.mk=cs.mk||{};cs.mk[i]=!cs.mk[i];coldRender()};
 window.hint=()=>{const c=CASES[data.cold.i];if(cs.used>3||cs.hint||data.answers?.[me])return;const o=c.s.map((s,i)=>i).filter(i=>i!==c.c&&!(cs.mk&&cs.mk[i]));if(!o.length)return;const i=o[rnd(o.length)];cs.hint=1;cs.used+=2;cs.mk=cs.mk||{};cs.mk[i]=1;cs.log.unshift({h:'💡 تلميح',t:c.s[i].n+' بريء، وانشطب من قائمتك.'});fx('send',[30]);coldRender()};
@@ -2192,8 +2234,10 @@ window.createKD=async()=>{if(window.__authFail)return toast(AUTHMSG);const name=
 window.kdSet=async(a,v)=>{
  if(data?.host!==me||data.kd.ph!=='lobby')return;
  if(a==='map'){
-  const result=await runTransaction(R(),d=>{
-   if(!d||d.host!==me||d.kd.ph!=='lobby'||!KM[v]||Object.keys(d.players||{}).length>kdLimit(v))return;
+  const seed=data;
+   const result=await runTransaction(R(),d=>{
+    if(d===null)return seed;
+    if(d.host!==me||d.kd.ph!=='lobby'||!KM[v]||Object.keys(d.players||{}).length>kdLimit(v))return;
    d.kd.map=v;if(v==='jor')d.kd.R=3;return d;
   },{applyLocally:false});
   if(!result.committed)toast('خريطة الأردن مخصّصة للاعبين فقط');
@@ -2223,7 +2267,8 @@ window.kdGo=async()=>{const d=data;if(!d||d.host!==me||d.kd?.ph!=='lobby'||Objec
  ids.forEach((p,i)=>{own[pick[i]]=p;cap[pick[i]]=1;tw[pick[i]]=3;up[`players/${p}/score`]=1000});kdSword=0;kdShieldMode=0;up.state='kd';
  up.kd={expRound:1,match:now(),map:k.map,R:(k.map==='jor'||k.R===3?3:4),cat:k.cat,ph:'Q',col,own,cap,tw,sw,sh,shd:{},log:['⚔️ بدأت المعركة الكبرى على '+KM[k.map].n],db:{},el:{},Q:kdQ('exp','num',ids,{},true)};
  const result=await runTransaction(R(),live=>{
-  if(!live||live.host!==me||live.kd.ph!=='lobby'||live.kd.map!==k.map||live.kd.R!==k.R||live.kd.cat!==k.cat||Object.keys(live.players||{}).length!==ids.length||ids.some(id=>!live.players[id]))return;
+   if(live===null)return d;
+   if(live.host!==me||live.kd.ph!=='lobby'||live.kd.map!==k.map||live.kd.R!==k.R||live.kd.cat!==k.cat||Object.keys(live.players||{}).length!==ids.length||ids.some(id=>!live.players[id]))return;
   live.kd=up.kd;live.state='kd';for(const id of ids)live.players[id].score=1000;return live;
  },{applyLocally:false});if(!result.committed)toast('تغيّرت الغرفة. ابدأ المباراة مجدداً')};
 let kdPendingAnswer='';
