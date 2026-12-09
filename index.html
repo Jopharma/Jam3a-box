@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جمعة بوكس | Jam3a Box</title>
 <script>
+/* أندرويد: بعض المتصفحات الداخلية (واتساب/تيليجرام...) تمنع localStorage وتكسر الصفحة كلها */
+(function(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){var m={};var st={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null}};try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(_){}}})();
+/* قبل ما يجهز الاتصال: أي زر ما تعرّفت دالته بعد يعطي رسالة بدل ما يسكت */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[onclick]');if(!b)return;var m=/^\s*([A-Za-z_$][\w$]*)\s*\(/.exec(b.getAttribute('onclick')||'');if(m&&typeof window[m[1]]!=='function'){e.stopImmediatePropagation();e.preventDefault();var t=document.getElementById('toast');if(t){t.textContent='⏳ جاري الاتصال بالسيرفر... جرّب بعد ثواني';t.classList.add('on');clearTimeout(window.__gt);window.__gt=setTimeout(function(){t.classList.remove('on')},2200)}}},true);
+</script>
+<script>
 /* أداء: لا تشغّل المؤقتات والحركات والتبويب مخفي، ووضع خفيف للأجهزة الضعيفة */
 (function(){const _si=window.setInterval.bind(window);
 window.setInterval=(f,t,...a)=>_si((...x)=>{if(!document.hidden)f(...x)},t,...a);
@@ -696,7 +702,7 @@ body.ka-online #muteBtn{top:auto;bottom:14px;right:12px;left:auto}
       <div class="tabs"><button id="tJoin" class="on" onclick="tab('join')">عندي كود</button><button id="tPub" onclick="tab('pub')">🌐 غرف عامة</button></div>
       <div id="pJoin">
         <label class="lbl">كود الغرفة (4 أرقام)</label>
-        <input type="number" id="joinCodeInput" class="codein" placeholder="0000" inputmode="numeric">
+        <input type="text" id="joinCodeInput" class="codein" placeholder="0000" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" dir="ltr">
         <button onclick="joinRoom()">ادخل الغرفة </button>
       </div>
       <div id="pPub" class="hidden">
@@ -1227,7 +1233,7 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const AUTHMSG='تعذّر تسجيل الدخول المجهول. تأكد من الإنترنت، وتأكد أن Anonymous مفعّل في Firebase > Authentication، ثم حدّث الصفحة.';
 /* هوية آمنة: Anonymous Auth (فعّلها من Firebase > Authentication > Sign-in method) */
-{const au=getAuth(app);for(let i=0;i<3&&!window.__uid;i++){try{await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),5000))]);window.__uid=au.currentUser.uid}catch(e){console.warn('auth try',i+1,e);await new Promise(r=>setTimeout(r,2000))}}
+{const au=getAuth(app);for(let i=0;i<3&&!window.__uid;i++){try{await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))]);window.__uid=au.currentUser.uid}catch(e){console.warn('auth try',i+1,e);await new Promise(r=>setTimeout(r,1000))}}
  if(!window.__uid){window.__authFail=1;setTimeout(()=>toast(AUTHMSG),600)}}
 /* كود غرفة غير مكرر */
 const freeCode=async()=>{for(let i=0;i<20;i++){const c=String(Math.floor(1000+Math.random()*9000));if(!(await get(ref(db,'rooms/'+c))).exists())return c}throw new Error('no code')};
@@ -1629,7 +1635,7 @@ window.createRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
   const pub=!!$('pubJB')?.checked;await set(ref(db,`rooms/${code}`),{host:me,pub,state:'lobby',rd:0,mode:'rand',n:5,game:'ending',players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}}});if(pub)syncPub(code,{pub:1,host:me,state:'lobby',players:{[me]:{name,vip:isVip(ldS())}}});listen(code)};
 function kdLimit(map){return map==="jor"?2:4}
 window.joinRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
-  const name=$('playerName').value.trim(),code=$('joinCodeInput').value.trim();
+  const name=$('playerName').value.trim(),code=String($('joinCodeInput').value||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,'').slice(0,4);
   if(!name||code.length!==4)return toast('تأكد من الاسم وكود الغرفة (4 أرقام)!');
   const s=await get(ref(db,`rooms/${code}`));if(!s.exists())return toast('الغرفة غير موجودة!');
   const pl=s.val().players||{};const tp=s.val().type,KT=tp==='kd',MT=tp==='mh',WT=tp==='ws',FT=tp==='fl';if(!pl[me]&&Object.keys(pl).length>=(KT?kdLimit(s.val().kd?.map):FT?16:8))return toast('الغرفة ممتلئة!');if((KT||MT||WT||FT)&&!pl[me]&&s.val()[tp]?.ph!=='lobby')return toast('المباراة بدأت!');if(!KT&&!MT&&!WT&&!FT&&!pl[me]&&s.val().state!=='lobby')return toast('المباراة بدأت، انتظر الجولة الجاية!');
@@ -3496,6 +3502,13 @@ setInterval(()=>{
  }
 },100);
 
+
+/* حماية الإنشاء/الدخول: قفل ضغط مزدوج + مهلة + رسالة خطأ بدل الصمت */
+['createRoom','joinRoom','createKD','createMH','createWS','createFL'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;let busy=0;
+ window[n]=async function(...a){if(busy)return;busy=1;
+  try{return await Promise.race([f.apply(this,a),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),20000))])}
+  catch(e){console.error(n,e);if(e&&e.message!=='timeout')room=null;toast(e&&e.message==='timeout'?'الاتصال بطيء، حاول مرة ثانية 🔄':'تعذّر الاتصال بالغرفة. تأكد من الإنترنت وحاول مرة ثانية 🔄')}
+  finally{busy=0}}});
 </script>
 <script>
 (function(){const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let raf=0;
