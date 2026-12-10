@@ -1233,10 +1233,17 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const AUTHMSG='تعذّر تسجيل الدخول المجهول. تأكد من الإنترنت، وتأكد أن Anonymous مفعّل في Firebase > Authentication، ثم حدّث الصفحة.';
 /* هوية آمنة: Anonymous Auth (فعّلها من Firebase > Authentication > Sign-in method) */
-{const au=getAuth(app);for(let i=0;i<3&&!window.__uid;i++){try{await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))]);window.__uid=au.currentUser.uid}catch(e){console.warn('auth try',i+1,e);await new Promise(r=>setTimeout(r,1000))}}
+{const au=getAuth(app);window.__au=au;try{if(au.authStateReady)await Promise.race([au.authStateReady(),new Promise(r=>setTimeout(r,4000))]);if(au.currentUser)window.__uid=au.currentUser.uid}catch(e){}for(let i=0;i<3&&!window.__uid;i++){try{await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),8000))]);window.__uid=au.currentUser.uid}catch(e){console.warn('auth try',i+1,e);await new Promise(r=>setTimeout(r,1000))}}
  if(!window.__uid){window.__authFail=1;setTimeout(()=>toast(AUTHMSG),600)}}
 /* كود غرفة غير مكرر */
-const freeCode=async()=>{for(let i=0;i<20;i++){const c=String(Math.floor(1000+Math.random()*9000));if(!(await get(ref(db,'rooms/'+c))).exists())return c}throw new Error('no code')};
+/* ===== أدوات الغرف (إصلاحات: غرف وهمية، لاعبون أشباح، قراءة مع إعادة محاولة، حجز كود ذرّي) ===== */
+const roomOk=v=>!!(v&&v.host&&Object.values(v.players||{}).some(p=>p&&p.name));
+const isLive=p=>!!(p&&p.name&&!p.off);
+const liveN=pl=>Object.values(pl||{}).filter(isLive).length;
+const getR=async(r,n=3)=>{let e;for(let i=0;i<n;i++){try{return await get(r)}catch(x){e=x;await new Promise(z=>setTimeout(z,600*(i+1)))}}throw e};
+const freeCode=async()=>{for(let i=0;i<30;i++){const c=String(Math.floor(1000+Math.random()*9000));const s=await getR(ref(db,'rooms/'+c));if(!s.exists()||!roomOk(s.val()))return c}throw new Error('no code')};
+const putRoom=async(code,obj)=>{const r=await runTransaction(ref(db,'rooms/'+code),cur=>{if(cur!==null&&roomOk(cur))return;return obj},{applyLocally:false});if(!r.committed)throw new Error('code-taken')};
+const netErr=e=>{const m=String((e&&(e.code||e.message))||e||'');if(/permission/i.test(m))return 'ما عندك صلاحية على قاعدة البيانات، راجع قواعد Firebase 🔒';if(/code-taken/.test(m))return 'الكود انحجز بنفس اللحظة، جرّب مرة ثانية 🔄';if(/offline|network|timeout|disconnect/i.test(m))return 'الاتصال ضعيف أو مقطوع، جرّب مرة ثانية 📶';return 'تعذّر الاتصال بالغرفة. تأكد من الإنترنت وحاول مرة ثانية 🔄'};
 const MSY={arab:{n:'#8b6b43',r:'6px',bg:'repeating-linear-gradient(45deg,#2a1d0e,#2a1d0e 9px,#3a2a14 9px,#3a2a14 18px)',c:''},jor:{n:'#5b7b5b',r:'22px 6px 22px 6px',bg:'linear-gradient(160deg,#431407,#7c2d12 55%,#365314)',c:''},fan:{n:'#312e81',r:'4px',bg:'radial-gradient(circle at 50% 30%,#1e1b4b,#020617)',c:'clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);'}};
 const PAL={arab:['#c2410c','#0e7490','#4d7c0f','#7e22ce','#ca8a04','#be185d'],jor:['#b91c1c','#1d4ed8','#15803d','#6d28d9','#b45309','#0f766e'],fan:['#fb7185','#38bdf8','#4ade80','#c084fc','#fbbf24','#2dd4bf'],eur:['#ef4444','#3b82f6','#10b981','#a855f7','#f59e0b','#ec4899']};
 const SHOP=[
@@ -1438,6 +1445,8 @@ const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const safeUrl=u=>/^https:\/\//.test(u)?esc(u):"";
 let M,room=null,me=window.__uid||localStorage.getItem('jb_pid')||'p_'+Math.random().toString(36).slice(2,11),lastSK='',seen={},lastSec=0,data=null,offset=0,selGif=null,renderKey='',lock='',used={},rvKey='',cs={k:''};
 localStorage.setItem('jb_pid',me);
+window.__retryAuth=async()=>{try{const au=window.__au||getAuth(app);await Promise.race([signInAnonymously(au),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);const u=au.currentUser&&au.currentUser.uid;if(u){window.__uid=u;window.__authFail=0;me=u;localStorage.setItem('jb_pid',me);return true}}catch(e){console.warn('auth retry',e)}return false};
+const ensureAuth=async()=>{if(!window.__authFail)return true;if(await window.__retryAuth())return true;toast(AUTHMSG);return false};
 onValue(ref(db,'.info/serverTimeOffset'),s=>offset=s.val()||0);
 const now=()=>Date.now()+offset;
 const SK='jb_stats2',blank=()=>({rounds:0,finals:0,wins:0,solved:0,fast:0,survived:0,caught:0,maxVotes:0,best:0,g:{},ach:{},own:[],eq:{},lk:''});
@@ -1629,29 +1638,49 @@ avEd();$('playerName').addEventListener('input',()=>{$('avNm').innerHTML=NP({nam
 $('homeGames').innerHTML=Object.entries(GAMES).map(([k,g])=>`<details><summary>${g.ic} ${g.n}<small>${g.d}</small></summary><p>${HOW[k]}</p></details>`).join('');
 
 /* ====== الغرفة ====== */
-window.createRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
+window.createRoom=async()=>{if(!(await ensureAuth()))return;
   const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};
   localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
-  const pub=!!$('pubJB')?.checked;await set(ref(db,`rooms/${code}`),{host:me,pub,state:'lobby',rd:0,mode:'rand',n:5,game:'ending',players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}}});if(pub)syncPub(code,{pub:1,host:me,state:'lobby',players:{[me]:{name,vip:isVip(ldS())}}});listen(code)};
+  const pub=!!$('pubJB')?.checked;await putRoom(code,{host:me,pub,state:'lobby',rd:0,mode:'rand',n:5,game:'ending',players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}}});if(pub)syncPub(code,{pub:1,host:me,state:'lobby',players:{[me]:{name,vip:isVip(ldS())}}});listen(code)};
 function kdLimit(map){return map==="jor"?2:4}
-window.joinRoom=async()=>{if(window.__authFail)return toast(AUTHMSG);
+const joinApply=(d,uid,profile)=>{
+  if(!d||typeof d!=='object')return null;
+  const tp=d.type,T=tp==='kd'||tp==='mh'||tp==='ws'||tp==='fl';
+  if(tp==='kd'&&!d.kd)return null;
+  const lim=tp==='kd'?kdLimit(d.kd.map):tp==='fl'?16:8;
+  const lobby=T?(d[tp]&&d[tp].ph)==='lobby':d.state==='lobby';
+  const players={...(d.players||{})},mine=players[uid];
+  if(!mine||!mine.name){
+    if(!lobby)return{err:'started'};
+    if(Object.keys(players).length>=lim)Object.keys(players).forEach(k=>{if(k!==uid&&!isLive(players[k]))delete players[k]});/* إخلاء المنقطعين/الأشباح لما الغرفة تمتلئ */
+    if(liveN(players)>=lim)return{err:'full'};
+  }
+  players[uid]={...(mine||{}),...profile,off:null,score:(mine&&mine.score)||0};
+  return{players};
+};
+window.joinRoom=async()=>{if(!(await ensureAuth()))return;
   const name=$('playerName').value.trim(),code=String($('joinCodeInput').value||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,'').slice(0,4);
   if(!name||code.length!==4)return toast('تأكد من الاسم وكود الغرفة (4 أرقام)!');
-  const s=await get(ref(db,`rooms/${code}`));if(!s.exists())return toast('الغرفة غير موجودة!');
-  const pl=s.val().players||{};const tp=s.val().type,KT=tp==='kd',MT=tp==='mh',WT=tp==='ws',FT=tp==='fl';if(!pl[me]&&Object.keys(pl).length>=(KT?kdLimit(s.val().kd?.map):FT?16:8))return toast('الغرفة ممتلئة!');if((KT||MT||WT||FT)&&!pl[me]&&s.val()[tp]?.ph!=='lobby')return toast('المباراة بدأت!');if(!KT&&!MT&&!WT&&!FT&&!pl[me]&&s.val().state!=='lobby')return toast('المباراة بدأت، انتظر الجولة الجاية!');
+  const rr=ref(db,`rooms/${code}`),s=await getR(rr);
+  if(!s.exists()){set(ref(db,'publicRooms/'+code),null).catch(()=>{});return toast('الغرفة غير موجودة!')}
+  const v=s.val();
+  if(!roomOk(v)){/* غرفة وهمية (بقايا لاعبين منقطعين): ننظفها */set(rr,null).catch(()=>{});set(ref(db,'publicRooms/'+code),null).catch(()=>{});return toast('الغرفة غير موجودة!')}
+  const tp=v.type,KT=tp==='kd';
   localStorage.setItem('jb_name',name);
-  const profile={...(KT?{kv:2}:{}),name,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT(),score:pl[me]?.score||0};
-  if(KT){
-   const seed=s.val();
-    const result=await runTransaction(ref(db,'rooms/'+code),d=>{
-     if(d===null)return seed;/* أول محاولة بتكون null عند اللي ما معه listener: نرجّع النسخة المقروءة ليعيد المحاولة ببيانات السيرفر بدل ما يلغي */
-     if(d.type!=='kd'||!d.kd)return;
-    const players=d.players||{};
-    if(!players[me]&&(d.kd.ph!=='lobby'||Object.keys(players).length>=kdLimit(d.kd.map)))return;
-    players[me]={...players[me],...profile,score:players[me]?.score||0};d.players=players;return d;
-   },{applyLocally:false});
-   if(!result.committed)return toast('الغرفة ممتلئة أو بدأت المباراة');
-  }else await update(ref(db,'rooms/'+code+'/players/'+me),profile);
+  const profile={...(KT?{kv:2}:{}),name,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT(),score:((v.players||{})[me]||{}).score||0};
+  const msg=r=>toast(r==='full'?'الغرفة ممتلئة!':(tp?'المباراة بدأت!':'المباراة بدأت، انتظر الجولة الجاية!'));
+  const pre=joinApply(v,me,profile);
+  if(!pre)return toast('الغرفة غير موجودة!');
+  if(pre.err)return msg(pre.err);
+  let err='';
+  try{
+    const res=await runTransaction(rr,d=>{if(d===null)return v;const r=joinApply(d,me,profile);if(!r||r.err){err=r?r.err:'gone';return}d.players=r.players;return d},{applyLocally:false});
+    if(!res.committed)return err&&err!=='gone'?msg(err):toast('الغرفة غير موجودة!');
+  }catch(e){
+    /* لو قواعد Firebase ما بتسمح بتعديل الغرفة كاملة: ندخل بالطريقة المباشرة (أقل أماناً بس بتشتغل) */
+    if(KT||!/permission/i.test(String((e&&(e.code||e.message))||e)))throw e;
+    await update(rr,{['players/'+me]:profile});
+  }
   room=code;listen(code)};
 window.copyInvite=()=>{navigator.clipboard?.writeText(`${location.origin}${location.pathname}?room=${room}`);toast('تم نسخ الرابط! ابعته للشباب بالواتساب ')};
 const R=p=>ref(db,`rooms/${room}${p?'/'+p:''}`);
@@ -1789,7 +1818,7 @@ function syncPub(code,d){
  if(!code||!d||d.host!==me)return;
  const pr=ref(db,'publicRooms/'+code);
  const tp=d.type,isKd=tp==='kd',isMh=tp==='mh',isWs=tp==='ws',isFl=tp==='fl',inLobby=(isKd||isMh||isWs||isFl)?(d[tp]?.ph==='lobby'):(d.state==='lobby');
- const cnt=Object.keys(d.players||{}).length,mx=isKd?kdLimit(d.kd?.map):isFl?16:8;
+ const cnt=liveN(d.players),mx=isKd?kdLimit(d.kd?.map):isFl?16:8;
  if(!d.pub||!inLobby||cnt>=mx){set(pr,null).catch(()=>{});return}
  onDisconnect(pr).remove().catch(()=>{});
  set(pr,{code,type:isKd?'kd':isMh?'mh':isWs?'ws':isFl?'fl':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:isKd?(KM[d.kd?.map||'arab']?.n||''):isMh?'تحدي المليون والجاسوس':isWs?'بورصة ومضاربات':isFl?'مواجهات 60 ثانية':'مجموعة ألعاب جماعية',cnt,mx,ts:now()}).catch(()=>{});
@@ -1800,7 +1829,7 @@ window.toggleRoomPub=async()=>{if(!data||data.host!==me||window.__pb)return;wind
  catch(e){data.pub=!v;document.querySelectorAll('.pubsw').forEach(b=>{b.innerHTML=PUBH(!v)});toast('تعذّر تغيير نوع الغرفة، جرّب مرة ثانية')}
  window.__pb=0};
 window.joinPub=async code=>{
- if(window.__authFail)return toast(AUTHMSG);
+ if(!(await ensureAuth()))return;
  const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
  $('joinCodeInput').value=code;await joinRoom();
 };
@@ -1811,9 +1840,13 @@ onValue(ref(db,'publicRooms'),sn=>{
  el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='ws'?'🦈 حيتان السوق':r.type==='fl'?'⏳ ساعة الحسم':'🎲 ألعاب الجمعة'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
 },()=>{const el=$('pubList');if(el)el.innerHTML='<p class="note">فعّل قواعد publicRooms في Firebase لعرض الغرف العامة 🌐</p>'});
 
-function listen(code){localStorage.setItem('jb_room',code);
-  onValue(R(),snap=>{
-    if(window.__leaving)return;const d=snap.val();if(!d)return;if(!(d.players||{})[me]){toast('تم إخراجك من الغرفة');leave();return}data=d;try{forfeitCheck(d)}catch(e){}if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
+function listen(code){localStorage.setItem('jb_room',code);room=code;
+  if(window.__unsubRoom){try{window.__unsubRoom()}catch(e){}window.__unsubRoom=null}
+  window.__unsubRoom=onValue(R(),snap=>{
+    if(window.__leaving)return;const d=snap.val();
+    if(!d){if(data){data=null;toast('الغرفة انغلقت');leave()}return}
+    const mine=(d.players||{})[me];if(!mine||!mine.name){toast('تم إخراجك من الغرفة');leave();return}data=d;
+    if(d.host===me){const gh=Object.keys(d.players||{}).filter(k=>!(d.players[k]&&d.players[k].name));if(gh.length&&!window.__ghc){window.__ghc=1;update(R(),Object.fromEntries(gh.map(k=>['players/'+k,null]))).catch(()=>{}).then(()=>setTimeout(()=>{window.__ghc=0},2500))}}try{forfeitCheck(d)}catch(e){}if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
     if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}if(d.type==='ws'){wsSnap(d);return}if(d.type==='fl'){flSnap(d);return}
     const P=d.players||{},ids=Object.keys(P),A=d.answers||{},V=d.votes||{},S=d.skip||{},st=d.state,N=d.n||5;
     const sk=Object.keys(S).filter(k=>P[k]).length;
@@ -1871,7 +1904,7 @@ function listen(code){localStorage.setItem('jb_room',code);
       $('resList').innerHTML=(fin?podium(sorted):'')+h;setTimeout(countUp,60);
       $('board').innerHTML=sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>${p.score} نقطة</strong></div>`).join('');
       $('btnNext').classList.toggle('hidden',d.host!==me||fin);$('btnLobby').classList.toggle('hidden',d.host!==me)}
-  })}
+  },err=>{console.warn('room listen',err);if(!window.__leaving)toast('تعذّر قراءة الغرفة، تأكد من الاتصال 📶')})}
 /* ====== GIF ====== */
 window.searchGifs = async ()=>{
   const t=$('gifQ').value.trim(); if(!t) return;
@@ -1940,13 +1973,21 @@ const rb=document.createElement('div');rb.id='rbar';rb.innerHTML=['😂','🔥',
 setInterval(()=>{rb.style.display=data?'flex':'none'},500);
 window.react=e=>{if(room)set(R('react/'+me),{e,t:now()})};
 function floatR(e,n){const x=document.createElement('div');x.className='fl';x.innerHTML=e+'<small>'+esc(n)+'</small>';x.style.cssText=`left:${20+Math.random()*60}%;top:${60+Math.random()*20}%;--dx:${(Math.random()-.5)*80}px;--r:${(Math.random()-.5)*40}deg;font-size:2.2rem`;document.body.appendChild(x);setTimeout(()=>x.remove(),1200);fx('tap')}
-window.leave=async()=>{window.__leaving=1;try{
- const d=data;
- if(d&&room&&d.players?.[me]){
-  const rest=Object.keys(d.players).filter(p=>p!==me);
-  if(!rest.length){await set(ref(db,'publicRooms/'+room),null).catch(()=>{});await set(ref(db,'rooms/'+room),null).catch(()=>{})}
-  else{const up={['players/'+me]:null};if(d.host===me){up.host=rest.find(p=>!d.players[p].off)||rest[0];await set(ref(db,'publicRooms/'+room),null).catch(()=>{})}await update(R(),up)}
- }}catch(e){}localStorage.removeItem('jb_room');location.href=location.pathname};
+window.leave=async()=>{window.__leaving=1;
+ if(window.__unsubRoom){try{window.__unsubRoom()}catch(e){}window.__unsubRoom=null}
+ const d=data,rm=room;
+ try{await Promise.race([(async()=>{
+  if(!d||!rm)return;
+  /* أهم إصلاح: نلغي onDisconnect قبل الحذف، وإلا بعد الخروج السيرفر بيكتب off=true ويرجّع لاعب شبح/غرفة وهمية */
+  try{await onDisconnect(ref(db,`rooms/${rm}/players/${me}/off`)).cancel()}catch(e){}
+  if(!d.players||!d.players[me])return;
+  const rest=Object.keys(d.players).filter(p=>p!==me&&d.players[p]&&d.players[p].name);
+  if(!rest.length){await set(ref(db,'publicRooms/'+rm),null).catch(()=>{});await set(ref(db,'rooms/'+rm),null).catch(()=>{})}
+  else{const up={['players/'+me]:null};Object.keys(d.players).forEach(p=>{if(!(d.players[p]&&d.players[p].name))up['players/'+p]=null});
+   if(d.host===me){up.host=rest.find(p=>!d.players[p].off)||rest[0];await set(ref(db,'publicRooms/'+rm),null).catch(()=>{})}
+   await update(ref(db,'rooms/'+rm),up)}
+ })(),new Promise(r=>setTimeout(r,3500))])}catch(e){}
+ localStorage.removeItem('jb_room');location.href=location.pathname};
 /* ===== الخروج + الفوز بالانسحاب ===== */
 const ACTIVE=d=>{const t=d.type;if(t==='kd'||t==='mh'||t==='ws'||t==='fl'){const p=d[t]?.ph;return !!p&&p!=='lobby'&&p!=='end'}return ['writing','voting','cold','cham','showcase','reveal'].includes(d.state)};
 window.exitRoom=()=>{const d=data;if(!room||!d)return leave();const act=ACTIVE(d)&&Object.keys(d.players||{}).length>1;if(confirm(act?'إذا طلعت من المباراة بتنلغي وخصمك بيعتبر فايز. بدك تطلع؟':'بدك تطلع من الغرفة؟'))leave()};
@@ -2235,8 +2276,8 @@ const KCATS=[...new Set(KINGDOM_BANK.map(q=>q.category))];
 const kdUI={kIcon:window.KingdomAtlas.icon,kFmt:window.KingdomAtlas.fmt};
 const adj=(T,a,b)=>(T[a]?.[4]||[]).includes(+b)||(T[b]?.[4]||[]).includes(+a);
 let kdKey='',kdTurn='',kdSword=0,kdShieldMode=0,kdBusy=0;
-window.createKD=async()=>{if(window.__authFail)return toast(AUTHMSG);const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
- const pub=!!$('pubKD')?.checked;await set(ref(db,`rooms/${code}`),{host:me,pub,type:'kd',state:'kd',rd:0,players:{[me]:{name,kv:2,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},kd:{map:'arab',R:4,cat:'all',ph:'lobby'}});if(pub)syncPub(code,{pub:1,type:'kd',host:me,players:{[me]:{name,vip:isVip(ldS())}},kd:{map:'arab',ph:'lobby'}});listen(code)};
+window.createKD=async()=>{if(!(await ensureAuth()))return;const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+ const pub=!!$('pubKD')?.checked;await putRoom(code,{host:me,pub,type:'kd',state:'kd',rd:0,players:{[me]:{name,kv:2,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},kd:{map:'arab',R:4,cat:'all',ph:'lobby'}});if(pub)syncPub(code,{pub:1,type:'kd',host:me,players:{[me]:{name,vip:isVip(ldS())}},kd:{map:'arab',ph:'lobby'}});listen(code)};
 window.kdSet=async(a,v)=>{
  if(data?.host!==me||data.kd.ph!=='lobby')return;
  if(a==='map'){
@@ -2445,13 +2486,17 @@ window.__cs=s=>{if(window.__uid)set(ref(db,`users/${me}/stats`),s).catch(()=>{})
 if(window.__uid)get(ref(db,`users/${me}/stats`)).then(sn=>{const l=ldS();if(sn.exists()){const c=sn.val(),n=x=>(x.rounds||0)+(x.kdn||0)+(x.own||[]).length;if(n(c)>n(l)){svS0(c)}}else window.__cs(l);renderProfile();shopR();avEd()}).catch(()=>{});
 function svS0(c){try{localStorage.setItem(SK,JSON.stringify(c))}catch(e){}}
 /* حضور اللاعبين (onDisconnect) + نقل صلاحيات الهوست تلقائياً */
-let pres='',hg=0;
-onValue(ref(db,'.info/connected'),sn=>{if(sn.val())pres=''});
-setInterval(async()=>{const d=data;if(!d||!room||!d.players?.[me])return;
- if(pres!==room){const o=ref(db,`rooms/${room}/players/${me}/off`);await onDisconnect(o).set(true);await set(o,null);pres=room}
+let pres='',hg=0,pubBeat=0,presBusy=0;
+const presTick=async()=>{const d=data;if(window.__leaving||!d||!room||!d.players||!d.players[me])return;
+ if(pres!==room&&Date.now()-presBusy>15000){presBusy=Date.now();try{const o=ref(db,`rooms/${room}/players/${me}/off`);pres=room;await onDisconnect(o).set(true);await set(o,null)}catch(e){pres=''}presBusy=0}
+ /* نبضة كل دقيقة: ترجّع الغرفة العامة لو اختفت من القائمة (مثلاً بعد ما انقطع النت لحظة) */
+ if(d.host===me&&d.pub&&Date.now()-pubBeat>60000){pubBeat=Date.now();try{syncPub(room,d)}catch(e){}}
  const P=d.players,gone=!P[d.host]||P[d.host].off;if(!gone){hg=0;return}
- if(!hg)hg=Date.now();if(Date.now()-hg<6000)return;
- const live=Object.keys(P).filter(p=>!P[p].off).sort();if(live[0]===me){await update(R(),{host:me});hg=0}},2500);
+ /* مهلة 20 ثانية قبل نقل الهوست: لو طلع من التطبيق ليبعت الكود بالواتساب ما يضيع الهوست */
+ if(!hg)hg=Date.now();if(Date.now()-hg<20000)return;
+ const live=Object.keys(P).filter(p=>isLive(P[p])).sort();if(live[0]===me){await update(R(),{host:me});hg=0}};
+onValue(ref(db,'.info/connected'),sn=>{if(sn.val()){pres='';try{if(data&&room&&data.host===me)syncPub(room,data)}catch(e){}presTick().catch(()=>{})}});
+setInterval(()=>{presTick().catch(()=>{})},2500);
 window.openSheet=t=>{t=t||'me';$('sheet').classList.remove('hidden');$('shMe').classList.toggle('hidden',t!=='me');$('shShop').classList.toggle('hidden',t!=='shop');$('stMe').classList.toggle('on',t==='me');$('stShop').classList.toggle('on',t==='shop');if(t==='shop')shopR();else renderProfile()};
 window.closeSheet=()=>{$('sheet').classList.add('hidden');chipR()};
 function chipR(){try{const e=EQ(),nm=($('playerName').value||'').trim()||'لاعب جديد';$('meChip').innerHTML=SK3({av:AV,sk:e.sk,fr:e.fr,bdg:e.bdg,hs:e.hs,ax:e.ax},38)+`<span class="mi"><b>${NP({name:nm,np:e.np,vip:isVip(ldS())})}</b><small>🪙 ${coinsOf(ldS())}</small></span><i>⌄</i>`}catch(x){}}
@@ -2666,8 +2711,8 @@ function mhPickQ(rd,cat){const df=mhDiff(rd),all=KDB.map((q,i)=>i).filter(i=>KDB
 const mhQ=(rd,cat)=>({qi:mhPickQ(rd,cat),t0:now(),ext:0});
 const mhNextR=(m,t,rd)=>{const u={'mh/ph':'Q','mh/rd':rd,'mh/Q':mhQ(rd,m.cat),'mh/t0':t,'mh/res':null,'mh/vt':null};Object.keys(MH_LL).forEach(k=>{u['mh/ll/'+k+'/r']=null});return u};
 
-window.createMH=async()=>{if(window.__authFail)return toast(AUTHMSG);const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
- const pub=!!$('pubMH')?.checked;await set(ref(db,`rooms/${code}`),{host:me,pub,type:'mh',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},mh:{ph:'lobby',cat:'all'}});
+window.createMH=async()=>{if(!(await ensureAuth()))return;const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+ const pub=!!$('pubMH')?.checked;await putRoom(code,{host:me,pub,type:'mh',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},mh:{ph:'lobby',cat:'all'}});
  if(pub)syncPub(code,{pub:1,type:'mh',host:me,players:{[me]:{name,vip:isVip(ldS())}},mh:{ph:'lobby'}});listen(code)};
 window.mhSet=(a,v)=>{if(data?.host===me)update(R(),{['mh/'+a]:v})};
 window.mhLobby=()=>{const m=data.mh,u={mh:{ph:'lobby',cat:m.cat||'all'}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);mhPeek=0;update(R(),u)};
@@ -2811,11 +2856,11 @@ function wsMakeClues(ids,nx){
  return clues;
 }
 window.createWS=async()=>{
- if(window.__authFail)return toast(AUTHMSG);
+ if(!(await ensureAuth()))return;
  const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
  localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
  const pub=!!$('pubWS')?.checked;
- await set(ref(db,`rooms/${code}`),{host:me,pub,type:'ws',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},ws:{ph:'lobby',R:6}});
+ await putRoom(code,{host:me,pub,type:'ws',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},ws:{ph:'lobby',R:6}});
  if(pub)syncPub(code,{pub:1,type:'ws',host:me,players:{[me]:{name,vip:isVip(ldS())}},ws:{ph:'lobby'}});
  listen(code);
 };
@@ -3277,11 +3322,11 @@ function flPickItem(cat,usedIdx=[]){
  return{idx:i,item:{e:x[0],q:x[1],a:x[2]}};
 }
 window.createFL=async()=>{
- if(window.__authFail)return toast(AUTHMSG);
+ if(!(await ensureAuth()))return;
  const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
  localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
  const pub=!!$('pubFL')?.checked;
- await set(ref(db,`rooms/${code}`),{host:me,pub,type:'fl',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},fl:{ph:'lobby',md:'ffa'}});
+ await putRoom(code,{host:me,pub,type:'fl',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},fl:{ph:'lobby',md:'ffa'}});
  if(pub)syncPub(code,{pub:1,type:'fl',host:me,players:{[me]:{name,vip:isVip(ldS())}},fl:{ph:'lobby'}});
  listen(code);
 };
@@ -3503,11 +3548,11 @@ setInterval(()=>{
 },100);
 
 
-/* حماية الإنشاء/الدخول: قفل ضغط مزدوج + مهلة + رسالة خطأ بدل الصمت */
+/* حماية الإنشاء/الدخول: قفل ضغط مزدوج + مهلة + رسالة خطأ واضحة بدل الصمت */
 ['createRoom','joinRoom','createKD','createMH','createWS','createFL'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;let busy=0;
- window[n]=async function(...a){if(busy)return;busy=1;
-  try{return await Promise.race([f.apply(this,a),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),20000))])}
-  catch(e){console.error(n,e);if(e&&e.message!=='timeout')room=null;toast(e&&e.message==='timeout'?'الاتصال بطيء، حاول مرة ثانية 🔄':'تعذّر الاتصال بالغرفة. تأكد من الإنترنت وحاول مرة ثانية 🔄')}
+ window[n]=async function(...a){if(busy&&Date.now()-busy<25000)return;busy=Date.now();
+  try{return await Promise.race([f.apply(this,a),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),22000))])}
+  catch(e){console.error(n,e);if(!data)room=null;toast(netErr(e))}
   finally{busy=0}}});
 </script>
 <script>
