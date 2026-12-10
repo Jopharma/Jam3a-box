@@ -1242,7 +1242,8 @@ const isLive=p=>!!(p&&p.name&&!p.off);
 const liveN=pl=>Object.values(pl||{}).filter(isLive).length;
 const getR=async(r,n=3)=>{let e;for(let i=0;i<n;i++){try{return await get(r)}catch(x){e=x;await new Promise(z=>setTimeout(z,600*(i+1)))}}throw e};
 const freeCode=async()=>{for(let i=0;i<30;i++){const c=String(Math.floor(1000+Math.random()*9000));const s=await getR(ref(db,'rooms/'+c));if(!s.exists()||!roomOk(s.val()))return c}throw new Error('no code')};
-const putRoom=async(code,obj)=>{const r=await runTransaction(ref(db,'rooms/'+code),cur=>{if(cur!==null&&roomOk(cur))return;return obj},{applyLocally:false});if(!r.committed)throw new Error('code-taken')};
+const isPerm=e=>/permission/i.test(String((e&&(e.code||e.message))||e));
+const putRoom=async(code,obj)=>{try{const r=await runTransaction(ref(db,'rooms/'+code),cur=>{if(cur!==null&&roomOk(cur))return;return obj},{applyLocally:false});if(!r.committed)throw new Error('code-taken')}catch(e){if(!isPerm(e))throw e;/* القواعد ما بتسمح بالـ transaction: نرجع للطريقة العادية */const s=await getR(ref(db,'rooms/'+code));if(s.exists()&&roomOk(s.val()))throw new Error('code-taken');await set(ref(db,'rooms/'+code),obj)}};
 const netErr=e=>{const m=String((e&&(e.code||e.message))||e||'');if(/permission/i.test(m))return 'ما عندك صلاحية على قاعدة البيانات، راجع قواعد Firebase 🔒';if(/code-taken/.test(m))return 'الكود انحجز بنفس اللحظة، جرّب مرة ثانية 🔄';if(/offline|network|timeout|disconnect/i.test(m))return 'الاتصال ضعيف أو مقطوع، جرّب مرة ثانية 📶';return 'تعذّر الاتصال بالغرفة. تأكد من الإنترنت وحاول مرة ثانية 🔄'};
 const MSY={arab:{n:'#8b6b43',r:'6px',bg:'repeating-linear-gradient(45deg,#2a1d0e,#2a1d0e 9px,#3a2a14 9px,#3a2a14 18px)',c:''},jor:{n:'#5b7b5b',r:'22px 6px 22px 6px',bg:'linear-gradient(160deg,#431407,#7c2d12 55%,#365314)',c:''},fan:{n:'#312e81',r:'4px',bg:'radial-gradient(circle at 50% 30%,#1e1b4b,#020617)',c:'clip-path:polygon(14% 0,86% 0,100% 50%,86% 100%,14% 100%,0 50%);'}};
 const PAL={arab:['#c2410c','#0e7490','#4d7c0f','#7e22ce','#ca8a04','#be185d'],jor:['#b91c1c','#1d4ed8','#15803d','#6d28d9','#b45309','#0f766e'],fan:['#fb7185','#38bdf8','#4ade80','#c084fc','#fbbf24','#2dd4bf'],eur:['#ef4444','#3b82f6','#10b981','#a855f7','#f59e0b','#ec4899']};
@@ -1678,7 +1679,7 @@ window.joinRoom=async()=>{if(!(await ensureAuth()))return;
     if(!res.committed)return err&&err!=='gone'?msg(err):toast('الغرفة غير موجودة!');
   }catch(e){
     /* لو قواعد Firebase ما بتسمح بتعديل الغرفة كاملة: ندخل بالطريقة المباشرة (أقل أماناً بس بتشتغل) */
-    if(KT||!/permission/i.test(String((e&&(e.code||e.message))||e)))throw e;
+    if(!isPerm(e))throw e;
     await update(rr,{['players/'+me]:profile});
   }
   room=code;listen(code)};
