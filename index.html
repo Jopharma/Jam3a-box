@@ -556,6 +556,12 @@ body.inroom{padding-top:58px}
 #ffOv .ffic{font-size:3.6rem}
 #ffOv h2{margin:8px 0}
 #ffOv p{color:var(--muted);margin:0 0 16px}
+.mh-rv{position:relative;overflow:hidden;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mh-rv .mh-rvb{position:absolute;inset:0 auto 0 0;background:rgba(148,163,184,.18);z-index:0;transition:width .6s}
+.mh-rv>*{position:relative;z-index:1}.mh-rvh{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.mh-rv small{color:var(--muted);display:block;margin-top:3px}
+.mh-rv.c{border-color:#10b981}.mh-rv.c .mh-rvb{background:rgba(16,185,129,.28)}
+.mh-rv.t:not(.c){border-color:#f87171}.mh-rv.t:not(.c) .mh-rvb{background:rgba(248,113,113,.25)}
 </style>
 <style>
 /* Kingdom of Knowledge — field atlas */
@@ -685,7 +691,71 @@ body.ka-online #muteBtn{top:auto;bottom:14px;right:12px;left:auto}
 #ka-net{color:#eccb96;display:block;line-height:1.55;font-size:.76rem}#ka-net:not(:empty){padding-top:8px}
 
 </style>
-<style>.ka-plot .ka-svg{touch-action:none}.ka-region.ka-captured .ka-base{animation:ka-capture .75s ease-out}.ka-trail{animation:ka-march 1.2s linear infinite}@keyframes ka-march{to{stroke-dashoffset:-22}}@keyframes ka-capture{from{filter:brightness(1.85)}to{filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.ka-region.ka-captured .ka-base,.ka-trail{animation:none}}</style><style>.ka-europe .ka-name{pointer-events:bounding-box;cursor:pointer;fill:#172c30;stroke:#fff2d1;stroke-width:3.4;font-size:16px}.ka-europe .ka-base{stroke:#364940;stroke-width:1.45;vector-effect:non-scaling-stroke}.ka-europe .ka-region:focus-visible .ka-base,.ka-europe .ka-region:hover .ka-base{stroke:#ffe9a4;stroke-width:2.5}.ka-zoomed .ka-europe .ka-name{font-size:13px}</style></head>
+<style>.ka-plot .ka-svg{touch-action:none}.ka-region.ka-captured .ka-base{animation:ka-capture .75s ease-out}.ka-trail{animation:ka-march 1.2s linear infinite}@keyframes ka-march{to{stroke-dashoffset:-22}}@keyframes ka-capture{from{filter:brightness(1.85)}to{filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.ka-region.ka-captured .ka-base,.ka-trail{animation:none}}</style><style>.ka-europe .ka-name{pointer-events:bounding-box;cursor:pointer;fill:#172c30;stroke:#fff2d1;stroke-width:3.4;font-size:16px}.ka-europe .ka-base{stroke:#364940;stroke-width:1.45;vector-effect:non-scaling-stroke}.ka-europe .ka-region:focus-visible .ka-base,.ka-europe .ka-region:hover .ka-base{stroke:#ffe9a4;stroke-width:2.5}.ka-zoomed .ka-europe .ka-name{font-size:13px}</style><style id="kd-game-skin">
+.ka-shell{max-width:760px;margin:0 auto}
+.ka-workspace{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.ka-campaign{order:1}.ka-side{order:2;display:grid;gap:10px}
+.ka-shell:has(.ka-question) .ka-side{order:2!important}
+.ka-shell:has(.ka-question) .ka-census,.ka-shell:has(.ka-question) .ka-progress{display:grid}
+.ka-header{padding-bottom:4px}.ka-brand h2{font-size:1.5rem!important}
+.ka-stats{background:#18373a;border:1px solid var(--ka-line);border-radius:14px;padding:6px 12px;min-height:40px!important;gap:8px!important;margin-bottom:8px}
+.ka-stats .ka-timing{flex:1 1 100%;margin:0!important;display:block}
+.ka-stats .ka-timing::after{content:"";display:block;height:7px;border-radius:7px;margin-top:5px;background:linear-gradient(90deg,#34d399,#fbbf24);width:var(--pct,100%);transition:width .3s linear}
+.ka-stats .ka-timing:has(.urgent)::after{background:#ef4444;animation:kdPulse .5s infinite alternate}
+.ka-shell #kdT{font-size:1rem}
+.ka-question{border:2px solid #e4ce91;background:linear-gradient(160deg,#1f4a4d,#16302f);animation:kdIn .4s both,kdGlow 2.4s 1s infinite}
+.ka-question h3{font-size:1.45rem!important;text-align:center}
+.ka-choices{grid-template-columns:1fr 1fr!important;gap:9px!important}
+.ka-shell .ka-choices button{min-height:62px!important;font-size:1rem!important;border-radius:14px;font-weight:700;transition:transform .12s,background .2s;animation:kdIn .35s both}
+.ka-choices button:nth-child(2){animation-delay:.07s}.ka-choices button:nth-child(3){animation-delay:.14s}.ka-choices button:nth-child(4){animation-delay:.21s}
+.ka-choices button:nth-child(1) i{background:#ef4444;color:#fff}.ka-choices button:nth-child(2) i{background:#3b82f6;color:#fff}.ka-choices button:nth-child(3) i{background:#f59e0b;color:#222}.ka-choices button:nth-child(4) i{background:#10b981;color:#fff}
+.ka-shell .ka-choices button:active{transform:scale(.95)}
+.ka-choices.locked button{opacity:.5}.ka-choices.locked button.ka-picked{opacity:1;background:#2f6b45;border-color:#86efac;box-shadow:0 0 14px #86efac88}.ka-picked em{font-style:normal;font-size:.72rem;color:#bbf7d0;margin-inline-start:auto}
+@media(max-width:380px){.ka-choices{grid-template-columns:1fr!important}}
+.ka-wait{text-align:center;animation:kdPulse 1s infinite alternate}
+.ka-prog{height:6px;border-radius:6px;background:#345056;overflow:hidden;margin-top:6px}.ka-prog i{display:block;height:100%;background:#86efac;transition:width .4s}
+.ka-react{display:flex;justify-content:center;gap:6px;margin-top:10px}.ka-react b{font-size:1.5rem;cursor:pointer;background:#ffffff14;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;transition:.12s;user-select:none}.ka-react b:active{transform:scale(1.5)}
+.ka-result{animation:kdPop .5s both;text-align:center}.ka-result h3{font-size:1.7rem!important}
+.ka-players{display:flex!important;gap:8px;overflow-x:auto;padding:10px!important;list-style:none;margin:0}
+.ka-players li{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#ffffff12;border:2px solid transparent;border-radius:30px;padding:5px 12px;font-size:.82rem;white-space:nowrap;transition:.25s}
+.ka-players li.ka-done{border-color:#86efac;background:#2f6b4555}.ka-players li.ka-think{animation:kdPulse 1s infinite alternate}
+.ka-players li.ka-turn{border-color:#fbbf24;background:#fbbf2422;transform:scale(1.06)}
+.ka-mine .ka-stats{border-color:#fbbf24;box-shadow:0 0 18px #fbbf2455}.ka-mine .ka-stats::before{content:"🎯 دورك الآن!";font-weight:800;color:#fbbf24;animation:kdPulse .6s infinite alternate}
+.ka-online-panel,.ka-objective{animation:kdIn .35s both}
+@keyframes kdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kdPop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes kdPulse{from{opacity:.65}to{opacity:1}}
+@keyframes kdGlow{0%,100%{box-shadow:0 0 0 0 #e4ce9100}50%{box-shadow:0 0 22px 2px #e4ce9144}}
+</style>
+
+<style id="kd-rv-skin">
+.ka-rv{margin-top:12px;border-radius:14px;overflow:hidden;background:#0d282c;border:1px solid #47615b;text-align:right}
+.ka-rv-h{padding:10px 12px;background:#2f6b45;color:#fff;font-weight:800}.ka-rv-h b{color:#fde68a}
+.ka-rv-r{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #ffffff14;animation:kdIn .4s both;border-inline-start:6px solid transparent}
+.ka-rv-r.good{background:#16a34a2e;border-inline-start-color:#22c55e}.ka-rv-r.bad{background:#dc26262e;border-inline-start-color:#ef4444}.ka-rv-r.none{background:#64748b22;border-inline-start-color:#64748b}
+.ka-rv-r.me{outline:2px solid #fbbf24;outline-offset:-2px}
+.ka-rv-r .ic{font-size:1.3rem}.ka-rv-r .who{flex:1;min-width:0;font-weight:700}.ka-rv-r .who small{display:block;font-weight:400;color:#cbd5e1;font-size:.78rem}
+.ka-rv-r .tm{font-variant-numeric:tabular-nums;direction:ltr;color:#fde68a;font-size:.95rem}
+.ka-rv-r .fast{font-style:normal;background:#fbbf24;color:#222;border-radius:20px;padding:2px 9px;font-size:.72rem;font-weight:800;animation:kdPulse .6s infinite alternate}
+</style>
+<style id="kd-top-skin">
+.ka-rv{margin:0 0 10px;box-shadow:0 8px 24px #0006;animation:kdPop .45s both}
+.ka-rv-r .who{filter:brightness(1.25)}
+.ka-rv-r .ka-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.ka-rv-r .tm2{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.ka-rv-r .tm2 small{font-size:.7rem;color:#a7f3d0}
+ul.ka-players{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;overflow:visible;padding:10px!important;margin:0 0 10px!important;list-style:none}
+ul.ka-players li{display:flex;align-items:center;border:2px solid var(--pc,#47615b)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--pc,#555) 28%,#0d282c),#0d282c)!important;border-radius:14px!important;padding:7px 10px!important;gap:7px!important}
+ul.ka-players li.ka-me{box-shadow:0 0 0 2px #fbbf24,0 0 14px #fbbf2466}
+ul.ka-players li.ka-turn{transform:scale(1.03);box-shadow:0 0 16px var(--pc)}
+ul.ka-players li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.ka-rank{font-style:normal;font-size:1.05rem}
+.ka-players .ka-p-score{font-size:1.25rem;color:#fde68a;font-variant-numeric:tabular-nums}.ka-players .ka-p-score::after{content:" نقطة";font-size:.62rem;color:#cbd5e1;font-weight:400}
+.ka-players .ka-p-meta{color:#cbd5e1;font-size:.7rem;white-space:nowrap}
+.ka-players li.ka-done{background:linear-gradient(135deg,#16a34a55,#0d282c)!important}
+@media(max-width:480px){ul.ka-players{grid-template-columns:1fr 1fr}.ka-rv-r{padding:8px 9px;gap:6px}}
+</style>
+
+</head>
 <body>
 <button id="exitBtn" onclick="exitRoom()">🚪 خروج</button>
 <div class="container">
@@ -748,7 +818,8 @@ body.ka-online #muteBtn{top:auto;bottom:14px;right:12px;left:auto}
     <div class="cg" id="chGrid"></div>
     <p class="note" id="chOrder"></p>
     <p class="note">كل واحد يقول كلمة وحدة بصوت عالي تلمّح للكلمة السرية </p>
-    <button id="btnChVote" class="hidden" onclick="chamVote()">يلا نصوّت على الحرباء </button>
+    <p class="note" id="chRdy"></p>
+    <button id="btnChVote" onclick="chamReady()">جاهز للتصويت ✋</button>
   </div>
 
   <div id="screen-vote" class="card hidden">
@@ -1329,19 +1400,37 @@ const SITUATIONS = [
 ];
 const PITCHES = [['p','مظلة مثقوبة'],['p','حذاء بدون نعل'],['p','كرسي بثلاث أرجل'],['p','ساعة بتتأخر ساعة كاملة'],['p','غسالة صوتها زي الطيارة'],['p','شاحن موبايل ما بيشحن'],['p','مروحة صيف بتطلع هوا سخن'],
  ['e','عذر لمديرك بعد ما نشرت ستوري على البحر وإنت بإجازة مرضية'],['e','عذر لأمك ليش الصحن مكسور وإنت لحالك بالبيت'],['e','عذر لصاحبك ليش نسيت عيد ميلاده'],['e','عذر لأستاذك ليش الواجب أكله الكلب (وما عندك كلب)'],['e','عذر لأهلك ليش وصلت الساعة 3 الفجر'],['e','عذر ليش وصلت متأخر ساعتين على العرس']];
-const CH = [
- {n:"أكلات",w:"منسف مقلوبة فلافل حمص شاورما كنافة مسخن فتة ملوخية كبة مجدرة فتوش فول مناقيش بيتزا برغر".split(' ')},
- {n:"تطبيقات",w:"واتساب انستغرام تيك_توك سناب يوتيوب فيسبوك تويتر نتفلكس سبوتيفاي أوبر كريم جوجل_ماب تيليجرام زوم بابجي لينكدان".split(' ')},
- {n:"حيوانات",w:"أسد نمر فيل زرافة قرد دب ذئب حصان جمل تمساح دلفين نسر ثعلب بطريق كنغر ضبع".split(' ')},
- {n:"دول",w:"الأردن مصر السعودية لبنان تركيا فرنسا اليابان البرازيل إيطاليا أمريكا ألمانيا المغرب الهند إسبانيا كندا الصين".split(' ')},
- {n:"مهن",w:"دكتور مهندس معلم طيار شرطي طباخ محامي نجار سواق صحفي ممرض حلاق مزارع رسام مبرمج جزار".split(' ')}
-];
+const CH=[["أكلات وشرب","منسف مقلوبة سوشي قهوة شاي بيتزا فلافل كنافة آيس_كريم شاورما سلطة عصير_برتقال كبسة برغر شوكولاتة مندي معكرونة حمص ماء تمر لبن عسل كورن_فليكس بطاطا_مقلية"],
+ ["حيوانات وطيور","أسد دجاجة دلفين نسر فيل ذبابة حصان بطريق جمل ثعبان قطة نحلة حوت أرنب بومة تمساح فراشة كلب ضفدع عقرب غراب سلحفاة خروف"],
+ ["أماكن","مطار مستشفى سوق ملعب سينما شاطئ مسجد مكتبة سجن مزرعة صحراء قمر مطبخ برج_إيفل حمام مدرسة جبل غابة محطة_بنزين حفلة_زفاف مغسلة بحر فندق خيمة"],
+ ["دول ومدن","الأردن اليابان البرازيل مصر عمّان باريس نيويورك دبي تركيا الهند كندا المغرب القاهرة لندن سنغافورة أستراليا بيروت إسبانيا الصين مكة روسيا اليمن كوريا القطب_الشمالي"],
+ ["مهن وناس","دكتور طيار شرطي طباخ لص معلم رائد_فضاء مزارع ممثل جندي مذيع بائع جد عريس طفل ملك سواق مبرمج حلاق قاضي راعي بحار مصور جار"],
+ ["رياضة وألعاب","كرة_قدم شطرنج سباحة بلياردو ملاكمة مونوبولي بلايستيشن غولف سلة تنس بابجي ورق_لعب يوغا جري ماراثون دومينو أولمبياد كاراتيه ركوب_خيل سيرك مصارعة_حرة حبل_شد غميضة طاولة_زرد"],
+ ["أدوات وأغراض","مطرقة مقص مفتاح ساعة مظلة نظارة مرآة شاحن كرسي سلم فرشاة_أسنان حقيبة وسادة كاميرا قلم ثلاجة سيارة سكين غسالة جوال ميزان شمعة سيف_قديم"],
+ ["تطبيقات وتقنية","واتساب انستغرام تيك_توك نتفلكس أوبر جوجل_ماب زوم بابجي إنترنت واي_فاي روبوت ذكاء_اصطناعي ريموت ليزر قمر_صناعي طابعة سماعة بلوتوث بطارية رمز_QR باسوورد فيروس لابتوب"],
+ ["أفلام ومسلسلات","تيتانيك باتمان شريك ماتريكس أفاتار جوكر هاري_بوتر سبايدرمان نيمو باب_الحارة لعبة_الحبار مسلسل_كرتون كوميديا رعب وثائقي سينما_صامتة جوائز_الأوسكار توم_وجيري ديزني فلم_هندي إعلان تتر_النهاية"],
+ ["طبيعة وطقس","مطر ثلج شمس رعد قوس_قزح بركان زلزال نهر شلال عاصفة ضباب نجمة قمر جليد غيمة رياح واحة صحراء تسونامي نار شفق مد_وجزر ندى"],
+ ["ملابس وأزياء","ثوب جينز حذاء قبعة كوفية شماغ ساعة_يد عباءة جاكيت سروال_نوم كرافتة نظارة_شمس فستان_زفاف طقم بدلة جوارب وشاح قفازات حزام بيجامة مريول لباس_سباحة تاج قناع"],
+ ["وسائل نقل","سيارة طائرة قطار دراجة حافلة سفينة صاروخ تكسي جمل قارب حمار سكوتر غواصة مروحية عربة مترو تلفريك زورق حصان حصان_خشبي عجلة_دوّارة شاحنة إسعاف"],
+ ["مشاعر وأحاسيس","فرح غضب خوف حب غيرة ملل حنين ندم دهشة خجل جوع عطش نعاس توتر تعب فخر حماس وحدة صدمة طمأنينة ضحك بكاء أمل"],
+ ["بيت وأثاث","سرير كنب طاولة تلفزيون براد شباك باب سجادة ثريا مكيف مدفأة خزانة حمام مطبخ سطح حديقة مصباح ستارة موقد بلكونة غسالة مكنسة سرداب جرس_الباب"],
+ ["مدرسة وعلم","دفتر قلم سبورة امتحان معلم مختبر مجهر كتاب جدول_الضرب معادلة نظرية فيزياء كيمياء خريطة كرة_أرضية مسطرة شهادة ملخص واجب تخرج جامعة اختبار حصة_رياضة ديناصور"],
+ ["احتفالات ومناسبات","عيد عرس عيد_ميلاد رمضان تخرج جنازة حفلة مولود عزيمة سفرة_إفطار مهرجان ألعاب_نارية هدية بالون كعكة سنة_جديدة خطوبة سهرة تخييم رحلة نجاح حج مولد"],
+ ["عالم الأعمال","راتب شركة اجتماع بنك مدير بيع_وشراء إعلان فاتورة ذهب أسهم عقد استقالة وظيفة قرض دولار مطعم_فاخر مصنع معرض تاجر ضرائب تأمين صندوق مزاد"],
+ ["جسم وصحة","قلب عين أسنان دم عضلة نوم تمرين فيتامين دواء حقنة ضغط سكري صداع عظم رئة شعر بصمة ابتسامة لقاح حمية نظارة طبية إسعاف أولي"],
+ ["خيال وأساطير","تنين جني ساحر شبح خرافة مصباح_علاء_الدين سوبرمان قراصنة كنز فضائي ديناصور روبوت_عملاق مصاصة_دماء قزم حورية_بحر عفريت خريطة_كنز آلة_زمن رجل_ثلج وحش بساط_الريح زومبي ذئب_بشري"],
+ ["موسيقى وفن","عود غيتار بيانو طبل لوحة مغنّي أغنية مسرح رقص ريشة رسم دبكة ناي كمان تمثال معرض ألحان كورال متحف شعر فيديو_كليب جائزة استوديو"],
+ ["تاريخ وحضارات","بترا أهرامات سيف قلعة فرعون روماني مملكة جيش جمل_قديم مخطوطة عملة_قديمة حرب معبد مومياء إمبراطور فارس خنجر آثار_ثمود قافلة قبيلة دبابة مكتبة_الإسكندرية سد_مأرب"],
+ ["أشياء بالسيارة والطريق","إشارة_مرور دوّار رادار مخالفة بنزين إطار فرامل كوريدور جسر نفق لوحة_إرشاد زمّور حزام_أمان زحمة دورية سائق_تكسي شارع_رئيسي مطب موقف حادث خريطة مرايا ركاب"],
+ ["أمور يومية بالجوال","رسالة مكالمة سيلفي شاحن_ضعيف ستوري إشعار تحديث قفل_الشاشة منبّه ثغرة_بالإنترنت تطبيق_توصيل بلوك حذف_رقم صورة_شاشة رصيد باقة_إنترنت مجموعة_عائلة بصمة ردّ_سريع ستيكر رمز_تعبيري ميمز مقطع_مضحك"],
+ ["أشياء من الطفولة","ألعاب_فيديو كرتون حلوى بسكليت دمية ستيكرز مدرسة غميضة فسحة طابور حقيبة_ثقيلة مصروف أرجوحة شعر_أمي واجب_مدرسي جدّة بيت_العيلة ضرب_خفيف نوم_بالسيارة بالونة قصة_قبل_النوم عيدية"],
+ ["مواقف محرجة","وقوع_بالشارع كذبة_مكشوفة رسالة_للشخص_الغلط نسيان_الاسم ضحكة_بوقت_خطأ ضرطة_بالمصعد تأخر_عن_الاجتماع نسيان_المحفظة زلة_لسان فتح_كاميرا_بالغلط سلام_على_غريب جوال_يرنّ_بالصلاة هروب_من_الحساب مكالمة_بالمكبّر ملعقة_ساقطة بقعة_بالقميص صدفة_مع_السابق وجه_أحمر ضحك_بالجنازة نكتة_سخيفة شخر_أمام_الناس"]].map(([n,w])=>({n,w:w.split(" ")}));
 const SECRETS=["أغرب مكان نمت فيه؟","أكثر موقف محرج صار معك بالجامعة أو الشغل؟","أغبى شي عملته وإنت صغير؟","أكبر كذبة كذبتها على أهلك؟","موقف تمنيت الأرض تنشق وتبلعك؟","شي بتعمله لما تكون لحالك وما بتعترف فيه؟","أغرب أكلة جربتها بحياتك؟","أكثر شي ندمت إنك اشتريته؟","أغرب هدية أخدتها بحياتك؟","أكثر موقف ضحكت فيه بمكان ممنوع تضحك فيه؟"];
 const HOW = {
  ending:"1- بنعرض لك بداية فيلم (أحياناً بدون اسمه!)<br>2- كل واحد بيكتب نهايته بسرية<br>3- بنخلط النهايات مع <b>النهاية الأصلية</b> كتمويه<br>4- صوّت للأحلى بدون أسماء (مش لنفسك)<br> 100 نقطة عن كل صوت و+50 للأول",
  gif:"1- بنعرض موقف مضحك<br>2- ابحث واختار GIF بيعبر عنك<br>3- التصويت مجهول لأحلى GIF<br> 100 نقطة عن كل صوت و+50 للأول",
  pitch:"1- منتج كارثي أو موقف محرج<br>2- اكتب جملة تسويقية مقنعة أو عذر عبقري<br>3- صوّت للأكثر إقناعاً أو ضحكاً بدون أسماء<br> 100 نقطة عن كل صوت و+50 للأول",
- cham:"1- الكل بيشوف جدول 16 كلمة والكلمة السرية بالأخضر، إلا <b>الحرباء </b> ما بيعرفها<br>2- كل واحد بيقول <b>كلمة وحدة</b> بصوت عالي تلمّح للسر<br>3- صوّتوا على الحرباء<br> انكشف: 100 لكل من صوّت عليه، نجا: 300 للحرباء",
+ cham:"1- الكل بيشوف جدول 16 كلمة والكلمة السرية بالأخضر، إلا <b>الحرباء </b> ما بيعرفها<br>2- كل واحد بيقول <b>كلمة وحدة</b> بصوت عالي تلمّح للسر<br>3- كل واحد يضغط <b>جاهز للتصويت</b>، ولما 75% يجهزوا بندخل التصويت<br> انكشف: 100 لكل من صوّت عليه، نجا: 300 للحرباء",
  secret:"1- سؤال شخصي، وكل واحد بيكتب جواب <b>حقيقي</b> صار معه<br>2- بنختار قصة وحدة ونعرضها بدون اسم<br>3- خمّنوا مين صاحبها!<br> صاحب القصة: 100 عن كل واحد أخطأ · المخمّن الصح: 150",
  cold:"1- قضية + 4 مشتبه فيهم + دليل أول<br>2- كل 30 ثانية بينكشف دليل جديد<br>3- النقاط بتبدأ 1000 وبتنقص 10 كل ثانية<br>4- اتهام واحد بس وبسرية، وبعدها الكشف الدرامي!<br> 3 قضايا — الأسرع والأدق بيفوز"
 };
@@ -1407,7 +1496,7 @@ const CASES=[
  LL("ركن التصوير","📸","وسيم طلب من العريس خلع الجاكيت «للتصوير» 8:30.","بكاميرا وسيم صورة قريبة للساعة بلا سبب فني."),
  LL("المطبخ","🍳","أبو جميل غاب 9:00 لـ9:25 عند الباب الخلفي.","مكسرات ملتصقة بيد الباب الخلفي ولا أثر للساعة.")],
  c:3,w:"الخيط الأسود من حبل الكاميرا، وطلب خلع الجاكيت، والصورة القريبة للساعة كلها وسيم. سامر كان بالحلبة وأبو جميل بس خرج للتدخين، ورزان دخلت لسبب مفهوم."}];
-HOW.cold="1- اقرأ القضية وملفات المشتبهين الأربعة<br>2- عندك <b>5 حركات فقط</b> من أصل 14 دليل: استجوب أو فتّش<br>3- فيه أدلة تمويه، فركّب الصورة بذكاء<br>4- اتهم قبل ما ينتهي الوقت (60 ثانية، موسيقى رعب وإثارة بتتسارع مع الوقت): تطلع لك <b>بطاقة المشتبه</b> وتثبّت الاتهام<br>5- النقاط: 200 + 150 عن كل حركة لم تستخدمها + مكافأة السرعة<br>6- كشف سينمائي أمام الكل، وبطاقة لكل متهم، حتى لو بريء!";
+HOW.cold="1- اقرأ القضية وملفات المشتبهين الأربعة<br>2- عندك <b>5 حركات فقط</b> من أصل 14 دليل: استجوب أو فتّش<br>3- فيه أدلة تمويه، فركّب الصورة بذكاء<br>4- اتهم قبل ما ينتهي الوقت (70 ثانية، موسيقى رعب وإثارة بتتسارع مع الوقت): تطلع لك <b>بطاقة المشتبه</b> وتثبّت الاتهام<br>5- النقاط: 200 + 150 عن كل حركة لم تستخدمها + مكافأة السرعة<br>6- كشف سينمائي أمام الكل، وبطاقة لكل متهم، حتى لو بريء!";
 ENDINGS.push(
 {t:"باتمان",x:"ملياردير يتيم بيلبس قناع خفاش ليحمي مدينة غوثام، بس مهرج مجنون عنده خطة تحرق المدينة..."},
 {t:"المنتقمون",x:"لوكي بيفتح بوابة فوق نيويورك وجيش فضائي بينزل، وستة أبطال لازم يشتغلوا مع بعض..."},
@@ -1423,20 +1512,16 @@ Object.assign(REAL,{"باتمان":"باتمان بيمسك الجوكر وبي�
 SITUATIONS.push("ضحكت بصوت عالي بنص عزاء","أرسلت ستيكر بوسة لمديرك","وقعت بالبحر وإنت بتحاول تصور سيلفي","نمت بالمواصلات وفقت بآخر المحطة","عدّلت صورة بروفايلك 50 مرة","رمشت بنص صورة العيلة الرسمية","سلمت على حدا ما بتعرفه وبادلك السلام","وصلت العرس وطلع بالقاعة الثانية","ضغطت بالغلط على مكالمة فيديو الفجر","اشتريت اشتراك جيم وزرته مرة وحدة","أمك شافتك بتاكل آخر قطعة كنافة","شغلت الأغنية الغلط بنص الاجتماع","فتحت الباب لأبوك بملابس النوم وبالباب ضيوف","صاحبك كشف إنك بتغني بالحمام","نسيت اسم حدا وهو بيسلم عليك بحرارة","حاولت تدخل غرفة المعلمين بالغلط","جربت ركوب سكوتر ودخلت بالسور","أرسلت «أحبك» لحدا غلط","طلب منك أبوك تشرح له تيك توك","وصلت للمطار والجواز بالبيت");
 PITCHES.push(['p','قلم بيكتب بالمقلوب'],['p','نظارة شمس للمشي بالليل'],['p','سماعات بتغني لحالها'],['p','طنجرة بتحرق الأكل بس'],['p','سرير مخصص للوقوف'],['p','مكيف بيطلع صوت ديك'],['p','ثلاجة بتطبخ'],['p','مظلة للمشي بالصحراء'],['p','حذاء بيتكلم لما تتعب'],['p','مرآة بتقول رأيها'],['e','عذر ليش نمت بنص امتحان القيادة'],['e','عذر ليش بعت سيارتك لصاحبك بنص الطريق'],['e','عذر ليش رقصت بالعزاء'],['e','عذر ليش وصلت اجتماع الزوم وإنت بالحمام'],['e','عذر ليش حذفت صور العرس كلها'],['e','عذر ليش أكلت كعكة الخطوبة قبل الضيوف'],['e','عذر ليش بعت واجب صاحبك باسمك'],['e','عذر ليش وصلت بالبيجاما للشغل'],['e','عذر ليش نسيت اسم المدير بنص الاجتماع'],['e','عذر ليش ما زرت جدتك بالعيد']);
 SECRETS.push("أغرب شغلة عملتها وإنت لحالك بالسيارة؟","أسوأ هدية أعطيتها لحدا؟","أول شخص حبيته وما قلت له؟","أغبى عذر قلته للتأخر؟","كذبة بيضاء بتقولها كل يوم؟","أغرب مكان بكيت فيه؟","أكتر أكلة بتخبيها عن غيرك؟","موقف تمنيت تمسح فيه ذاكرة الكل؟","أغرب لقب ناداك فيه حدا؟","أكبر مصيبة اشتريتها أونلاين؟","شغلة بتحبها وبتستحي تقولها؟","أغبى شغلة عملتها عشان تعجب حدا؟","أكبر خوف عندك غير مألوف؟","أسوأ مكالمة بحياتك؟","أكتر شغلة بتعمل فيها نفسك فاهم وإنت مش فاهم؟","أغرب شغلة بتحتفظ فيها بغرفتك؟","أول شغلة بتفكر فيها لما تصحى؟","موقف تحرجت فيه من أهلك قدام الناس؟","أغرب عادة كان عندك وإنت صغير؟","آخر شغلة ضحكت عليها لحد الدموع؟");
-CH.push({n:"رياضة",w:"كرة_قدم سلة تنس سباحة جري ملاكمة جودو بلياردو كريكت غولف ركبي تزلج دراجة رماية يوغا مصارعة".split(' ')},
-{n:"أفلام",w:"تيتانيك باتمان شريك فروزن ماتريكس أفاتار جوكر إنسيبشن غلادياتور كونغ_فو_باندا هاري_بوتر سبايدرمان نيمو سيارات علاء_الدين موانا".split(' ')},
-{n:"أماكن",w:"مطار مستشفى جامعة سوق ملعب سينما مطعم شاطئ متحف بنك مسجد فندق مكتبة حديقة سجن مزرعة".split(' ')},
-{n:"أدوات",w:"مطرقة مفك منشار مقص سكين ملعقة شوكة مكنسة مفتاح حبل سلم دلو فرشاة إبرة مسمار ساعة".split(' ')},
-{n:"ألوان وفواكه",w:"تفاح موز فراولة عنب برتقال بطيخ مانجا كيوي رمان تين خوخ كرز ليمون أناناس شمام جوافة".split(' ')});
+
 
 const GAMES={
- ending:{n:"تغيير النهايات",ic:"🎬",d:"كمّل النهاية بطريقتك",wt:60,vt:30},
- gif:{n:"ميمز وGIF",ic:"😂",d:"اختار GIF يناسب الموقف",wt:45,vt:25},
- pitch:{n:"فضح الدعايات",ic:"📢",d:"سوّق منتج كارثي أو اعتذر",wt:45,vt:25},
- cham:{n:"الحرباء",ic:"🦎",d:"مين فيكم ما بيعرف الكلمة؟",vt:25},
- secret:{n:"مين صاحب السر؟",ic:"🕵️",d:"خمّن مين صاحب القصة",wt:60,vt:30},
+ ending:{n:"تغيير النهايات",ic:"🎬",d:"كمّل النهاية بطريقتك",wt:70,vt:30},
+ gif:{n:"ميمز وGIF",ic:"😂",d:"اختار GIF يناسب الموقف",wt:55,vt:25},
+ pitch:{n:"فضح الدعايات",ic:"📢",d:"سوّق منتج كارثي أو اعتذر",wt:55,vt:25},
+ cham:{n:"الحرباء",ic:"🦎",d:"مين فيكم ما بيعرف الكلمة؟",vt:35},
+ secret:{n:"مين صاحب السر؟",ic:"🕵️",d:"خمّن مين صاحب القصة",wt:70,vt:30},
  cold:{n:"القضايا الباردة",ic:"🔍",d:"حقّق، فتّش، واتهم المجرم",vt:0}};
-const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=60;
+const RAND={n:"عشوائي",ic:"🎲",d:"كل جولة لعبة مختلفة"},COLD_T=70;
 Object.entries({ending:'online',gif:'online',pitch:'online',secret:'online',cold:'online',cham:'room'}).forEach(([k,c])=>GAMES[k].cat=c);
 const MIX={n:"اختر لي لحد 5 ألعاب",ic:"🎯",d:"النظام بيحدد التشكيلة لحاله"},MODES={rand:RAND,custom:{n:'تشكيلتك',ic:'🎯',d:''}};
 /* ====== أدوات ====== */
@@ -1722,6 +1807,7 @@ window.submitAnswer=async()=>{
   else{v=$('endingInput').value.trim();if(!v)return toast('اكتب إجابتك!')}
   $('btnSend').classList.add('hidden');$('sentMsg').classList.remove('hidden');fx('send',[30]);await set(R('answers/'+me),v)};
 window.castVote=async pid=>{if(pid===me)return;$('voteList').classList.add('hidden');$('votedMsg').classList.remove('hidden');fx('vote',[30]);await set(R('votes/'+me),pid)};
+window.chamReady=()=>{const d=data;if(!d||d.state!=='cham')return;fx('tap',[20]);set(R('cham/rdy/'+me),(d.cham.rdy||{})[me]?null:1)};
 window.chamVote=()=>update(R(),{state:'voting',deadline:now()+GAMES.cham.vt*1000,votes:null});
 
 /* ====== التحقيق ====== */
@@ -1879,7 +1965,7 @@ function listen(code){localStorage.setItem('jb_room',code);room=code;
       $('chRole').innerHTML=isC?' إنت الحرباء! ما بتعرف الكلمة، قول كلمة ذكية وما تنكشف':` الكلمة السرية: <b>${esc(c.words[c.s])}</b>`;
       $('chGrid').innerHTML=c.words.map((w,i)=>`<div class="cell ${!isC&&i===c.s?'g':''}">${esc(w)}</div>`).join('');
       $('chOrder').textContent='ترتيب الكلام: '+[...ids].sort((a,b)=>hash(a+d.rd)-hash(b+d.rd)).map(i=>P[i].name).join(' ← ');
-      $('btnChVote').classList.toggle('hidden',d.host!==me)}
+      const rd=d.cham.rdy||{},nn=ids.length,rc=ids.filter(x=>rd[x]).length,need=Math.ceil(nn*.75),gk=d.rd+'|'+(d.sc||0);$('btnChVote').textContent=rd[me]?'✅ جاهز — اضغط للتراجع':'جاهز للتصويت ✋';$('btnChVote').classList.remove('hidden');$('chRdy').textContent='🗳️ جاهزين للتصويت: '+rc+'/'+nn+' — لازم '+need+' (75%) عشان ندخل التصويت';if(d.host===me&&rc>=need&&window.__cg!==gk){window.__cg=gk;chamVote()}}
     if(st==='writing'){
       show('write');const k=`w${d.rd}${d.game}${d.sc||0}`;
       if(renderKey!==k){renderKey=k;selGif=null;
@@ -2032,22 +2118,7 @@ ENDINGS.push(
 {t:"ريمي الطباخ",x:"فأر عنده حاسة تذوق خارقة بيحلم يصير طباخ، وبيتحالف مع عامل مطعم غلبان بباريس..."},
 {t:"الكهف المسحور",x:"أربع أصحاب بيدخلوا كهف بالجبل وبيلاقوا بوابة بتودي لعالم تاني بلا قوانين..."});
 Object.assign(REAL,{"الجميلة النائمة":"قبلة الحب الحقيقي بتكسر اللعنة وبتصحى الأميرة.","المصفوفة الأخيرة":"الجهاز بيتنبأ بنهايته هو وبيقرر يدمره بنفسه.","سيمبسون":"هومر بيوصل البيت ويتجنب المصيبة بآخر لحظة بحيلة غبية.","الحديقة السرية":"الحديقة بتشفي العيلة كلها وبيرجع عمها يضحك.","نادي القتال":"البطل بيكتشف إن تايلر هو نفسه، وبينهار المبنى.","روبن هود":"بيهزم الحاكم بمسابقة رماية وبيرجع الملك الحقيقي.","الرجل العنكبوت الجديد":"مايلز بيتقبل قدراته وبيصير سبايدرمان الجديد.","الشاطئ":"الجزيرة بتتدمر والمسافر بينجو بقارب صغير.","ريمي الطباخ":"ريمي بيطبخ لناقد قاسي طبق راتاتوي بيبكيه.","الكهف المسحور":"الأصحاب بيسكروا البوابة ويرجعوا للبيت بذكرى ما حدا بيصدقها."});
-CH.push(
-{n:"ملابس",w:"قميص بنطلون جاكيت حذاء قبعة وشاح قفاز جزمة فستان بدلة شورت جوارب حزام نظارة ساعة كرافات".split(' ')},
-{n:"مدن",w:"عمان دبي القاهرة بيروت باريس لندن نيويورك طوكيو روما مدريد إسطنبول الرياض بغداد دمشق برلين موسكو".split(' ')},
-{n:"آلات موسيقى",w:"عود قانون ناي طبلة غيتار بيانو كمان درامز ترومبيت ساكسفون أكورديون رباب بزق هارب فلوت مزمار".split(' ')},
-{n:"مشروبات",w:"شاي قهوة عصير حليب كولا ماء عيران قرفة سحلب ينسون ليموناضة موهيتو شاي_أخضر كابتشينو مشروب_طاقة".split(' ')},
-{n:"ألعاب فيديو",w:"ماريو فيفا ببجي ماينكرافت فورتنايت زيلدا سوني_فاير بوكيمون كول_أوف_ديوتي جي_تي_ايه تتريس باك_مان روبلوكس فالورانت لعبة_الحبار".split(' ')},
-{n:"أدوات مدرسة",w:"قلم دفتر مسطرة ممحاة مبراة حقيبة كتاب سبورة طباشير مقص ألوان لاصق فرجار آلة_حاسبة شنطة".split(' ')},
-{n:"رياضيين",w:"ميسي رونالدو صلاح محمد_علي نادال فيدرر جوردان ليبرون نيمار مبابي هالاند فيليكس بولت فيدال تايسون سيرينا".split(' ')},
-{n:"سيارات",w:"مرسيدس بي_إم_دبليو أودي تويوتا هوندا كيا هيونداي فورد شيفروليه لامبورغيني فيراري تسلا بورش جيب نيسان مازدا".split(' ')},
-{n:"مسلسلات",w:"باب_الحارة التغريبة صراع_العروش فرندز بريكنغ_باد لعبة_الحبار فريندز الهيبة أرطغرل سيمبسون ستيرينجر لا_كاسا_دي_بابل نتفليكس ذا_كراون مسلسل_الاختيار".split(' ')},
-{n:"مأكولات حلوة",w:"كنافة بقلاوة قطايف هريسة بسبوسة مهلبية لقيمات كيك آيس_كريم دونات شوكولاتة بودينغ معمول قطر تشيز_كيك".split(' ')},
-{n:"أجزاء الجسم",w:"رأس عين أذن أنف فم يد رجل قلب معدة ظهر كتف ركبة إصبع رقبة بطن".split(' ')},
-{n:"وسائل نقل",w:"طيارة باص قطار تكسي دراجة سفينة صاروخ سكوتر مترو غواصة هليكوبتر شاحنة قارب عربة مصعد تلفريك".split(' ')},
-{n:"مواقع تواصل",w:"فيسبوك انستا تويتر سناب تيك_توك لينكدان ريديت تيليجرام ديسكورد يوتيوب بنترست واتساب تويتش سكايب ثريدز".split(' ')},
-{n:"طقس وفصول",w:"شتاء صيف ربيع خريف مطر ثلج عاصفة غيوم ضباب برد حر رعد برق رياح قوس_قزح صقيع".split(' ')},
-{n:"وظائف خيالية",w:"ساحر نينجا قرصان رائد_فضاء بطل_خارق مغامر جاسوس فارس تنين_مدرب ملك سندباد أمير مهرج عالم ذكاء_اصطناعي ديناصور".split(' ')});
+
 
 CASES.push(
 {t:"حريق مطعم الياسمين",x:"اندلع حريق بمطعم الياسمين 02:10 من أسطوانة غاز. المالك مديون ومؤمّن، والكل عنده رواية جاهزة.",
@@ -2227,9 +2298,9 @@ const KINGDOM_BANK=window.KingdomAtlas.bank;
 const KDB=KINGDOM_BANK.slice(0,268);
 const NXS=['gartic','news'],NX=g=>NXS.includes(g),ids_=d=>Object.keys(d.players||{});
 Object.assign(GAMES,{
- gartic:{n:"من جملة لرسمة",ic:"🎨",d:"جملة ← رسمة ← وصف، والضحك بالآخر",wt:70,vt:30,st:3,cat:'online'},
- pct:{n:"كم بالمئة؟",ic:"📊",d:"الكل بيخمّن النسبة والأقرب بياخد أعلى نقاط",wt:50,vt:0,cat:'online'},
- news:{n:"عاجل جداً",ic:"📺",d:"خبر عاجل عن مشهد غريب والمراسل يكمّل",wt:50,vt:25,st:2,cat:'online'}});
+ gartic:{n:"من جملة لرسمة",ic:"🎨",d:"جملة ← رسمة ← وصف، والضحك بالآخر",wt:80,vt:30,st:3,cat:'online'},
+ pct:{n:"كم بالمئة؟",ic:"📊",d:"الكل بيخمّن النسبة والأقرب بياخد أعلى نقاط",wt:60,vt:0,cat:'online'},
+ news:{n:"عاجل جداً",ic:"📺",d:"خبر عاجل عن مشهد غريب والمراسل يكمّل",wt:60,vt:25,st:2,cat:'online'}});
 Object.assign(HOW,{
  gartic:"1- كل واحد بيكتب جملة مضحكة<br>2- اللاعب التالي بيرسمها<br>3- بعده واحد بيوصف الرسمة بدون ما يشوف الجملة الأصلية<br>4- بنعرض السلاسل وبتصوّتوا للأضحك<br>100 نقطة عن كل صوت و+50 للأول",
  pct:"1- بيطلع سؤال عن نسبة (النسب تقديرية)<br>2- كل اللاعبين بيخمّنوا النسبة بنفس الوقت<br>3- بينكشف الجواب وبيترتبوا من الأقرب للأبعد<br>النقاط: 300 للأقرب، 200، 150، 100... و+100 إذا أصبت بالضبط",
@@ -2272,7 +2343,7 @@ window.NXA=async(D,A,P,to)=>{
  if(D.game==='pct'){const r=D.prompt.r,up={state:'results'},PT=[300,200,150,100,80,60,50,40],L2=Object.keys(P).map(p=>({p,g:pctG(A[p])})).filter(x=>x.g!==null).map(x=>({...x,d:Math.abs(x.g-r)})).sort((a,b)=>a.d-b.d);let rk=0;L2.forEach((x,i)=>{if(i&&x.d!==L2[i-1].d)rk=i;x.s=PT[Math.min(rk,PT.length-1)]+(x.d===0?100:0)});Object.keys(P).forEach(p=>{const x=L2.find(y=>y.p===p);up[`players/${p}/score`]=(P[p].score||0)+(x?x.s:0)});await update(R(),up);return 1}};
 
 /* ====== مملكة المعلومات: خرائط واقعية حقيقية + ميكانيكية متكاملة ====== */
-const KM=window.KingdomAtlas.maps,KC=window.KingdomAtlas.banners,PICK_T=20,Q_T=15;
+const KM=window.KingdomAtlas.maps,KC=window.KingdomAtlas.banners,PICK_T=20,Q_T=25;
 const KCATS=[...new Set(KINGDOM_BANK.map(q=>q.category))];
 const kdUI={kIcon:window.KingdomAtlas.icon,kFmt:window.KingdomAtlas.fmt};
 const adj=(T,a,b)=>(T[a]?.[4]||[]).includes(+b)||(T[b]?.[4]||[]).includes(+a);
@@ -2343,10 +2414,10 @@ function kdSc(d,own,cap,db,sb,ab){ab=ab||{};const up={};Object.keys(d.players).f
 async function kdNext(d,t,free){const k=d.kd,ids=Object.keys(d.players),sc=kdSc(d,k.own||{},k.cap||{},k.db||{},k.sb||{},k.ab||{});if(free.length&&(k.expRound||1)<(k.R===3?3:4))return update(R(),{...sc,'kd/expRound':(k.expRound||1)+1,'kd/ph':'Q','kd/po':null,'kd/Q':kdQ('exp','num',ids)});const Rtot=(k.R===3?3:4),tu=[];for(let r=0;r<Rtot;r++)ids.forEach((_,i)=>tu.push(ids[(i+r)%ids.length]));return update(R(),{...sc,'kd/ph':'turn','kd/po':null,'kd/Q':null,'kd/tu':tu,'kd/ti':0,'kd/ord':ids,'kd/t0':t,'kd/msg':null})}
 async function kdAfter(d,t){const k=d.kd,el=k.el||{},tu=k.tu;let ti=k.ti+1;while(ti<tu.length&&el[tu[ti]])ti++;const alive=Object.keys(d.players).filter(p=>!el[p]);return update(R(),ti>=tu.length||alive.length<2?{'kd/ph':'end','kd/t1':t,'kd/msg':null}:{'kd/ph':'turn','kd/ti':ti,'kd/t0':t,'kd/msg':null})}
 async function kdRes(d,t){const k=d.kd,Q=k.Q,a=Q.a||{};if(!(Q.ps.every(p=>a[p])||t-Q.t0>=Q_T*1000))return;
- const B=KINGDOM_BANK[Q.qi],ok=p=>a[p]&&a[p].v===B.correctIndex,own=k.own||{},cp=k.cap||{},tw=k.tw||{},db=k.db||{},sb=k.sb||{},ab=k.ab||{},shd=k.shd||{},P=d.players,nm=p=>P[p]?.name||'؟',dif=p=>a[p]?Math.abs(a[p].v-B.answer):1e18,T=KM[k.map].t;
+ const B=KINGDOM_BANK[Q.qi],ok=p=>a[p]&&a[p].v===B.correctIndex,own=k.own||{},cp=k.cap||{},tw=k.tw||{},db=k.db||{},sb=k.sb||{},ab=k.ab||{},shd=k.shd||{},P=d.players,nm=p=>P[p]?.name||'؟',dif=p=>a[p]?Math.abs(a[p].v-B.answer):1e18,T=KM[k.map].t,rv=tt=>({'kd/rv':{t:tt,qi:Q.qi,ty:Q.ty,ans:B.answer,r:Object.fromEntries(Q.ps.map(p=>[p,a[p]?{v:a[p].v,d:Math.max(0,a[p].t-Q.t0),f:Q.ty==='mcq'?0:dif(p),ok:(Q.ty==='mcq'?ok(p):dif(p)===0)?1:0}:{v:null,d:null,f:null,ok:0}]))}});
  if(Q.pu==='exp'){const r=[...Q.ps].sort((x,y)=>dif(x)-dif(y)||(a[x]?.t||1e18)-(a[y]?.t||1e18)),fr=T.map((_,i)=>i).filter(i=>!own[i]),po=r.slice(0,3).flatMap((id,rank)=>Array((r.length===2?[4,3]:[3,2,1])[rank]).fill(id)).slice(0,fr.length),det=r.map(p=>`${nm(p)}: ${a[p]?a[p].v:'—'}`).join(' · ');
-  return update(R(),{'kd/ph':'pick','kd/seen':Q.seen||[Q.qi],'kd/po':po,'kd/pi':0,'kd/t0':t,'kd/Q':null,'kd/msg':`🎯 الجواب ${B.answer}${B.unit?' '+B.unit:''} (${det}) — الأقرب ${nm(r[0])}`})}
- const tn=T[Q.tg][0],fin=(w,m)=>{let cont=null;const up={'kd/ph':'show','kd/seen':Q.seen||[Q.qi],'kd/solution':String(B.answer)+(B.unit?' '+B.unit:''),'kd/t1':t,'kd/Q':null,'kd/tg':Q.tg,'kd/at':Q.at,'kd/df':Q.df},o2={...own},db2={...db},sb2={...sb},ab2={...ab};
+  return update(R(),{'kd/ph':'pick','kd/seen':Q.seen||[Q.qi],'kd/po':po,...rv(t),'kd/pi':0,'kd/t0':t,'kd/Q':null,'kd/msg':`🎯 الجواب ${B.answer}${B.unit?' '+B.unit:''} (${det}) — الأقرب ${nm(r[0])}`})}
+ const tn=T[Q.tg][0],fin=(w,m)=>{let cont=null;const up={...rv(t),'kd/ph':'show','kd/seen':Q.seen||[Q.qi],'kd/solution':String(B.answer)+(B.unit?' '+B.unit:''),'kd/t1':t,'kd/Q':null,'kd/tg':Q.tg,'kd/at':Q.at,'kd/df':Q.df},o2={...own},db2={...db},sb2={...sb},ab2={...ab};
   if(w===Q.at){if(shd[Q.tg]){up['kd/shd/'+Q.tg]=null;m=`🛡️ الحصن الذهبي امتص هجوم ${nm(Q.at)} على «${tn}» وانكسر الدرع!`}else{if(Q.sw){sb2[Q.at]=(sb[Q.at]||0)+1;up['kd/sb/'+Q.at]=sb2[Q.at];m+=' (+150 سيف ⚔️)'}if(cp[Q.tg]){const n=(tw[Q.tg]??3)-1;up['kd/tw/'+Q.tg]=n;if(n>0){m+=` 🗼 سقط برج، باقي ${n} — الحصار مستمر!`;cont=n}else{up['kd/el/'+Q.df]=1;Object.keys(own).forEach(r=>{if(own[r]===Q.df){o2[r]=Q.at;up['kd/own/'+r]=Q.at}});m+=` 💥 سقطت قلعة ${nm(Q.df)} وطلع من اللعبة!`}}else{o2[Q.tg]=Q.at;up['kd/own/'+Q.tg]=Q.at;if(Q.df)m+=' (+200 🚩)'}}}
   else if(w===Q.df){db2[Q.df]=(db[Q.df]||0)+1;up['kd/db/'+Q.df]=db2[Q.df];m+=' (+100 دفاع)'}
   if(cont!=null){up['kd/ph']='Q';up['kd/Q']=kdQ('atk','mcq',[Q.at,Q.df],{tg:Q.tg,at:Q.at,df:Q.df,sw:0,cont})}
@@ -2355,7 +2426,7 @@ async function kdRes(d,t){const k=d.kd,Q=k.Q,a=Q.a||{};if(!(Q.ps.every(p=>a[p])|
  const C=Q.ps.filter(ok);if(C.length===2)return update(R(),{'kd/Q':kdQ('tie','num',C,{tg:Q.tg,at:Q.at,df:Q.df,sw:Q.sw||0})});if(C[0]===Q.at)return fin(Q.at,`⚔️ ${nm(Q.at)} جاوب صح والمدافع غلط — هجوم ناجح على «${tn}»!`);return fin(C.length?Q.df:null,C.length?`🛡️ ${nm(Q.df)} صمد وفشل الهجوم على «${tn}»`:`😅 الاثنين غلط، «${tn}» بتبقى لصاحبها`)}
 async function kdHost(d){const k=d.kd;if(d.host!==me||kdBusy||!k||!k.ph||k.ph==='lobby'||k.ph==='end')return;kdBusy=1;try{const t=now(),own=k.own||{},free=KM[k.map].t.map((_,i)=>i).filter(i=>!own[i]);
  if(k.ph==='Q')await kdRes(d,t);else if(k.ph==='pick'){if(k.pi>=k.po.length||!free.length)await kdNext(d,t,free);else if(t-k.t0>=PICK_T*1000+300){const av=kdAvail(k,k.po[k.pi]);await update(R(),{['kd/own/'+av[rnd(av.length)]]:k.po[k.pi],'kd/pi':k.pi+1,'kd/t0':t})}}
- else if(k.ph==='turn'){if(t-k.t0>=PICK_T*1000+300)await kdAfter(d,t)}else if(k.ph==='show'&&t-k.t1>=4500)await kdAfter(d,t)}catch(e){console.error(e)}kdBusy=0}
+ else if(k.ph==='turn'){if(t-k.t0>=PICK_T*1000+300)await kdAfter(d,t)}else if(k.ph==='show'&&t-k.t1>=8000)await kdAfter(d,t)}catch(e){console.error(e)}kdBusy=0}
 setInterval(()=>{if(data&&data.type==='kd')kdHost(data)},500);
 
 function kdMode(k) {
@@ -2367,17 +2438,27 @@ function kdMode(k) {
 }
 function kdScoreList(d){
  const {kIcon,kFmt}=kdUI, k=d.kd, own=k.own||{},P=d.players||{};
- return `<ul class="ka-players">${Object.entries(P).sort((a,b)=>(b[1].score||0)-(a[1].score||0)).map(([id,p])=>{
-  const n=Object.values(own).filter(v=>v===id).length;
-  return `<li><i class="ka-dot" style="background:${KC[k.col?.[id]??Object.keys(P).indexOf(id)%KC.length]}"></i>${SK3(p,26)}<span>${NP(p)}${id===me?' <small>(أنت)</small>':''}</span>${k.ph==='lobby'?(id===d.host?`<span class="ka-p-score">${kIcon('castle',15)}</span>`:''):`<small class="ka-p-meta">${k.el?.[id]?'خرج':kFmt(n)+' أرض'}</small><b class="ka-p-score">${kFmt(p.score||0)}</b>`}</li>`;
+ return `<ul class="ka-players">${Object.entries(P).sort((a,b)=>(b[1].score||0)-(a[1].score||0)).map(([id,p],ri)=>{
+  const c=KC[k.col?.[id]??Object.keys(P).indexOf(id)%KC.length],n=Object.values(own).filter(v=>v===id).length;
+  const ans=k.ph==='Q'&&k.Q&&k.Q.ps.includes(id),done=ans&&k.Q.a?.[id],cur=(k.ph==='turn'&&k.tu?.[k.ti]===id)||(k.ph==='pick'&&k.po?.[k.pi]===id);
+   return `<li style="--pc:${c}" class="${done?'ka-done':ans?'ka-think':''} ${cur?'ka-turn':''} ${id===me?'ka-me':''}"><i class="ka-dot" style="background:${c}"></i>${k.ph!=='lobby'?`<em class="ka-rank">${['🥇','🥈','🥉'][ri]||ri+1}</em>`:''}${SK3(p,26)}<span>${NP(p)}${id===me?' <small>(أنت)</small>':''}</span>${k.ph==='lobby'?(id===d.host?`<span class="ka-p-score">${kIcon('castle',15)}</span>`:''):`<small class="ka-p-meta">${k.el?.[id]?'خرج':done?'✅ أجاب':ans?'🤔 يفكّر…':cur?'🎯 دوره':kFmt(n)+' أرض'}</small><b class="ka-p-score">${kFmt(p.score||0)}</b>`}</li>`;
  }).join('')}</ul>`;
+}
+function kdRV(k,P,me){
+ const v=k.rv,col=id=>KC[k.col?.[id]??Object.keys(P).indexOf(id)%KC.length],B=KINGDOM_BANK[v.qi],mc=v.ty==='mcq',rows=Object.entries(v.r||{}).map(([id,x])=>({id,...x})),nm=id=>esc(P[id]?.name||'لاعب');
+ const ans=rows.filter(x=>x.d!=null),fast=ans.length?ans.reduce((m,x)=>x.d<m.d?x:m,ans[0]).id:null;
+ rows.sort((x,y)=>(y.ok-x.ok)||((x.d==null)-(y.d==null))||(mc?0:(x.f-y.f))||(x.d-y.d));
+ const sec=d=>(d/1000).toFixed(2)+' ث',cor=mc?esc(B.options[B.correctIndex]):esc(String(v.ans)+(B.unit?' '+B.unit:''));
+ return `<div class="ka-rv"><div class="ka-rv-h">✅ الجواب الصحيح: <b>${cor}</b></div>${rows.map((x,i)=>{
+  const cls=x.d==null?'none':x.ok?'good':'bad',what=x.d==null?'⏰ ما جاوب':mc?esc(B.options[x.v]??''):esc(String(x.v))+(!x.ok?` <small>(فرق ${x.f})</small>`:'');
+  return `<div class="ka-rv-r ${cls} ${x.id===me?'me':''}" style="animation-delay:${i*.12}s"><span class="ic">${x.d==null?'⏰':x.ok?'✅':'❌'}</span><i class="ka-dot" style="background:${col(x.id)}"></i><span class="who" style="color:${col(x.id)}">${nm(x.id)}${x.id===me?' (أنت)':''}<small>${what}</small></span>${x.id===fast?'<em class="fast">⚡ الأسرع</em>':''}<span class="tm2"><b class="tm">${x.d==null?'—':sec(x.d)}</b><small>${kdUI.kFmt(P[x.id]?.score||0)} نقطة</small></span></div>`}).join('')}</div>`;
 }
 function kdRender(d) {
  const k=d.kd,P=d.players||{},ids=Object.keys(P),root=$('kdBody'),host=d.host===me,m=KM[k.map],mode=kdMode(k),{kIcon,kFmt}=kdUI,atlas=window.KingdomAtlas;
  const name=id=>esc(P[id]?.name||'لاعب'),title=i=>esc(m.t[i]?.[0]||'الإقليم'),q=k.Q,rounds=(k.R===3?3:4),ph=k.ph,tgt=q?.tg??(ph==='show'?k.tg:null);
  let titleText='غرفة المباراة',sub='',panel='',more='';
  const log=(k.log||[]).length?`<details class="ka-log"><summary>سجلّ المعركة</summary>${k.log.map(msg=>`<p>${esc(msg)}</p>`).join('')}</details>`:'';
- const players=kdScoreList(d);
+ const players=kdScoreList(d),rvh=(k.rv&&((ph==='show'&&k.t1===k.rv.t)||(ph==='pick'&&k.pi===0&&k.t0===k.rv.t)))?kdRV(k,P,me):'';
  if(ph==='lobby'){
   sub=`${kIcon('users',17)}${kFmt(ids.length)} / ${kFmt(kdLimit(k.map))} لاعبين`;
   panel=`<div class="ka-online-panel"><div class="ka-lobby-code"><span>كود الدعوة</span><strong>${esc(room)}</strong></div><button onclick="copyInvite()">نسخ رابط الدعوة</button>${host?`<button class="secondary pubsw" onclick="toggleRoomPub()">${PUBH(d.pub)}</button>`:''}</div>`;
@@ -2389,8 +2470,8 @@ function kdRender(d) {
   const item=KINGDOM_BANK[q.qi],myTurn=q.ps.includes(me),answers=q.a||{};
   titleText=q.pu==='exp'?('التوسّع · '+kFmt(k.expRound||1)+' من '+kFmt(rounds)):q.pu==='tie'?'كسر التعادل':'معركة على '+(m.t[q.tg]?.[0]||'إقليم');
   sub=q.pu==='exp'?'صاحب أقرب تخمين يختار أولاً':`${name(q.at)} ${kIcon('sword',15)} ${(q.df?name(q.df):'أرض حرّة')}`;
-  const input=myTurn&&!answers[me]?(q.ty==='mcq'?`<div class="ka-choices">${item.options.map((t,i)=>`<button onclick="kdAns(${i})"><i>${'أبجد'[i]}</i>${esc(t)}</button>`).join('')}</div>`:`<form id="kdNumberForm" onsubmit="event.preventDefault();kdSubmitNumber()"><label for="kdNum">جوابك${item.unit?' ('+esc(item.unit)+')':''}</label><div class="ka-numrow"><input type="text" id="kdNum" dir="ltr" autocomplete="off" inputmode="decimal" maxlength="22" required><button class="ka-action">ثبّت الإجابة</button></div><small id="kdNumError" class="ka-error" aria-live="polite"></small></form>`):`<p class="ka-inner-note">${myTurn?'ثبّتَّ إجابتك. بانتظار بقية اللاعبين.':'تتابع هذه المواجهة من الخريطة.'}</p>`;
-  panel=`<div class="ka-question"><span class="ka-rubric">${kIcon('book',16)}${esc(item.category)} · ${q.ty==='mcq'?'اختيار من متعدد':'تخمين رقمي'}</span><h3>${esc(item.question)}</h3>${input}${q.cont!=null&&k.msg?`<p>${esc(k.msg)}</p>`:''}</div><p class="ka-inner-note">أجاب ${kFmt(Object.keys(answers).length)} من ${kFmt(q.ps.length)} لاعبين</p>`;
+  const input=myTurn&&!answers[me]?(q.ty==='mcq'?`<div class="ka-choices">${item.options.map((t,i)=>`<button onclick="kdAns(${i})"><i>${'أبجد'[i]}</i>${esc(t)}</button>`).join('')}</div>`:`<form id="kdNumberForm" onsubmit="event.preventDefault();kdSubmitNumber()"><label for="kdNum">جوابك${item.unit?' ('+esc(item.unit)+')':''}</label><div class="ka-numrow"><input type="text" id="kdNum" dir="ltr" autocomplete="off" inputmode="decimal" maxlength="22" required><button class="ka-action">ثبّت الإجابة</button></div><small id="kdNumError" class="ka-error" aria-live="polite"></small></form>`):(myTurn&&q.ty==='mcq'?`<div class="ka-choices locked">${item.options.map((t,i)=>`<button disabled class="${answers[me].v===i?'ka-picked':''}"><i>${'أبجد'[i]}</i>${esc(t)}${answers[me].v===i?' <em>✔ إجابتك</em>':''}</button>`).join('')}</div><p class="ka-inner-note ka-wait">⏳ ثبّتَّ إجابتك… بانتظار الباقي</p>`:`<p class="ka-inner-note ka-wait">${myTurn?'⏳ ثبّتَّ إجابتك. بانتظار بقية اللاعبين.':'👀 تتابع هذه المواجهة من الخريطة.'}</p>`);
+  panel=`<div class="ka-question"><span class="ka-rubric">${kIcon('book',16)}${esc(item.category)} · ${q.ty==='mcq'?'اختيار من متعدد':'تخمين رقمي'}</span><h3>${esc(item.question)}</h3>${input}${q.cont!=null&&k.msg?`<p>${esc(k.msg)}</p>`:''}</div><p class="ka-inner-note">أجاب ${kFmt(Object.keys(answers).length)} من ${kFmt(q.ps.length)} لاعبين</p><div class="ka-prog"><i style="width:${Math.round(Object.keys(answers).length/Math.max(1,q.ps.length)*100)}%"></i></div><div class="ka-react">${['😂','🔥','👏','😱','❤️','💀'].map(e=>`<b onclick="react('${e}')">${e}</b>`).join('')}</div>`;
  }else if(ph==='pick'){
   const p=k.po?.[k.pi];
   titleText='توزيع الأراضي';sub=p?`${kIcon('flag',17)}${p===me?'دورك في الاختيار':'دور '+name(p)}`:'اكتمل التوزيع';
@@ -2401,7 +2482,7 @@ function kdRender(d) {
   panel=`<div class="ka-online-panel"><h3>${my?(kdShieldMode?'حصّن أحد أقاليمك':kdSword?'هجوم بالسيف':'اختر هدف الهجوم'):`${name(p)} يختار هدفه`}</h3><p>${my?(kdShieldMode?'يصد الحصن الهجوم الناجح التالي.':kdSword?'تستطيع الآن اختيار أي أرض يملكها خصم.':'اختر أرضاً مجاورة. احتلّ الأرض الحرّة بإجابة صحيحة أو تحدَّ صاحب الأرض. يتيح لك السيف الوصول إلى أرض أبعد.'):'تقدر تتصفّح الخريطة وتراقب حدود الممالك.'}</p>${my?`<div class="ka-duopwr"><button class="${kdSword?'ka-on':''}" aria-pressed="${!!kdSword}" ${(k.sw?.[me]||0)<1?'disabled':''} onclick="kdToggleSword()">${kIcon('sword',15)}سيف (${kFmt(k.sw?.[me]||0)})</button><button class="${kdShieldMode?'ka-on':''}" aria-pressed="${!!kdShieldMode}" ${(k.sh?.[me]||0)<1?'disabled':''} onclick="kdToggleShield()">${kIcon('shield',15)}حصن (${kFmt(k.sh?.[me]||0)})</button></div>${!m.t.some((_,i)=>k.own?.[i]!==me&&m.t[i][4].some(j=>k.own?.[j]===me))?'<button onclick="kdSkip()">تخطّ الدور</button>':''}`:''}</div>`;more=log;
  }else if(ph==='show'){
   titleText='نتيجة المواجهة';sub=kIcon('flag',17)+title(k.tg);
-  panel=`<div class="ka-question ka-result"><span class="ka-rubric">${kIcon('flag',16)}${title(k.tg)}</span><h3>حُسمت المواجهة</h3><p>${esc(k.msg||'')}</p>${k.solution?`<p>الإجابة الصحيحة <strong>${esc(k.solution)}</strong></p>`:''}<p>يبدأ الدور التالي بعد لحظات.</p></div>`;more=log;
+  panel=`<div class="ka-question ka-result"><span class="ka-rubric">${kIcon('flag',16)}${title(k.tg)}</span><h3>حُسمت المواجهة</h3><p>${esc(k.msg||'')}</p>${k.solution?`<p>الإجابة الصحيحة <strong>${esc(k.solution)}</strong></p>`:''}<p>يبدأ الدور التالي بعد لحظات.</p></div><div class="ka-react">${['😂','🔥','👏','😱','❤️','💀'].map(e=>`<b onclick="react('${e}')">${e}</b>`).join('')}</div>`;more=log;
  }else if(ph==='end'){
   titleText='نهاية المواجهة';sub=kIcon('star',17)+'الترتيب النهائي';
   const sorted=Object.values(P).sort((a,b)=>b.score-a.score);
@@ -2409,11 +2490,13 @@ function kdRender(d) {
   const key=room+'|'+k.t1;
   if(localStorage.getItem('jb_kdk')!==key){localStorage.setItem('jb_kdk',key);const s=ldS(),w=sorted[0]&&Object.keys(P).find(p=>P[p]===sorted[0])===me,t=Object.values(k.own||{}).filter(o=>o===me).length*10,base=20+(w?150:0)+t,vp=isVip(s);s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;s.kdt=(s.kdt||0)+t;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'),1500);svS(s);renderProfile()}
  }
+ const myNow=(ph==='Q'&&q&&q.ps.includes(me)&&!(q.a||{})[me])||(ph==='pick'&&k.po?.[k.pi]===me)||(ph==='turn'&&k.tu?.[k.ti]===me);
  const qaKey=q?`${q.t0}|${q.qi}|${q.pu}`:'',sameQ=qaKey&&qaKey===root.dataset.question;
  const field=$('kdNum'),value=sameQ?field?.value:'',hadFocus=sameQ&&field&&document.activeElement===field;
  const boardOpts={id:'online',mapKey:[room,k.match||'',k.map].join('|'),turnKey:[ph,k.pi,k.ti,k.Q?.t0,k.po?.[k.pi],k.tu?.[k.ti],mode,kdSword].join('|'),k,me,players:P,colors:KC,mode,focus:tgt==null?[]:[tgt],sword:!!kdSword,skin:MAPT[EQ().mp]||'',confirm:window.kdAct};
  const timing=['Q','pick','turn'].includes(ph)?'<span class="ka-timing"><span id="kdT"></span></span>':'';
- root.innerHTML=`<div class="ka-shell"><header class="ka-header"><div class="ka-brand"><span class="ka-seal">${kIcon('castle',30)}</span><div><h2>مملكة المعلومات</h2><small>${titleText}</small></div></div>${ph==='lobby'||ph==='end'?`<button class="ka-close" onclick="leave()" title="خروج" aria-label="خروج من الغرفة">${kIcon('close',18)}</button>`:''}</header><div class="ka-stats"><span>${sub}</span>${timing}</div><div class="ka-workspace"><div class="ka-campaign">${atlas.board(boardOpts)}</div><aside class="ka-side">${panel}${players}</aside></div>${more}${atlas.credits()}</div>`;
+ root.innerHTML=`<div class="ka-shell ${myNow?'ka-mine':''} ph-${ph}"><header class="ka-header"><div class="ka-brand"><span class="ka-seal">${kIcon('castle',30)}</span><div><h2>مملكة المعلومات</h2><small>${titleText}</small></div></div>${ph==='lobby'||ph==='end'?`<button class="ka-close" onclick="leave()" title="خروج" aria-label="خروج من الغرفة">${kIcon('close',18)}</button>`:''}</header><div class="ka-stats"><span>${sub}</span>${timing}</div>${rvh}${players}<div class="ka-workspace"><div class="ka-campaign">${atlas.board(boardOpts)}</div><aside class="ka-side">${panel}</aside></div>${more}${atlas.credits()}</div>`;
+ if(qaKey&&!sameQ){try{navigator.vibrate&&navigator.vibrate(myNow?[60,40,60]:30)}catch(e){}setTimeout(()=>{const el=root.querySelector('.ka-question');if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})},120)}
  root.dataset.question=qaKey;
  if(sameQ&&value&&$('kdNum'))$('kdNum').value=value;
  if(hadFocus&&$('kdNum'))$('kdNum').focus({preventScroll:true});
@@ -2532,7 +2615,7 @@ ENDINGS.push(...[["الجوكر","موظف مهرّج فقير ومريض نفس
 SITUATIONS.push("وقفت الكهربا وإنت بنص حمّام الشامبو","ركبت تكسي ونسيت إنك ما معك محفظة","طلعت من الامتحان وانتبهت إنك كتبت اسمك غلط","فتحت الكاميرا الأمامية بالغلط قدام المدير بالاجتماع","أمك لقت سجائرك اللي بتنكرها","شفت حبيبك السابق وإنت لابس بيجامتك بالسوبرماركت","وقعت بالمول وكل الناس بتصور","حاولت تعمل دايت وفتحت الثلاجة 5 مرات بساعة","كلمتك ماما وإنت بنص لعبة حاسمة","وصلتك فاتورة الكهربا بعد أول شهر شتا","نمت بالمحاضرة وصحيت على صوتك وإنت بتشخر","فتح الأستاذ حسابك وشاف تغريداتك","نسيت اسم صاحبك وهو واقف قدامك","ضحك عليك أخوك الصغير بحفلة العيلة","اشتريت أغلى سماعات وانكسرت بأول يوم","عملت ريبلاي على رسالة وإنت مش متأكد مين بعتها","انتبهت إنك لابس جزمتين مختلفتين بالدوام","وصلتك رسالة «شو ما رديت؟» بعد دقيقة","طلب منك حدا تساعده بالنقل وإنت لسه نايم","عملوا لك حفلة مفاجأة وإنت لابس بشكل فظيع");
 PITCHES.push(['p','ثلاجة بتغني لما تفتحها'],['p','كمبيوتر بيرفض يشتغل إلا بالتصفيق'],['p','نظارة بتخليك تشوف الماضي بس'],['p','معجون أسنان بطعم الفلافل'],['p','باب بيعمل ضجة كأنو صراخ'],['p','جاكيت بيسخن بس بالصيف'],['p','تلفزيون بيشتغل على قناة واحدة بس'],['p','مظلة بتمطر على راسك'],['p','صابونة بتنظف كل شي إلا الإيدين'],['p','كاميرا بتصور الناس غير اللي بتحبهم'],['e','عذر لأبوك ليش ما رجعت السيارة بنزين'],['e','عذر لزميلك ليش أكلت غداه من الثلاجة'],['e','عذر للحبيب ليش حطيت صورته ستوري مع أصحابك بس'],['e','عذر لصاحب الشقة ليش ما دفعت الإيجار'],['e','عذر للمعلمة ليش الكتاب ضاع للمرة الخامسة'],['e','عذر لجارك ليش الصوت عالي الساعة 3 الفجر'],['e','عذر لأمك ليش الغسالة اشتغلت بالأبيض مع الأحمر'],['e','عذر للشرطي ليش ما معك رخصة'],['e','عذر لمديرك ليش الإيميل راح لكل الشركة'],['e','عذر لأخوك ليش لبست جاكيته وخربتو']);
 SECRETS.push("أسوأ تجربة أكل جربتها؟","أول شي بتعمله لما تصحى؟","موقف خفت فيه كتير وما حكيت لحدا؟","أغرب هدية استلمتها؟","كذبة قلتها بمقابلة شغل؟","أكتر شي بتندم إنك اشتريته؟","شو الشي اللي بتخبيه بجيبك دايماً؟","أغرب شخص تعرفت عليه؟","أكتر لحظة حسيت فيها بالفخر؟","شو العادة الغريبة اللي عندك؟","أسوأ موعد روحت عليه؟","أكتر أغنية بتغنيها بالحمام؟","شي مسروق وما رجعته؟","أغرب سبب ضحكت عليه بالجنازة؟","شو الشي اللي أنت متأكد إنك أحسن فيه من الكل؟","أكتر شي بتتمنى تغيره بحالك؟","شو المهنة اللي كان نفسك فيها وإنت صغير؟","أغبى سؤال سألته لمعلم؟","أكتر شي بتخاف منه بالليل؟","أطرف لقب ناديوك فيه؟");
-CH.push(...[["حيوانات","أسد فيل زرافة قرد ذئب دب نمر حصان جمل بقرة خروف حمار أرنب ثعلب كلب"],["مهن","طبيب مهندس معلم محامي طيار شرطي طباخ حلاق ممرض سائق نجار فلاح صحفي رسام مبرمج"],["دول","الأردن مصر سوريا لبنان فلسطين العراق السعودية الإمارات قطر عُمان المغرب تونس الجزائر اليمن السودان"],["مدن","عمّان دمشق بيروت القاهرة بغداد الرياض دبي الدوحة تونس الرباط القدس حلب جدة مكة"],["فواكه","تفاح موز برتقال عنب فراولة بطيخ مشمش خوخ كرز رمان تين مانجو أناناس ليمون كيوي"],["خضار","بندورة خيار بطاطا بصل ثوم جزر باذنجان كوسا فلفل زهرة ملفوف خس سبانخ بامية فاصوليا"],["ألوان","أحمر أزرق أخضر أصفر أسود أبيض برتقالي بنفسجي وردي بني رمادي ذهبي فضي سماوي زهري"],["مشروبات","شاي قهوة عصير ماء حليب ليموناضة كولا نسكافيه سحلب جلاب شوكولاتة عرقسوس تمر_هندي"],["أدوات_مطبخ","ملعقة شوكة سكين صحن كأس طنجرة مقلاة غلاية خلاط فرن ثلاجة مصفاة مبشرة"],["ملابس","قميص بنطلون فستان جاكيت حذاء جزمة قبعة وشاح كفوف جوارب بيجامة عباية كوفية بدلة"],["وسائل_نقل","سيارة باص طيارة قطار دراجة سفينة تكسي مترو شاحنة موتور سكوتر قارب تلفريك"],["أجهزة","موبايل لابتوب تلفزيون راديو ساعة طابعة كاميرا سماعات شاحن ماوس كيبورد راوتر"],["غرف_البيت","صالون مطبخ حمام غرفة_نوم شرفة سطح مدخل قبو مكتب ممر مخزن"],["أعياد","رمضان العيد الأضحى الميلاد رأس_السنة الفطر عيد_الأم المولد النوروز عيد_الاستقلال"],["أنبياء_وشخصيات","سيف_الله عنترة صلاح_الدين الزير هارون_الرشيد ابن_سينا الخوارزمي ابن_بطوطة"],["كرتون","سبونج_بوب توم_وجيري ميكي بوكيمون دورا ناروتو سنان تان_تان باباي شروق_الشمس"],["ألعاب","شطرنج طاولة ورق بلياردو ليغو بلايستيشن مونوبولي دومينو سلم_وثعبان بوكر"],["أماكن","مستشفى مدرسة جامعة مطعم مول سوق مطار ملعب مسجد كنيسة حديقة متحف سينما"],["كواكب","الأرض المريخ المشتري زحل عطارد الزهرة أورانوس نبتون القمر الشمس"],["رياضات_مائية","سباحة غطس تجديف شراع تزلج_مائي كاياك سيرف كرة_ماء"]].map(([n,w])=>({n:n.replace(/_/g,' '),w:w.split(' ')})));
+
 PCT.push(["كم بالمئة من الناس بيخافوا من الصراصير؟",55],["كم بالمئة من الناس بيعملوا ستوري كل يوم؟",35],["كم بالمئة من الناس بيصحوا قبل الفجر؟",15],["كم بالمئة من الناس بيحبوا الشتا أكتر من الصيف؟",48],["كم بالمئة من الناس بيدفعوا بالكاش بدل البطاقة؟",60],["كم بالمئة من الناس بيشربوا شاي أكتر من قهوة؟",52],["كم بالمئة من الناس ما بيقدروا يفوتوا يوم بدون موبايل؟",85],["كم بالمئة من الناس بيكتبوا ملاحظات بموبايلهم؟",70],["كم بالمئة من الناس بيروحوا للنادي فعلاً بعد الاشتراك؟",25],["كم بالمئة من الناس بيرجعوا ليشوفوا رسائل قديمة؟",65],["كم بالمئة من الناس بيحبوا القطط؟",45],["كم بالمئة من الناس بيطبخوا بالبيت كل يوم؟",58],["كم بالمئة من الناس بيعتبروا حالهم متأخرين دايماً؟",40],["كم بالمئة من الناس بيقرؤوا كتاب كامل بالسنة؟",30],["كم بالمئة من الناس بيحبوا يسافروا لحالهم؟",33],["كم بالمئة من الناس بيشتروا أغراض أونلاين شهرياً؟",72],["كم بالمئة من الناس بيصلحوا أغراضهم بدل ما يرموها؟",42],["كم بالمئة من الناس بيشاركوا موقعهم مع أصحابهم؟",50],["كم بالمئة من الناس بيحبوا يأكلوا بالمطعم أكتر من البيت؟",44],["كم بالمئة من الناس بيعاودوا مشاهدة نفس المسلسل أكتر من مرة؟",62]);
 SCN.push("🐘🛵🍉","🦁📚🎂","🚀🥒🎻","🐸👑🌧️","🦖☕📱","🧞🚗🍦","👨‍🍳🌋🐪","🐒💼✈️","🎅🏖️🥙","🐙🎮🏠","🦄🚕🍔","🐓🏰🎤","🐻🛹🍕","🧛🌞🥤","🐧📞🚿","👽🛒🐑","🐍🎷🏫","🦇🍉⚽","🐝🏢🚀","🤡🔥🪑");
 
@@ -2701,11 +2784,11 @@ homeG();renderProfile();avEd();chipR();if(!($('playerName').value||'').trim())se
 
 
 /* ====== 💰 رهينة المليون — لعبة رئيسية (خزينة مشتركة + جاسوس مخرّب) ====== */
-const MH_RD=10,MH_STEP=100000,MH_Q=25,MH_REV=9,MH_V=25,MH_VR=8,MH_S=20,MH_ROLE=20,MH_MAX=8,MH_SPY_B=40000,MH_CATCH_B=50000;
+const MH_RD=10,MH_STEP=100000,MH_Q=25,MH_REV=15,MH_V=25,MH_VR=8,MH_S=20,MH_ROLE=20,MH_MAX=8,MH_SPY_B=40000,MH_CATCH_B=50000;
 let mhKey='',mhBusy=0,mhUsed=[],mhPeek=0,mhPK='';
 const mhFmt=n=>Number(n||0).toLocaleString('en-US');
 const MH_LL={fifty:['✂️','50:50'],aud:['📊','الجمهور'],swap:['🔄','تبديل'],time:['⏱️','+15 ث']};
-const MH_HOW='🕵️ بينكم <b>جاسوس سري</b> (أو أكثر) يخرّب الإجابات من جوّا.<br>💰 <b>10 جولات</b>، كل جواب جماعي صحيح = <b>+100,000</b> لحد ما توصلوا المليون.<br>🗳️ كل واحد يختار جوابه سراً، وقرار الفريق = <b>الأكثر تصويتاً</b> (التعادل = خطأ).<br>🆘 <b>وسائل المساعدة</b> (50:50 · الجمهور · تبديل السؤال · +15 ث) بتشتغل لما <b>نص الفريق</b> يطلبها، وبتشوفوا مين طلب أي وسيلة.<br>👁️ بعد كل سؤال بتنكشف إجابات الجميع — دليلكم لكشف الجاسوس!<br>🚪 <b>بعد الجولة 5 والجولة 10</b>: تصويت على الجاسوس (أو تخطّي).<br>🤝 وبالنهاية: <b>تقاسم أو سرقة؟</b>';
+const MH_HOW='🕵️ بينكم <b>جاسوس سري</b> (أو أكثر) يخرّب الإجابات من جوّا.<br>💰 <b>10 جولات</b>، كل جواب جماعي صحيح = <b>+100,000</b> لحد ما توصلوا المليون.<br>🗳️ كل واحد يختار جوابه سراً، وقرار الفريق = <b>الأكثر تصويتاً</b> (التعادل = خطأ). أول ما <b>الكل يجاوب</b> بتنكشف الإجابة الصحيحة ونتيجة التصويت فوراً.<br>🆘 <b>وسائل المساعدة</b> (50:50 · الجمهور · تبديل السؤال · +15 ث) بتشتغل لما <b>نص الفريق</b> يطلبها، وبتشوفوا مين طلب أي وسيلة.<br>👁️ بعد كل سؤال بتنكشف إجابات الجميع — دليلكم لكشف الجاسوس!<br>🚪 <b>بعد الجولة 5 والجولة 10</b>: تصويت على الجاسوس (أو تخطّي).<br>🤝 وبالنهاية: <b>تقاسم أو سرقة؟</b>';
 const mhDiff=r=>r<=3?'سهل':r<=7?'متوسط':'صعب';
 const mhAct=d=>Object.keys(d.players||{}).filter(p=>!((d.mh||{}).el||{})[p]);
 function mhPickQ(rd,cat){const df=mhDiff(rd),all=KDB.map((q,i)=>i).filter(i=>KDB[i].type==='mcq'&&KDB[i].difficulty===df);let L=all.filter(i=>cat==='all'||KDB[i].category===cat);if(!L.length)L=all;let F=L.filter(i=>!mhUsed.includes(i));if(!F.length){mhUsed=mhUsed.filter(i=>!L.includes(i));F=L}const i=F[rnd(F.length)];mhUsed.push(i);return i}
@@ -2721,6 +2804,7 @@ window.mhGo=async()=>{const d=data,ids=Object.keys(d.players);if(ids.length<3)re
  const sp=Math.max(1,Math.floor(ids.length/3)),sh=ids.slice().sort(()=>Math.random()-.5),rl={};sh.forEach((p,i)=>rl[p]=i<sp?'S':'C');
  mhUsed=[];mhPeek=0;const up={};ids.forEach(p=>up[`players/${p}/score`]=0);
  up.mh={ph:'role',cat:d.mh.cat||'all',rd:1,tr:0,rl,t0:now(),ns:sp,fl:0};await update(R(),up)};
+window.mhSkip=()=>{if(data?.host===me&&data.mh?.ph==='rev')update(R(),{'mh/t0':0})};
 window.mhTogglePeek=()=>{mhPeek=mhPeek?0:1;mhKey='';if(data?.mh)mhRender(data)};
 window.mhReady=()=>{const m=data?.mh;if(!m||m.ph!=='role'||!mhAct(data).includes(me))return;mhPeek=0;fx('tap',[20]);set(R('mh/ok/'+me),1)};
 window.mhAns=i=>{const m=data?.mh;if(!m||m.ph!=='Q'||!mhAct(data).includes(me)||((m.Q||{}).a||{})[me])return;fx('send',[20]);set(R('mh/Q/a/'+me),{v:i,t:now()})};
@@ -2787,11 +2871,12 @@ function mhRender(d){const m=d.mh,P=d.players||{},ids=Object.keys(P),host=d.host
   const asks=Object.entries(MH_LL).map(([k,[ic,n]])=>{const l=(m.ll||{})[k]||{},rq=Object.keys(l.r||{}).filter(p=>act.includes(p));if(l.u||!rq.length)return '';return `<div class="mh-ask">🙋 ${rq.map(pn).join('، ')} طلب ${ic} «${n}» (${rq.length}/${need}) ${rq.includes(me)?'— بانتظار موافقة نص الفريق':alive?`<a onclick="mhLL('${k}')">انضم له ✋</a>`:''}</div>`}).join('');
   h=hdr+`<div class="tnum" id="mhT"></div><div class="box"><span class="t">${esc(q.category)} · ${esc(q.difficulty)} · ${mhFmt(MH_STEP)} 💰</span>${esc(q.question)}</div>`
    +(spy&&alive?`<div class="mh-spy">🕵️ <b>سرّ الجواسيس:</b> الإجابة الصحيحة هي «${esc(q.options[q.correctIndex])}» — اختار خطأ مقنع ولا تفضح نفسك!</div>`:'')
-   +opts+(alive?(mine?'<p class="msg">تم تثبيت إجابتك 🔒 بانتظار الباقي...</p>':''):'<p class="note">🚪 تم إقصاؤك — بتتفرج</p>')
+   +opts+(alive?`<p class="msg">${mine?'تم تثبيت إجابتك 🔒 ':'اختار إجابتك 👆 '}— أجاب ${act.filter(p=>a[p]).length}/${act.length}${mine?' · بانتظار الباقي...':''}</p>`:'<p class="note">🚪 تم إقصاؤك — بتتفرج</p>')
    +`<div class="mh-lls">${lls}</div>${asks}`+chips(act,p=>a[p]?' ✅':' ⏳')}
  else if(m.ph==='rev'&&m.Q){const q=KDB[m.Q.qi],a=m.Q.a||{},r=m.res||{};
-  const picks=act.map(p=>{const x=a[p];return `<div class="mh-pick"><span>${SK3(P[p],26)} ${NP(P[p])}</span><span>${x?`${esc(q.options[x.v])} ${x.v===q.correctIndex?'✅':'❌'}`:'⏳ لم يجب'}</span></div>`}).join('');
-  h=hdr+`<h3 style="color:${r.ok?'#10b981':'#f87171'}">${r.ok?'✅ جواب الفريق صحيح! +'+mhFmt(MH_STEP):'❌ جواب الفريق خاطئ — الخزينة ما زادت'}</h3><div class="tnum" id="mhT"></div><div class="box"><span class="t">${esc(q.question)}</span>✔️ الصحيح: <b>${esc(q.options[q.correctIndex])}</b><br>🗳️ قرار الفريق: <b>${r.team>=0?esc(q.options[r.team]):'تعادل 🤝 (ما في قرار)'}</b></div><h3>🧐 مين اختار شو؟</h3>${picks}<p class="note">راقبوا الإجابات… الجاسوس ممكن يكون بينكم!</p>`}
+  const cn={};act.forEach(p=>{const x=a[p];if(x&&x.v!=null)(cn[x.v]=cn[x.v]||[]).push(p)});const nv=act.filter(p=>a[p]).length||1,nA=act.filter(p=>!a[p]);
+   const picks=q.options.map((t,i)=>{const vs=cn[i]||[],pc=Math.round(vs.length/nv*100);return `<div class="mh-rv${i===q.correctIndex?' c':''}${r.team===i?' t':''}"><span class="mh-rvb" style="width:${pc}%"></span><div class="mh-rvh"><span>${'أبجد'[i]}. ${esc(t)}${i===q.correctIndex?' ✅':''}</span><b>${vs.length} 🗳️</b></div><small>${vs.map(pn).join('، ')||'—'}${r.team===i?' · 👈 قرار الفريق':''}</small></div>`}).join('')+(nA.length?`<p class="note">⏳ لم يجب: ${nA.map(pn).join('، ')}</p>`:'');
+  h=hdr+`<h3 style="color:${r.ok?'#10b981':'#f87171'}">${r.ok?'✅ جواب الفريق صحيح! +'+mhFmt(MH_STEP):'❌ جواب الفريق خاطئ — الخزينة ما زادت'}</h3><div class="tnum" id="mhT"></div><div class="box"><span class="t">${esc(q.question)}</span>✔️ الصحيح: <b>${esc(q.options[q.correctIndex])}</b><br>🗳️ قرار الفريق: <b>${r.team>=0?esc(q.options[r.team]):'تعادل 🤝 (ما في قرار)'}</b></div><h3>🧐 مين اختار شو؟</h3>${picks}<p class="note">راقبوا الإجابات… الجاسوس ممكن يكون بينكم!</p>${host?'<button class="secondary" onclick="mhSkip()">التالي ⏭️</button>':''}`}
  else if(m.ph==='vote'){const vt=m.vt||{};
   h=hdr+`<h3>🗳️ التصويت على الجاسوس</h3><div class="tnum" id="mhT"></div><p class="note">مين تشك فيه؟ لازم أصوات أكثر من «التخطّي» عشان ينطرد (وبالتعادل ما حدا يطلع)</p>`
    +(alive?act.filter(p=>p!==me).map(p=>`<div class="vote${vt[me]===p?' sel':''}" onclick="mhVote('${p}')">${SK3(P[p],34)} ${NP(P[p])}</div>`).join('')+`<div class="vote${vt[me]==='skip'?' sel':''}" onclick="mhVote('skip')">⏭️ تخطّي — ما في جاسوس واضح</div>`:'<p class="note">🚪 تم إقصاؤك — بتتفرج</p>')+chips(act,p=>vt[p]?' ✅':' ⏳')}
