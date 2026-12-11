@@ -816,12 +816,68 @@ jb-i{display:block}
 @media (prefers-reduced-motion:reduce){.avk::after,.au *,.fm *,.npl::after,.npw,.tcd,.tci::after,.shc,.shc .stg::after{animation:none!important}}
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="jb-v6">/* ===== v6: هوية جمعة بوكس — نظام تصميم موحّد ===== */
+:root{--p:#f5b942;--p2:#e0a02c;--ink:#eef2ff;--muted:#93a0c0;--bg:#0a0f1e;--card:#131a2e;--card2:#0d1426;--line:#243052;--ok:#22c55e;--bad:#ef4444;--info:#38bdf8;--r:16px;--fs:16px}
+body,button,input,textarea,select{font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+body{color:var(--ink);font-size:var(--fs);-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:0;line-height:1.25}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+button{min-height:44px;touch-action:manipulation;transition:transform .12s,filter .15s,box-shadow .15s}
+button:active{transform:translateY(2px) scale(.99)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+@media (hover:hover){button:not([disabled]):hover{filter:brightness(1.08)}}
+.card{border-radius:20px}
+/* الشعار */
+#hero{text-align:center;padding:14px 0 4px}
+#hero h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:2.1rem;font-weight:800}
+#hero h1 .cube3{display:none}
+#hero h1 b{background:linear-gradient(180deg,#fff7d6,#f5b942 60%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7c2d12)}
+.jblogo{width:52px;height:52px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));animation:lgb 4s ease-in-out infinite}
+@keyframes lgb{50%{transform:translateY(-3px) rotate(-4deg)}}
+#hero .subtitle{color:var(--muted);font-size:.86rem;margin-top:4px}
+/* لوحة اللاعب */
+.dsh{display:grid;gap:12px;margin:12px 0 6px}
+.dsh-me{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1b2650,#111933);border:1px solid #2c3b6b;border-radius:20px;padding:12px 14px}
+.dsh-lv{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 60%,#b45309);color:#2a1503;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 6px 14px rgba(245,158,11,.3)}
+.dsh-lv b{font-size:1.4rem;line-height:1}.dsh-lv small{font-size:.6rem;font-weight:700}
+.dsh-x{flex:1;min-width:0}.dsh-hi{font-weight:800;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsh-bar,.chb{display:block;height:8px;border-radius:8px;background:#0a1022;overflow:hidden;box-shadow:inset 0 1px 2px #000a}
+.dsh-bar b,.chb b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f59e0b,#fde047);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.dsh-x small{color:var(--muted);font-size:.7rem}
+.dsh-pills{display:flex;flex-direction:column;gap:6px}.dsh-pills span{background:#0a1022;border:1px solid #2c3b6b;border-radius:12px;padding:4px 10px;font-weight:800;font-size:.82rem;white-space:nowrap}
+.dsh-qp{display:grid;grid-template-columns:2fr 1fr;gap:10px}.dsh-qp button{margin:0}
+.dsh-go{font-size:1.1rem;font-weight:800;background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#d97706)!important;color:#2a1503!important;box-shadow:0 5px 0 #92400e,0 10px 20px rgba(245,158,11,.25)}
+.dsh-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.dsh-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:4px 0 8px;font-size:1rem}.dsh-card h3 small{color:var(--muted);font-size:.68rem;font-weight:600}
+.chl{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.chl li{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.chl .cht{font-size:.84rem;font-weight:600}.chl .chr{font-size:.72rem;font-weight:800;color:#fde68a}.chl .chb{grid-column:1/-1;height:6px}.chl small{grid-column:1/-1;color:var(--muted);font-size:.66rem}
+.chl li.dn{border-color:#166534;background:#0b2016}.chl li.dn .chr{color:#4ade80}.chl li.dn .chb b{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.rec{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rec li{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:8px 10px}
+.rec .ri{font-size:1.4rem}.rec .rn{flex:1;font-weight:700;font-size:.86rem}.rec .rn small{display:block;color:var(--muted);font-weight:500;font-size:.66rem}.rec .rs{font-size:.78rem;font-weight:800;color:#fde68a}
+.empty{text-align:center;padding:14px 8px;color:var(--muted)}.empty span{font-size:2rem;display:block}.empty p{margin:6px 0 0;font-size:.82rem}
+/* تصنيفات الألعاب */
+.jbcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.jbcats button{flex:none;width:auto;margin:0;padding:8px 14px;border-radius:999px;font-size:.82rem;background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.jbcats button.on{background:var(--p);color:#2a1503;border-color:var(--p)}
+.gcard{transition:transform .18s,box-shadow .18s}
+@media (hover:hover){.gcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.4)}}
+/* شرح الإجابة */
+.qx{margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);color:#dbeafe;font-size:.85rem;line-height:1.6;text-align:right}
+/* حالات عامة */
+#toast{border-radius:14px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.jbft{display:grid;gap:2px;text-align:center;color:var(--muted);font-size:.72rem;padding:22px 0 8px;margin-top:14px;border-top:1px solid var(--line)}.jbft b{color:var(--p);font-size:.9rem}
+@media (min-width:760px){.dsh{grid-template-columns:1fr 1fr}.dsh-me,.dsh-qp{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.jblogo,.dsh-bar b,.chb b,.gcard{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <button id="exitBtn" onclick="exitRoom()">🚪 خروج</button>
 <div class="container">
   <button id="muteBtn" onclick="toggleMute()">🔊</button><canvas id="cv"></canvas><div id="toast"></div>
-  <div id="hero"><h1><span class="cube3"><u>⚀</u><u>⚅</u><u>⚂</u><u>⚃</u><u>⚄</u><u>⚁</u></span> <b>جمعة بوكس</b></h1>
+  <div id="hero"><h1><svg class="jblogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs><path d="M8 24L32 12L56 24L32 36Z" fill="url(#lg1)"/><path d="M8 24V46L32 58V36Z" fill="url(#lg2)"/><path d="M56 24V46L32 58V36Z" fill="#5b21b6"/><circle cx="32" cy="24" r="3" fill="#7c2d12"/><circle cx="22" cy="20" r="2.4" fill="#7c2d12"/><circle cx="42" cy="28" r="2.4" fill="#7c2d12"/><circle cx="17" cy="38" r="2.6" fill="#fde68a"/><circle cx="24" cy="46" r="2.6" fill="#fde68a"/><circle cx="46" cy="36" r="2.6" fill="#c4b5fd"/><circle cx="40" cy="46" r="2.6" fill="#c4b5fd"/><path d="M20 10Q32 2 44 10" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="cube3"><u>⚀</u><u>⚅</u><u>⚂</u><u>⚃</u><u>⚄</u><u>⚁</u></span> <b>جمعة بوكس</b></h1>
   <p class="subtitle" id="sub">ألعاب أونلاين 🌐 وألعاب لمّة الغرفة 🏠 — من 3 لـ 8 لاعبين، بدون تحميل!</p></div>
 
   <div id="screen-home">
@@ -1316,7 +1372,7 @@ function panel(){
  const s=state,t=maps[s.map].t,q=s.question;
  if(s.phase==='pick')return `<div class="ka-objective"><div class="ka-roundicon">${icon('route',23)}</div><div><h3>وسّع حدود مملكتك</h3><p>اختر أرضاً مخطّطة بجوار قلعتك أو أراضيك. كل جواب صحيح يضمّها لمملكتك ويمنحك ٢٠٠ نقطة.</p></div></div>`;
  if(s.phase==='end')return `<div class="ka-question"><span class="ka-rubric">${icon('flag',16)}حصيلة التدريب</span><h3 tabindex="-1" data-phase-focus>ضممت ${fmt(s.wins)} من ${fmt(maxRounds)} أقاليم</h3><p>مجموع نقاطك ${fmt(s.wins*200)}. تظل قلعتك ظاهرة على الخريطة.</p><button class="ka-action" data-train="again">${icon('route',17)}تدريب جديد</button></div>`;
- if(s.phase==='answer')return `<div class="ka-question ka-result ${s.result?'win':''}"><span class="ka-rubric">${icon(s.result?'flag':'book',16)}${safe(t[s.target][0])}</span><h3 tabindex="-1" data-phase-focus>${s.result?'رفعت رايتك على الإقليم!':'بقي الإقليم حراً'}</h3><p>الإجابة الصحيحة <strong>${safe(q.type==='numeric'?fmt(q.answer)+' '+(q.unit||''):q.answer)}</strong></p><button class="ka-action" data-train="next">${s.round===maxRounds?'اعرض النتيجة':'الدور التالي'}${icon('arrow',16)}</button></div>`;
+ if(s.phase==='answer')return `<div class="ka-question ka-result ${s.result?'win':''}"><span class="ka-rubric">${icon(s.result?'flag':'book',16)}${safe(t[s.target][0])}</span><h3 tabindex="-1" data-phase-focus>${s.result?'رفعت رايتك على الإقليم!':'بقي الإقليم حراً'}</h3><p>الإجابة الصحيحة <strong>${safe(q.type==='numeric'?fmt(q.answer)+' '+(q.unit||''):q.answer)}</strong></p>${q.ex?`<p class="qx">💡 ${safe(q.ex)}</p>`:''}<button class="ka-action" data-train="next">${s.round===maxRounds?'اعرض النتيجة':'الدور التالي'}${icon('arrow',16)}</button></div>`;
  const choices=q.type==='mcq'?`<div class="ka-choices">${q.options.map((x,i)=>`<button data-answer="${i}"><i>${'أبجد'[i]}</i>${safe(x)}</button>`).join('')}</div>`:`<form id="ka-number"><label for="ka-guess">جوابك${q.unit?' ('+safe(q.unit)+')':''}</label><div class="ka-numrow"><input id="ka-guess" dir="ltr" type="text" inputmode="decimal" autocomplete="off" maxlength="22" required><button class="ka-action">ثبّت الإجابة</button></div><small class="ka-error" aria-live="polite"></small></form>`;
  return `<div class="ka-question"><span class="ka-rubric">${icon('book',16)}${safe(q.category)} · ${q.type==='mcq'?'اختيار من متعدد':'جواب رقمي دقيق'}</span><h3 tabindex="-1" data-phase-focus>${safe(q.question)}</h3>${choices}</div>`;
 }
@@ -1599,7 +1655,7 @@ const now=()=>Date.now()+offset;
 const SK='jb_stats2',blank=()=>({rounds:0,finals:0,wins:0,solved:0,fast:0,survived:0,caught:0,maxVotes:0,best:0,g:{},ach:{},own:[],eq:{},lk:''});
 const arrOf=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.values(v):[];
 function ldS(){try{const x=JSON.parse(localStorage.getItem(SK)||'{}');return{...blank(),...x,g:x.g||{},ach:x.ach||{},own:arrOf(x.own),eq:x.eq||{}}}catch(e){return blank()}}
-function svS(s){try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}try{window.__cs&&window.__cs(s)}catch(e){}}
+function svS(s){try{GAMI(s)}catch(e){console.warn('gami',e)}try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}try{window.__cs&&window.__cs(s)}catch(e){}}
 const isVip=s=>!!(s&&s.vip&&s.vip>now());
 const coinsOf=s=>(s.rounds||0)*10+(s.wins||0)*100+(s.solved||0)*30+(s.kdw||0)*150+(s.kdn||0)*20+(s.kdt||0)+(s.bonus||0)-(s.spent||0);
 window.tab=t=>{$('pJoin').classList.toggle('hidden',t!=='join');$('pPub').classList.toggle('hidden',t!=='pub');$('tJoin').classList.toggle('on',t==='join');$('tPub').classList.toggle('on',t==='pub')};
@@ -1680,15 +1736,23 @@ ON=['تيشيرت أحمر','تيشيرت أزرق','تيشيرت أخضر','ت�
 EN=['واثق','ابتسامة عريضة','غمزة','نظرة حادة','عيون زمردية','عيون عسلية','عيون زرقاء','عيون أسطورية'],
 NM=[SN,HN,CN,BN,ACN,ON,EN];
 let avN=0;const mix=(h,t,a)=>{const n=x=>parseInt(h.slice(x,x+2),16),m=x=>Math.round(n(x)+(t-n(x))*a).toString(16).padStart(2,'0');return '#'+m(1)+m(3)+m(5)};
-function av(a,s=48,xx){a=a||[1,1,0,0,0];
+const AVC=new Map();
+const mixc=(a,b,t)=>{const p=(h,x)=>parseInt(h.slice(x,x+2),16),m=x=>Math.round(p(a,x)+(p(b,x)-p(a,x))*t).toString(16).padStart(2,'0');return '#'+m(1)+m(3)+m(5)};
+function av(a,s=48,xx){a=a||[1,1,0,0,0];const k=a.join(',')+'|'+((xx&&xx.hs)||'')+'|'+((xx&&xx.ax)||'');let url=AVC.get(k);
+ if(!url){url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(avSVG(a,xx));if(AVC.size>500)AVC.clear();AVC.set(k,url)}
+ return `<img class="jav" src="${url}" width="${s}" height="${s}" alt="" draggable="false" style="width:${s}px;height:${s}px;max-height:none;max-width:none;display:inline-block;vertical-align:middle;flex:none;background:none;border:0;border-radius:0;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))">`}
+function avSVG(a,xx){
  const sk=Math.abs(a[0]|0)%7,hr=Math.abs(a[1]|0)%20,hc=Math.abs(a[2]|0)%12,bd=Math.abs(a[3]|0)%12,ac=Math.abs(a[4]|0)%20,o=Math.abs(a[5]??((sk+hr+hc)%6))%16,ex=Math.abs(a[6]|0)%8,
- S=SKN[sk],H=HC[hc],T=SH[o<6?o:(sk+hc)%6],u='a'+(++avN),SL=mix(S,255,.48),SM=mix(S,255,.18),SD=mix(S,0,.3),SX=mix(S,0,.58),HL=mix(H,255,.55),HD=mix(H,0,.55),
- LP=sk>3?'#7c3036':'#c85a62',EY=['#3b2a1c','#2b6a4f','#2f5d8a','#4b5563','#10b981','#d97706','#38bdf8','#a855f7'][ex>3?ex:((sk+hc)%4)],
- FACE=['M23 46Q23 20 50 19Q77 20 77 46Q77 62 66 72Q58 81 50 81Q42 81 34 72Q23 62 23 46Z','M22 48Q22 20 50 19Q78 20 78 48Q78 68 64 77Q56 83 50 83Q44 83 36 77Q22 68 22 48Z','M24 44Q24 20 50 19Q76 20 76 44L75 60Q72 74 62 79Q55 82 50 82Q45 82 38 79Q28 74 25 60Z'][(hr+sk)%3],
- F=`fill="url(#${u}h)"`,P=(d,x='')=>`<path d="${d}" ${F} ${x}/><path d="${d}" fill="url(#${u}q)" opacity=".45"/>`,
- hl=d=>`<path d="${d}" stroke="${HL}" stroke-opacity=".68" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
- sd=d=>`<path d="${d}" stroke="${HD}" stroke-opacity=".55" stroke-width=".95" fill="none" stroke-linecap="round"/>`,
- C=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" ${F}/>`).join(''),hood=hr===11,shem=hr===12||hr===19;
+ S=SKN[sk],H=HC[hc],T=SH[o<6?o:(sk+hc)%6],u='a',
+ SL=mixc(S,'#fff4ec',.42),SM=mixc(S,'#fff4ec',.18),SD=mixc(S,'#4a1f14',.42),SX=mixc(S,'#2a0e08',.62),BL=mixc(S,'#d2484a',.55),
+ HL=mix(H,255,.55),HD=mix(H,0,.55),BR=sk>4?mixc(H,'#0b0705',.3):mixc(H,'#1a120c',hc>=3&&hc!==9?.55:.2),
+ LP=mixc(S,sk>3?'#5c2023':'#b8484e',sk>3?.42:.5),LPD=mixc(LP,'#2a0a0c',.35),LPL=mixc(LP,'#ffd9d6',.35),
+ EY=['#3b2a1c','#2b6a4f','#2f5d8a','#4b5563','#10b981','#a16207','#3b82f6','#a855f7'][ex>3?ex:((sk+hc)%4)],
+ FACE=['M24 44C24 27 35 18.5 50 18.5C65 18.5 76 27 76 44C76 52 75 59 72.5 65C69 73 60 81.5 50 81.5C40 81.5 31 73 27.5 65C25 59 24 52 24 44Z','M23.5 45C23.5 27 35 18.5 50 18.5C65 18.5 76.5 27 76.5 45C76.5 54 76 61 74 67C71 75 61 82.5 50 82.5C39 82.5 29 75 26 67C24 61 23.5 54 23.5 45Z','M24 43C24 26 35 18.5 50 18.5C65 18.5 76 26 76 43C76 52 74 59 70 66C65 74 57 81 50 81C43 81 35 74 30 66C26 59 24 52 24 43Z'][(hr+sk)%3],
+ F=`fill="${H}"`,P=(d,x='')=>`<path d="${d}" ${F} ${x}/>`,
+ hl=d=>'',sd=d=>'',
+ C=l=>l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" ${F}/>`).join(''),hood=hr===11,shem=hr===12||hr===19,curly=[4,5,16].includes(hr)||['hs1','hs5'].includes(xx&&xx.hs),
+ HF=hood||shem?'':`filter="url(#${curly?'hc':'hs'})"`,E2=(cx,cy,rx,ry,f,op)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${op}"/>`;
  const back=['','','','','',
   C([[50,28,26],[27,40,16],[73,40,16],[20,56,11],[80,56,11],[36,14,15],[64,14,15],[50,10,14]])+C([[24,30,9],[76,30,9],[50,6,10]]),
   P('M19 50Q14 12 50 11Q86 12 81 50L86 100L14 100Z')+sd('M24 60L22 92M32 60L30 96M68 60L70 96M76 60L78 92'),
@@ -1714,9 +1778,27 @@ function av(a,s=48,xx){a=a||[1,1,0,0,0];
  :o===14?`<path d="${sh}" fill="#991b1b"/><path d="M30 79L50 104L70 79L60 77L50 92L40 77Z" fill="#fde047"/><path d="M34 79L50 100L66 79" stroke="#111827" stroke-width="2.2" fill="none"/>`
  :o===15?`<path d="${sh}" fill="#09090b"/><path d="M36 79L50 102L64 79Q50 90 36 79Z" fill="#f8fafc"/><path d="M34 79L44 98M66 79L56 98" stroke="url(#${u}g)" stroke-width="2.2" fill="none"/><path d="M44 84L50 87L56 84L56 89L50 86L44 89Z" fill="url(#${u}g)"/>`
  :`<path d="${sh}" fill="url(#${u}t)"/><path d="M34 79Q50 92 66 79" stroke="#fff" stroke-opacity=".42" stroke-width="1.6" fill="none"/>`;
- const neck=`<path d="M40 60L40 80Q50 89 60 80L60 60Z" fill="url(#${u}n)"/><ellipse cx="50" cy="77" rx="13" ry="5" fill="#000" opacity=".28"/>`,
- ears=hood?'':`<ellipse cx="22.5" cy="52" rx="4.6" ry="7.2" fill="url(#${u}f)"/><ellipse cx="22.5" cy="52" rx="2.1" ry="4.2" fill="${SD}" opacity=".7"/><ellipse cx="77.5" cy="52" rx="4.6" ry="7.2" fill="url(#${u}f)"/><ellipse cx="77.5" cy="52" rx="2.1" ry="4.2" fill="${SD}" opacity=".7"/>`,
- face=`<path d="${FACE}" fill="url(#${u}f)"/><path d="${FACE}" fill="url(#${u}k)"/><path d="${FACE}" fill="url(#${u}l)"/><path d="${FACE}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.1"/><circle cx="31" cy="61" r="6.5" fill="#e11d48" opacity=".14"/><circle cx="69" cy="61" r="6.5" fill="#e11d48" opacity=".14"/><ellipse cx="42" cy="30" rx="11" ry="5" fill="#fff" opacity=".18"/><ellipse cx="38" cy="55" rx="7" ry="2.6" fill="${SX}" opacity=".16"/><ellipse cx="62" cy="55" rx="7" ry="2.6" fill="${SX}" opacity=".16"/><ellipse cx="33" cy="59" rx="6" ry="4" fill="${SM}" opacity=".22"/><ellipse cx="67" cy="59" rx="6" ry="4" fill="${SM}" opacity=".22"/><path d="M30 70Q50 90 70 70Q70 80 50 84Q30 80 30 70Z" fill="${SX}" opacity=".1"/>${s>=56?`<path d="${FACE}" fill="#000" filter="url(#${u}s)" opacity=".2"/>`:''}`+((hr&&!hood&&!shem)?`<path d="M24 40Q50 24 76 40Q50 34 24 40Z" fill="#000" opacity=".18"/>`:'');
+ 
+ const ears=hood?'':[[1,22.6],[-1,77.4]].map(([d,x])=>`<path d="M${x+2.6*d} 44.5C${x-1.6*d} 42.5 ${x-4*d} 45.5 ${x-3.6*d} 50.5C${x-3.2*d} 56 ${x-1.4*d} 60.5 ${x+3*d} 61.5Z" fill="${S}"/><path d="M${x+1.4*d} 47C${x-1.2*d} 46.6 ${x-2*d} 49 ${x-1.6*d} 52C${x-1.2*d} 55 ${x}  57 ${x+1.8*d} 58" stroke="${SX}" stroke-opacity=".55" stroke-width="1" fill="none" filter="url(#b1)"/>${E2(x-1.2*d,52,1.8,3.6,BL,.35)}`).join(''),
+ neck=`<path d="M38 64L37.5 86Q50 92 62.5 86L62 64Z" fill="${S}"/>`,
+ skin=`<g filter="url(#vol)">${neck}</g><path d="M27 64C32 78 42 85 50 85C58 85 68 78 73 64L70 86Q50 98 30 86Z" fill="${SX}" opacity=".6" filter="url(#b2)"/><g filter="url(#vol)">${ears}<path d="${FACE}" fill="${S}"/></g>`,
+ hair0=hr&&!hood&&!shem,
+ shade=`<g clip-path="url(#fc)"><g filter="url(#b3)">
+  <path d="${FACE}" fill="url(#edg)"/>
+  ${hair0?E2(50,21,30,6.5,SX,.55):''}
+  ${E2(44,30,11,6,SL,.45)}${E2(38.5,47.5,8.5,5.2,SD,.4)}${E2(61.5,47.5,8.5,5.2,SD,.48)}
+  ${E2(37,41,6,1.8,SL,.35)}${E2(62,41,6,1.8,SL,.22)}
+  ${E2(33.5,57,6.5,3.6,SL,.38)}${E2(67,57,5.5,3.4,SL,.18)}
+  ${E2(34,62,6,4.2,BL,.28)}${E2(66,62,6,4.2,BL,.24)}${E2(50,61,3.2,2.6,BL,.18)}
+  ${E2(29,68,5,7,SD,.3)}${E2(71.5,67,5,7.5,SD,.42)}
+  ${E2(48.8,53,1.8,8.5,SL,.6)}${E2(54.2,56,2.6,7,SD,.72)}${E2(45.6,56.5,1.6,5.5,SD,.35)}${E2(50,58,4.5,3,SD,.15)}
+  ${E2(50,64.8,5.4,1.9,SD,.75)}${E2(50,77.6,5.5,1.8,SD,.45)}${E2(50,80.5,6,2.2,SL,.3)}${E2(50,68,1.4,1.6,SD,.25)}
+  ${ex===1?`<path d="M41.5 63Q38.2 68.5 40.8 74M58.5 63Q61.8 68.5 59.2 74" stroke="${SX}" stroke-width="1.6" fill="none" opacity=".35"/>${E2(36,59.5,6,3,SL,.35)}${E2(64,59.5,6,3,SL,.25)}`:''}
+ </g>
+ ${E2(49.4,61.3,1.9,1.6,SL,.7).replace('/>',' filter="url(#b1)"/>')}
+ <g filter="url(#b05)" fill="${SX}"><ellipse cx="47" cy="64.5" rx="1.9" ry="1.05" transform="rotate(-18 47 64.5)" opacity=".9"/><ellipse cx="53" cy="64.5" rx="1.9" ry="1.05" transform="rotate(18 53 64.5)" opacity=".9"/></g>
+ <path d="M45.3 61.2Q43.6 63.6 45.9 65.2M54.7 61.2Q56.4 63.6 54.1 65.2" stroke="${SD}" stroke-width=".8" fill="none" opacity=".6" filter="url(#b05)"/></g>`;
+ const nb='';
  const bdb=['',`<path d="M24 52Q25 78 50 82Q75 78 76 52Q72 70 50 73Q28 70 24 52Z" fill="${H}" opacity=".38"/><path d="M38 66Q50 62 62 66Q60 76 50 80Q40 76 38 66Z" fill="${H}" opacity=".24"/>`,
   P('M42 73Q50 70 58 73Q61 88 50 91Q39 88 42 73Z')+sd('M46 76L46 87M50 75V89M54 76L54 87'),
   P('M23.5 50Q22 82 50 88Q78 82 76.5 50Q72 66 63 66Q50 61 37 66Q28 66 23.5 50Z')+hl('M30 74Q50 84 70 74')+sd('M28 62Q30 78 40 84M72 62Q70 78 60 84M44 80L44 86M56 80L56 86'),
@@ -1724,11 +1806,24 @@ function av(a,s=48,xx){a=a||[1,1,0,0,0];
   '','',P('M42 73Q50 70 58 73Q61 86 50 89Q39 86 42 73Z'),P('M23.5 52Q24 80 50 85Q76 80 76.5 52Q75 76 50 79Q25 76 23.5 52Z'),
   P('M22 48Q20 88 40 96L45 108L50 96L55 108L60 96Q80 88 78 48Q70 64 50 64Q30 64 22 48Z')+`<circle cx="45" cy="98" r="2.2" fill="#fbbf24"/><circle cx="55" cy="98" r="2.2" fill="#fbbf24"/>`,
   P('M32 72Q50 67 68 72Q66 88 50 91Q34 88 32 72Z')+hl('M38 78Q50 84 62 78'),''][bd]||'';
- let ey='';[38,62].forEach(x=>{const m=x<50?1:-1,wk=ex===2&&x===62,sh=ex===3,lg=ex===7,E=`M${x-6.4} 49.5Q${x} ${sh?45.2:43.2} ${x+6.4} 49.5Q${x} 54.4 ${x-6.4} 49.5Z`;
-  ey+=wk?`<path d="M55.5 49.5Q62 45.2 68.5 49.5" stroke="#180e08" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M56 51.2Q62 48.2 68 51.2" stroke="${SD}" stroke-width=".8" fill="none" opacity=".6"/>`:`<ellipse cx="${x}" cy="48.8" rx="9.2" ry="6" fill="${SX}" opacity=".24"/><clipPath id="${u}e${m}"><path d="${E}"/></clipPath><path d="${E}" fill="#f8f5f0"/><g clip-path="url(#${u}e${m})"><circle cx="${x}" cy="49.2" r="3.7" fill="url(#${u}i)"/><circle cx="${x}" cy="49.2" r="3.7" fill="none" stroke="#000" stroke-opacity=".55" stroke-width=".75"/><circle cx="${x}" cy="49.2" r="${lg?1.1:1.45}" fill="${lg?'#fde047':'#040406'}"/><circle cx="${x+1.3}" cy="47.9" r=".95" fill="#fff"/><circle cx="${x-1.1}" cy="50.5" r=".45" fill="#fff" opacity=".75"/><path d="M${x-7} 45.2Q${x} 42.2 ${x+7} 45.2L${x+7} 49Q${x} 46 ${x-7} 49Z" fill="#000" opacity=".32"/></g><path d="M${x-6.6} 49.6Q${x} ${sh?44.5:42.4} ${x+6.6} 49.6" stroke="#180e08" stroke-width="1.65" fill="none" stroke-linecap="round"/><path d="M${x-5.6} 45.1Q${x} 41.5 ${x+5.6} 45.1" stroke="${SD}" stroke-width=".75" fill="none" opacity=".85"/><path d="M${x-5} 51.1Q${x} 54.3 ${x+5} 51.1" stroke="${SD}" stroke-width=".7" fill="none" opacity=".65"/><circle cx="${x+m*5.8}" cy="49.8" r=".95" fill="#e8a39a" opacity=".85"/>`});
- ey+=`<path d="M29.5 41.5Q36 35.5 46 39.5L45.8 41.4Q37.5 38.6 30.5 43.6Z M70.5 41.5Q64 35.5 54 39.5L54.2 41.4Q62.5 38.6 69.5 43.6Z" fill="${HD}"/><path d="M31 41Q37 37.4 45 39.6M69 41Q63 37.4 55 39.6" stroke="${H}" stroke-width="1.1" fill="none" stroke-dasharray="1.2 .7" opacity=".75"/>`;
- const nose=`<path d="M50 48Q47.5 58 44.5 63Q50 67.2 55.5 63Q52.5 58 50 48" fill="none" stroke="${SD}" stroke-width="1.5" stroke-linecap="round" opacity=".9"/><path d="M53.5 51Q56.5 58 55.5 63" stroke="${SX}" stroke-width="2.2" fill="none" opacity=".28"/><ellipse cx="50" cy="60.5" rx="2" ry="3.8" fill="#fff" opacity=".24"/><ellipse cx="47.2" cy="64" rx="1.4" ry=".85" fill="${SX}" opacity=".65"/><ellipse cx="52.8" cy="64" rx="1.4" ry=".85" fill="${SX}" opacity=".65"/>`,
- mouth=ex===1?`<path d="M39 69Q50 73 61 69Q59 80 50 80Q41 80 39 69Z" fill="#7f1d1d" stroke="${mix(LP,0,.2)}" stroke-width="1.1"/><path d="M40.5 69.6Q50 73 59.5 69.6Q58 74 50 74Q42 74 40.5 69.6Z" fill="#fff"/><path d="M44 77Q50 79.5 56 77" stroke="${LP}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M41 70.2Q45.5 67.4 50 68.8Q54.5 67.4 59 70.2Q50 72.4 41 70.2Z" fill="${mix(LP,0,.18)}"/><path d="M41 70.2Q50 72.6 59 70.2Q55 79 50 79Q45 79 41 70.2Z" fill="${LP}"/><path d="M42.5 70.6Q50 73 57.5 70.6" stroke="#3a1414" stroke-opacity=".75" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M45 75Q50 77.6 55 75" stroke="#fff" stroke-opacity=".34" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M40 69.4Q39.2 70.2 40 71.2M60 69.4Q60.8 70.2 60 71.2" stroke="${SD}" stroke-width=".85" fill="none"/><path d="M46.5 66Q50 67.2 53.5 66" stroke="${SD}" stroke-width=".8" fill="none" opacity=".55"/><path d="M44 81Q50 83 56 81" stroke="${SD}" stroke-width="1" fill="none" opacity=".4"/>`;
+ 
+ const eye=(cx,d)=>{const sharp=ex===3,smile=ex===1,top=sharp?46.6:44.8,bot=smile?51.6:52.6,oc=cx-5.8*d,ic=cx+5.5*d,
+  E=`M${oc} 49.2C${cx-4.6*d} ${top+.8} ${cx+1.2*d} ${top-.4} ${ic} 49.9C${cx+3.6*d} ${bot} ${cx-3.4*d} ${bot+.3} ${oc} 49.2Z`,id='e'+(d>0?'l':'r');
+  if(ex===2&&d<0)return `<path d="M${oc} 49.4C${cx-3*d} 51.6 ${cx+2.5*d} 51.6 ${ic} 49.9" stroke="#1a100b" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M${oc+.3*d} 47.2Q${cx} 46.4 ${ic-.6*d} 47.6" stroke="${SD}" stroke-width=".9" fill="none" opacity=".6" filter="url(#b05)"/>${[0,1,2,3].map(i=>`<path d="M${oc+(1+i*1.6)*d} ${50.2+i*.25}l${-.5*d} 1.3" stroke="#1a100b" stroke-width=".45" stroke-linecap="round"/>`).join('')}`;
+  return `<clipPath id="${id}"><path d="${E}"/></clipPath><path d="${E}" fill="url(#scl)"/><g clip-path="url(#${id})"><circle cx="${cx+.3*d}" cy="49" r="3.35" fill="url(#iri)"/><circle cx="${cx+.3*d}" cy="49" r="2.35" fill="none" stroke="${mix(EY,255,.45)}" stroke-width="2" stroke-dasharray=".22 .42" opacity=".45"/><circle cx="${cx+.3*d}" cy="49" r="3.25" fill="none" stroke="#0a0606" stroke-opacity=".7" stroke-width=".55"/><circle cx="${cx+.3*d}" cy="49" r="${ex===7?1.05:1.4}" fill="${ex===7?'#fde047':'#040303'}"/><rect x="${cx-8}" y="${top-3}" width="16" height="4.6" fill="url(#lid)"/><circle cx="${cx+1.5}" cy="47.6" r=".8" fill="#fff" opacity=".95"/><circle cx="${cx-.9}" cy="50.3" r=".35" fill="#fff" opacity=".55"/></g>
+  <path d="M${oc} 49.2C${cx-4.6*d} ${top+.8} ${cx+1.2*d} ${top-.4} ${ic} 49.9" stroke="#140c08" stroke-width="1.15" fill="none" stroke-linecap="round"/>
+  <path d="M${cx-2.6*d} ${top+.2}C${cx-4.8*d} ${top+.9} ${oc-.4*d} 47.2 ${oc-1*d} 48.2" stroke="#140c08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${[0,1,2,3].map(i=>{const x=oc+(.4+i*1.3)*d,y=48.4-i*1.05-(sharp?-.6:0);return `<path d="M${x} ${y}q${-1*d} -.6 ${-1.5*d} -1.7" stroke="#140c08" stroke-width=".42" fill="none" stroke-linecap="round"/>`}).join('')}
+  <path d="M${ic-.6*d} 50.1C${cx+3.5*d} ${bot-.2} ${cx-3.4*d} ${bot+.1} ${oc+.5*d} 49.6" stroke="${SX}" stroke-width=".55" fill="none" opacity=".55"/>
+  <path d="M${oc+.2*d} ${top+1.8}C${cx-4*d} ${top-2.4} ${cx+2*d} ${top-2.8} ${ic-.4*d} ${top+2.6}" stroke="${SX}" stroke-width=".8" fill="none" opacity=".5" filter="url(#b05)"/>
+  ${E2(ic-.5*d,49.8,.9,.7,'#d88a86',.85)}${E2(cx,bot+1.6,4.6,1,SD,.25).replace('/>',' filter="url(#b05)"/>')}`};
+ const brow=(cx,d)=>{const ang=ex===3?1.6:0,up=ex===1?-.6:0,ix=cx+6.6*d,iy=42.6+ang+up,px=cx-1.2*d,py=39.6+up,tx=cx-7.6*d,ty=41.9+up;
+  const q=t=>{const u=1-t;return [u*u*ix+2*u*t*px+t*t*tx,u*u*iy+2*u*t*py+t*t*ty]};let h=`<path d="M${ix} ${iy+1.1}Q${px} ${py-.1} ${tx} ${ty}Q${px} ${py+1.4} ${ix} ${iy-.9}Z" fill="${BR}" opacity=".55" filter="url(#b05)"/>`;
+  for(let i=0;i<22;i++){const t=i/21,[x,y]=q(t),w=1.6-t*1.1;h+=`<path d="M${(x+.3*d).toFixed(2)} ${(y+w*.6).toFixed(2)}l${(-1.6*d).toFixed(2)} ${(-w*.9-.2).toFixed(2)}" stroke="${BR}" stroke-width="${(.38-.12*t).toFixed(2)}" stroke-linecap="round" opacity=".9"/>`}
+  return h};
+ let ey=eye(38.5,1)+eye(61.5,-1)+brow(38.5,1)+brow(61.5,-1);
+ const mouth=ex===1?`<path d="M41.8 70.4C46 72.6 54 72.6 58.2 70.4C56.8 77.6 53.6 79.4 50 79.4C46.4 79.4 43.2 77.6 41.8 70.4Z" fill="#3a0d10"/><clipPath id="mo"><path d="M41.8 70.4C46 72.6 54 72.6 58.2 70.4C56.8 77.6 53.6 79.4 50 79.4C46.4 79.4 43.2 77.6 41.8 70.4Z"/></clipPath><g clip-path="url(#mo)"><path d="M42 70.6C46 73.2 54 73.2 58 70.6L57.4 74C53 75.2 47 75.2 42.6 74Z" fill="url(#tth)"/><path d="M45.5 71.8V74.6M48.5 72.2V75M51.5 72.2V75M54.5 71.8V74.6" stroke="#b8ada2" stroke-width=".25"/><ellipse cx="50" cy="79" rx="5" ry="3" fill="#b4424d"/></g><path d="M41.8 70.4C46 69 48.4 68.8 50 69.5C51.6 68.8 54 69 58.2 70.4C54 71.8 46 71.8 41.8 70.4Z" fill="${LPD}"/><path d="M43.4 75.6C46 79.8 54 79.8 56.6 75.6C55 80.6 45 80.6 43.4 75.6Z" fill="${LP}"/>${E2(50.6,78.3,2.4,.6,'#fff',.35).replace('/>',' filter="url(#b05)"/>')}`
+ :`<path d="M43.3 71.4C45.4 70.1 47.6 69 49 69.7Q50 70.2 51 69.7C52.4 69 54.6 70.1 56.7 71.4C53.6 72 46.4 72 43.3 71.4Z" fill="${LPD}"/><path d="M43.8 71.6C46.4 72.3 53.6 72.3 56.2 71.6C55.2 75.7 52.6 76.8 50 76.8C47.4 76.8 44.8 75.7 43.8 71.6Z" fill="url(#lip)"/>${E2(50.6,74.1,2.7,.8,'#fff',.38).replace('/>',' filter="url(#b05)"/>')}<path d="M43 71.3C46.6 72.7 53.4 72.7 57 71.3" stroke="#2a0b0b" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".8"/><path d="M42.6 71.1l-.9-.5M57.4 71.1l.9-.5" stroke="${SX}" stroke-width=".7" stroke-linecap="round" opacity=".55" filter="url(#b05)"/><path d="M48.6 66.4Q48.9 68.4 48.4 69.6M51.4 66.4Q51.1 68.4 51.6 69.6" stroke="${SD}" stroke-width=".55" fill="none" opacity=".45" filter="url(#b05)"/>`;
  const M5='<path d="M50 65Q42 60 34 64Q30 67 33 72Q38 66 44 67Q48 68 50 67Q52 68 56 67Q62 66 67 72Q70 67 66 64Q58 60 50 65Z" '+F+'/>',
  M6='<path d="M50 65Q40 61 31 66Q24 68 26 62Q28 71 36 69Q44 67 50 68Q56 67 64 69Q72 71 74 62Q76 68 69 66Q60 61 50 65Z" '+F+'/>',
  mu=['','','',M5,M5,M5,M6,M5,`<path d="M38 67Q50 62 62 67" stroke="${H}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,M5,M5,M6][bd]||'';
@@ -1771,8 +1866,43 @@ function av(a,s=48,xx){a=a||[1,1,0,0,0];
   `<path d="M24 42L75 56" stroke="#111827" stroke-width="2"/><ellipse cx="62" cy="49.5" rx="8.5" ry="6.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>`,
   `<g fill="#fde047" fill-opacity=".18" stroke="url(#${u}g)" stroke-width="2"><circle cx="38" cy="49" r="9.2"/><circle cx="62" cy="49" r="9.2"/></g><path d="M47 48Q50 46 53 48" stroke="#fbbf24" stroke-width="1.8" fill="none"/>`,
   `<polygon points="22.5,57 25.5,61 22.5,65 19.5,61" fill="#38bdf8" stroke="#fff" stroke-width=".9"/><polygon points="77.5,57 80.5,61 77.5,65 74.5,61" fill="#38bdf8" stroke="#fff" stroke-width=".9"/>`][ac]||'';
- const defs=`<defs><radialGradient id="${u}b" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="${mix(T,255,.28)}"/><stop offset=".48" stop-color="${mix(T,0,.5)}"/><stop offset="1" stop-color="#060a17"/></radialGradient><linearGradient id="${u}G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".28" stop-color="#d99a22"/><stop offset=".52" stop-color="#fff7cc"/><stop offset=".78" stop-color="#9a5a0c"/><stop offset="1" stop-color="#f7cf5a"/></linearGradient><linearGradient id="${u}R" x1="0" y1="0" x2="1" y2="0"><stop offset=".58" stop-color="#a5f3fc" stop-opacity="0"/><stop offset="1" stop-color="#a5f3fc" stop-opacity=".75"/></linearGradient><linearGradient id="${u}F" x1="0" y1="0" x2="1" y2="1"><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#f0abfc" stop-opacity=".2"/><stop offset=".53" stop-color="#67e8f9" stop-opacity=".2"/><stop offset=".61" stop-color="#fde68a" stop-opacity=".18"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="${u}f" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${SL}"/><stop offset=".48" stop-color="${S}"/><stop offset="1" stop-color="${SD}"/></radialGradient><linearGradient id="${u}h" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${HL}"/><stop offset=".45" stop-color="${H}"/><stop offset="1" stop-color="${HD}"/></linearGradient><linearGradient id="${u}t" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${mix(T,255,.32)}"/><stop offset="1" stop-color="${mix(T,0,.42)}"/></linearGradient><linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient><linearGradient id="${u}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SX}"/><stop offset="1" stop-color="${S}"/></linearGradient><linearGradient id="${u}k" x1="0" y1=".5" x2="0" y2="1"><stop offset="0" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".48"/></linearGradient><linearGradient id="${u}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SX}" stop-opacity=".45"/><stop offset=".2" stop-color="${SX}" stop-opacity="0"/><stop offset=".8" stop-color="${SX}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".45"/></linearGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".35"/></linearGradient><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></linearGradient><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset="1" stop-color="#0d0d14"/></linearGradient><radialGradient id="${u}r" cx=".35" cy=".3"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#b91c1c"/></radialGradient><radialGradient id="${u}i" cx=".4" cy=".35"><stop offset="0" stop-color="${mix(EY,255,.45)}"/><stop offset="1" stop-color="${EY}"/></radialGradient><pattern id="${u}p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 0H6M0 0V6" stroke="#dc2626" stroke-width="1.6"/></pattern><filter id="${u}s" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="${sk+hr+2}"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .3 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><pattern id="${u}q" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><path d="M0 0V4" stroke="${HD}" stroke-width=".7" opacity=".55"/><path d="M2 0V4" stroke="${HL}" stroke-width=".4" opacity=".35"/></pattern><clipPath id="${u}c"><path d="M3 -30H97V84A15 15 0 0 1 82 99H18A15 15 0 0 1 3 84Z"/></clipPath><clipPath id="${u}d"><rect x="3" y="3" width="94" height="96" rx="15"/></clipPath></defs>`;
- return `<svg viewBox="0 -12 100 112" width="${s}" height="${s}" style="flex:none;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))">${defs}<rect x="3" y="3" width="94" height="96" rx="15" fill="url(#${u}b)"/><g clip-path="url(#${u}d)" fill="#fff" opacity=".13"><path d="M50 42L18 -4H32Z M50 42L62 -4H76Z M50 42L104 8V22Z M50 42L-4 20V34Z"/><circle cx="20" cy="22" r="1.2"/><circle cx="82" cy="30" r="1"/><circle cx="76" cy="14" r=".8"/></g><rect x="3" y="3" width="94" height="96" rx="15" fill="none" stroke="url(#${u}G)" stroke-width="2.8"/><g clip-path="url(#${u}c)">${back}${body}<path d="M18 104Q24 90 32 84M82 104Q76 90 68 84M50 98V105" stroke="#000" stroke-opacity=".2" stroke-width="1.5" fill="none" stroke-linecap="round"/>${neck}${ears}${face}<path d="${FACE}" fill="none" stroke="url(#${u}R)" stroke-width="1.8" opacity=".7"/>${bdb}${ey}${nose}${mouth}${mu}${window.RZ?window.RZ():''}${front}${acc}${window.XL?window.XL(xx,H):''}</g><path d="M3 44V84A15 15 0 0 0 18 99H82A15 15 0 0 0 97 84V44" fill="none" stroke="url(#${u}G)" stroke-width="2.8"/><path d="M8 92Q12 95.5 18 96" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`}
+ 
+ const defs=`<defs>
+ <radialGradient id="${u}b" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="${mix(T,255,.28)}"/><stop offset=".48" stop-color="${mix(T,0,.5)}"/><stop offset="1" stop-color="#060a17"/></radialGradient>
+ <linearGradient id="${u}G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".28" stop-color="#d99a22"/><stop offset=".52" stop-color="#fff7cc"/><stop offset=".78" stop-color="#9a5a0c"/><stop offset="1" stop-color="#f7cf5a"/></linearGradient>
+ <linearGradient id="${u}t" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${mix(T,255,.32)}"/><stop offset="1" stop-color="${mix(T,0,.42)}"/></linearGradient>
+ <linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient>
+ <linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></linearGradient>
+ <linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a48"/><stop offset="1" stop-color="#0d0d14"/></linearGradient>
+ <radialGradient id="${u}r" cx=".35" cy=".3"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#b91c1c"/></radialGradient>
+ <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H}"/><stop offset="1" stop-color="${H}"/></linearGradient><pattern id="${u}q" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="none"/></pattern>
+ <radialGradient id="rzg" cx=".5" cy=".42" r=".6"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></radialGradient>
+ <pattern id="${u}p" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 0H6M0 0V6" stroke="#dc2626" stroke-width="1.6"/></pattern>
+ <radialGradient id="edg" cx=".44" cy=".4" r=".62"><stop offset=".55" stop-color="${SD}" stop-opacity="0"/><stop offset="1" stop-color="${SX}" stop-opacity=".75"/></radialGradient>
+ <linearGradient id="scl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixc('#efe6dc',S,.25)}"/><stop offset=".35" stop-color="#f6f1ea"/><stop offset="1" stop-color="${mixc('#e6d9cf',S,.3)}"/></linearGradient>
+ <radialGradient id="iri" cx=".45" cy=".55" r=".6"><stop offset="0" stop-color="${mix(EY,255,.35)}"/><stop offset=".55" stop-color="${EY}"/><stop offset="1" stop-color="${mix(EY,0,.55)}"/></radialGradient>
+ <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140806" stop-opacity=".75"/><stop offset="1" stop-color="#140806" stop-opacity="0"/></linearGradient>
+ <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LPD}"/><stop offset=".45" stop-color="${LP}"/><stop offset="1" stop-color="${mixc(LP,S,.35)}"/></linearGradient>
+ <linearGradient id="tth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#d9cfc2"/></linearGradient>
+ <clipPath id="fc"><path d="${FACE}"/></clipPath>
+ <clipPath id="${u}c"><path d="M3 -30H97V84A15 15 0 0 1 82 99H18A15 15 0 0 1 3 84Z"/></clipPath><clipPath id="${u}d"><rect x="3" y="3" width="94" height="96" rx="15"/></clipPath>
+ <filter id="b05" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".45"/></filter>
+ <filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>
+ <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+ <filter id="b3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="pore" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="${sk+3}"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .08 0 0 0 0 .05 0 0 0 -1.1 .62"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="vol" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="b"/><feDiffuseLighting in="b" surfaceScale="7" diffuseConstant="1.18" lighting-color="#fff6ef" result="d0"><feDistantLight azimuth="230" elevation="52"/></feDiffuseLighting><feGaussianBlur in="d0" stdDeviation="1.6" result="d"/><feSpecularLighting in="b" surfaceScale="7" specularConstant=".35" specularExponent="14" lighting-color="#fff" result="s0"><feDistantLight azimuth="230" elevation="52"/></feSpecularLighting><feGaussianBlur in="s0" stdDeviation="1.6" result="s"/><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" result="m"/><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3=".5" result="o"/><feComposite in="o" in2="SourceAlpha" operator="in"/></filter>
+ <filter id="cl" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".06 .12" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feComposite in="n" in2="b" operator="arithmetic" k2=".25" k3="1" result="h"/><feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1.2" lighting-color="#fff"><feDistantLight azimuth="230" elevation="50"/></feDiffuseLighting><feGaussianBlur stdDeviation="1"/><feComposite in="SourceGraphic" operator="arithmetic" k1="1" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>
+ ${['hs','hc'].map(f=>`<filter id="${f}" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="${f==='hc'?'turbulence':'fractalNoise'}" baseFrequency="${f==='hc'?'.3':'.95 .03'}" numOctaves="4" seed="${hr+5}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${f==='hc'?2.6:1.3}" xChannelSelector="R" yChannelSelector="G" result="g"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feComposite in="n" in2="b" operator="arithmetic" k2="${f==='hc'?.4:.22}" k3="1" result="h"/><feDiffuseLighting in="h" surfaceScale="${f==='hc'?3.4:2.4}" diffuseConstant="1.2" lighting-color="#fff"><feDistantLight azimuth="230" elevation="46"/></feDiffuseLighting><feComposite in="g" operator="arithmetic" k1="1" result="m"/><feSpecularLighting in="h" surfaceScale="3" specularConstant="1.1" specularExponent="${f==='hc'?10:22}" lighting-color="${HL}" result="s"><feDistantLight azimuth="230" elevation="40"/></feSpecularLighting><feComposite in="s" in2="g" operator="in" result="s2"/><feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3=".5" result="o"/><feGaussianBlur in="g" stdDeviation=".45" result="ga"/><feComposite in="o" in2="ga" operator="in"/></filter>`).join('')}
+ <filter id="bdf" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".7 .16" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="g"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feComposite in="n" in2="b" operator="arithmetic" k2=".35" k3="1" result="h"/><feDiffuseLighting in="h" surfaceScale="2.5" diffuseConstant="1.25" lighting-color="#fff"><feDistantLight azimuth="230" elevation="48"/></feDiffuseLighting><feComposite in="g" operator="arithmetic" k1="1" result="m"/><feSpecularLighting in="h" surfaceScale="2.5" specularConstant=".9" specularExponent="16" lighting-color="${HL}" result="s"><feDistantLight azimuth="230" elevation="42"/></feSpecularLighting><feComposite in="s" in2="g" operator="in" result="s2"/><feComposite in="m" in2="s2" operator="arithmetic" k2="1" k3=".45" result="o"/><feGaussianBlur in="g" stdDeviation=".6" result="ga"/><feComposite in="o" in2="ga" operator="in"/></filter>
+ </defs>`;
+
+ const hsx=xx&&window.HS&&window.HS[xx.hs]?window.HS[xx.hs](H):'',axx=xx&&window.AX&&window.AX[xx.ax]?window.AX[xx.ax]():'';
+ const hcast=(hair0||hsx)?`<g clip-path="url(#fc)"><g transform="translate(.6 2.2)" filter="url(#b2)" opacity=".55">${front.replace(/fill="[^"]*"/g,'fill="#120804"')}${hsx.replace(/fill="[^"]*"/g,'fill="#120804"')}</g></g>`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 100 112" width="100" height="112">${defs}<rect x="3" y="3" width="94" height="96" rx="15" fill="url(#${u}b)"/><g clip-path="url(#${u}d)" fill="#fff" opacity=".13"><path d="M50 42L18 -4H32Z M50 42L62 -4H76Z M50 42L104 8V22Z M50 42L-4 20V34Z"/><circle cx="20" cy="22" r="1.2"/><circle cx="82" cy="30" r="1"/><circle cx="76" cy="14" r=".8"/></g><rect x="3" y="3" width="94" height="96" rx="15" fill="none" stroke="url(#${u}G)" stroke-width="2.8"/><g clip-path="url(#${u}c)"><g ${HF} opacity=".92">${back}</g><g filter="url(#cl)">${body}</g>${skin}${nb}${shade}${hcast}<g filter="url(#bdf)" opacity="${bd===1?.55:1}">${bdb}</g>${ey}${mouth}<g filter="url(#bdf)">${mu}</g><g ${HF}>${front}${hsx}</g>${acc}${axx}</g><path d="M3 44V84A15 15 0 0 0 18 99H82A15 15 0 0 0 97 84V44" fill="none" stroke="url(#${u}G)" stroke-width="2.8"/><path d="M8 92Q12 95.5 18 96" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`}
+
 let AV,AVT=0;try{AV=JSON.parse(localStorage.getItem('jb_av'))}catch(e){}
 if(!Array.isArray(AV)||AV.length<6)AV=AN.map(n=>Math.floor(Math.random()*n));while(AV.length<7)AV.push(0);AV=AV.map((v,i)=>(v|0)%AN[i]);
 function TCD(nm){const s=ldS(),e=EQ(),earned=coinsOf(s)+(s.spent||0),lv=Math.floor(Math.sqrt(Math.max(0,earned)/60))+1,TL=['مبتدئ','لاعب','محترف','خبير','أسطورة','إمبراطور'],t=Math.min(5,Math.floor((lv-1)/3)),st=Math.min(5,t+1),wr=s.finals?Math.round((s.wins||0)/s.finals*100):0;
@@ -2372,7 +2502,7 @@ const KDHOW="1- خريطة مقسمة لمناطق، وكل لاعب يبدأ ب
 const SCN=["🐪🛗🎂","🚌🐘🎈","👨‍🚀🥙🌵","🐔👔🚁","🦆🏎️🏆","👵🎸🌋","🐑📱🏊","🤖🍉🚕","🦒🚇☂️","🧙🍕🛴","🐧🏖️💼","🐄🎤🌙"];
 const PCT=[["كم بالمئة من الناس بيستخدموا الموبايل قبل ما ينامو؟",90],["كم بالمئة من الناس بيشربوا قهوة كل يوم؟",64],["كم بالمئة من الناس بيحكوا مع حالهم بصوت عالي؟",70],["كم بالمئة من الناس بيحبوا الأناناس على البيتزا؟",36],["كم بالمئة من الناس نسيوا وين ركنوا سيارتهم مرة على الأقل؟",50],["كم بالمئة من الناس بيتأخروا عن مواعيدهم عادةً؟",45],["كم بالمئة من الناس بيقرأوا شروط الاستخدام قبل الموافقة؟",8],["كم بالمئة من الناس بيغنوا بالحمام؟",80],["كم بالمئة من الناس بيحسوا إنهم ما بيناموا كفاية؟",60],["كم بالمئة من الناس بيكذبوا برسالة عشان يتهربوا من موعد؟",55],["كم بالمئة من الناس بيخافوا من الصراصير؟",40],["كم بالمئة من الناس بيفضلوا الصيف على الشتاء؟",48],["كم بالمئة من الناس بياكلوا بالمطبخ وهم واقفين؟",60],["كم بالمئة من الناس بيفتحوا موبايلهم أول شي الصبح؟",75],["كم بالمئة من الناس بيعدّلوا الستوري أكثر من مرة قبل النشر؟",45],["كم بالمئة من الناس ما بيحبوا صوتهم بالتسجيلات؟",70],["كم بالمئة من الناس بيطلبوا دليفري أكثر من مرة بالأسبوع؟",42],["كم بالمئة من الناس بينامو وهم شايفين مسلسل؟",52],["كم بالمئة من الناس بيكرهوا مكالمات الفيديو؟",38],["كم بالمئة من الناس بيحتفظوا بملابس ما لبسوها من سنين؟",78],["كم بالمئة من الناس بياخدوا عشر سيلفيات قبل ما يختاروا وحدة؟",72],["كم بالمئة من الناس بيقولوا إنهم بيعملوا أحسن شاي؟",85]];
 function NEWP(g){if(g!=='pct'&&!NX(g))return;const L=g==='pct'?PCT:SCN;used[g]=used[g]||[];if(used[g].length>=L.length)used[g]=[];let i;do{i=rnd(L.length)}while(used[g].includes(i));used[g].push(i);
- return g==='pct'?{title:'📊 كم بالمئة؟',text:PCT[i][0],r:PCT[i][1]}:g==='news'?{title:'📺 عاجل جداً',text:'شاهد المشهد الغريب واكتب خبراً عاجلاً عنه!'}:{title:'🎨 من جملة لرسمة',text:'جملة ← رسمة ← وصف'}}
+ return g==='pct'?{title:'📊 كم بالمئة؟',text:PCT[i][0],r:PCT[i][1],ex:PCT[i][2]||''}:g==='news'?{title:'📺 عاجل جداً',text:'شاهد المشهد الغريب واكتب خبراً عاجلاً عنه!'}:{title:'🎨 من جملة لرسمة',text:'جملة ← رسمة ← وصف'}}
 const sImg=s=>String(s||'').startsWith('data:image/jpeg')?`<img src="${esc(s)}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#fff;margin:6px 0">`:'';
 function chainH(d,c){const g=d.gc?.[c]||[];return d.game==='gartic'?`<small>① ${esc(g[0]||'—')}</small>${sImg(g[1])}<small>③ ${esc(g[2]||'—')}</small>`:`<div style="font-size:2.4rem;text-align:center">${esc(d.scn?.[c]||'')}</div><b>📰 ${esc(g[0]||'—')}</b><br><small>🎤 ${esc(g[1]||'—')}</small>`}
 window.NXV=d=>NX(d.game)?ids_(d).map((p,c)=>p===me?'':`<div class="vote" onclick="castVote('${p}')">${chainH(d,c)}</div>`).join(''):'';
@@ -2380,7 +2510,7 @@ window.nxRes=(d,P)=>{const ids=ids_(d),c=tally(d),max=Math.max(0,...ids.map(p=>c
 const pctOk=(a,g,r)=>g!==null&&((a==='h'&&r>g)||(a==='l'&&r<g)),pctG=a=>a?+String(a).slice(1):null;
 window.pctHtml=(d,P)=>{const A=d.answers||{},r=d.prompt.r,L2=Object.keys(P).map(p=>{const g=pctG(A[p]);return{p,g,d:g===null?999:Math.abs(g-r)}}).sort((a,b)=>a.d-b.d),RC=x=>x.g===null?['😴','ما خمّن']:x.d===0?['🎯','إصابة بالضبط! أسطورة']:x.d<=3?['🔥','قناص!']:x.d<=8?['👏','قريب كتير']:x.d<=15?['😅','مقبول']:x.d<=30?['🤔','بعيد شوي']:['💀','من كوكب ثاني'],M=['🥇','🥈','🥉'],k=d.rd+'|'+(d.sc||0);
  if(window.__pk!==k){window.__pk=k;setTimeout(()=>{try{if(L2[0]&&L2[0].g!==null){fx('win',[100,50,100]);if(L2[0].p===me)confetti()}}catch(e){}},900)}
- return `<div class="res top" style="text-align:center"><div class="h"><span>${esc(d.prompt.text)}</span></div><small style="color:var(--muted)">الجواب الحقيقي</small><br><b style="font-size:2.6rem;display:inline-block;animation:pop .6s">${r}%</b></div>`+L2.map((x,i)=>`<div class="res ${i===0&&x.g!==null?'top':''}" style="animation-delay:${.5+i*.35}s"><div class="h"><span>${x.g!==null&&M[i]?M[i]:'▫️'} ${NP(P[x.p])}</span><span>${x.g===null?'—':x.g+'%'}</span></div><div style="direction:ltr;position:relative;height:8px;background:var(--line);border-radius:6px;margin:10px 0 8px"><i style="position:absolute;left:${r}%;top:-4px;width:3px;height:16px;background:var(--ok);border-radius:2px"></i>${x.g===null?'':`<i style="position:absolute;left:calc(${x.g}% - 5px);top:-1px;width:10px;height:10px;border-radius:50%;background:var(--p)"></i>`}</div><small>${RC(x)[0]} ${RC(x)[1]}${x.g===null?'':' · فرق '+x.d}</small></div>`).join('')};
+ return `<div class="res top" style="text-align:center"><div class="h"><span>${esc(d.prompt.text)}</span></div><small style="color:var(--muted)">الجواب الحقيقي</small><br><b style="font-size:2.6rem;display:inline-block;animation:pop .6s">${r}%</b>${d.prompt.ex?`<div class="qx">💡 ${esc(d.prompt.ex)}</div>`:''}</div>`+L2.map((x,i)=>`<div class="res ${i===0&&x.g!==null?'top':''}" style="animation-delay:${.5+i*.35}s"><div class="h"><span>${x.g!==null&&M[i]?M[i]:'▫️'} ${NP(P[x.p])}</span><span>${x.g===null?'—':x.g+'%'}</span></div><div style="direction:ltr;position:relative;height:8px;background:var(--line);border-radius:6px;margin:10px 0 8px"><i style="position:absolute;left:${r}%;top:-4px;width:3px;height:16px;background:var(--ok);border-radius:2px"></i>${x.g===null?'':`<i style="position:absolute;left:calc(${x.g}% - 5px);top:-1px;width:10px;height:10px;border-radius:50%;background:var(--p)"></i>`}</div><small>${RC(x)[0]} ${RC(x)[1]}${x.g===null?'':' · فرق '+x.d}</small></div>`).join('')};
 window.xSend=async(c,s,v)=>{await update(R(),{[`gc/${c}/${s}`]:v,[`answers/${me}`]:1});fx('send',[30])};
 window.xTxt=(c,s)=>{const v=$('xin').value.trim();if(!v)return toast('اكتب شي أولاً!');xSend(c,s,v)};
 window.xPct=()=>update(R(),{[`answers/${me}`]:'g'+$('xr').value});
@@ -2512,7 +2642,7 @@ function kdRV(k,P,me){
  const ans=rows.filter(x=>x.d!=null),fast=ans.length?ans.reduce((m,x)=>x.d<m.d?x:m,ans[0]).id:null;
  rows.sort((x,y)=>(y.ok-x.ok)||((x.d==null)-(y.d==null))||(mc?0:(x.f-y.f))||(x.d-y.d));
  const sec=d=>(d/1000).toFixed(2)+' ث',cor=mc?esc(B.options[B.correctIndex]):esc(String(v.ans)+(B.unit?' '+B.unit:''));
- return `<div class="ka-rv"><div class="ka-rv-h">✅ الجواب الصحيح: <b>${cor}</b></div>${rows.map((x,i)=>{
+ return `<div class="ka-rv"><div class="ka-rv-h">✅ الجواب الصحيح: <b>${cor}</b></div>${B.ex?`<div class="qx">💡 ${esc(B.ex)}</div>`:''}${rows.map((x,i)=>{
   const cls=x.d==null?'none':x.ok?'good':'bad',what=x.d==null?'⏰ ما جاوب':mc?esc(B.options[x.v]??''):esc(String(x.v))+(!x.ok?` <small>(فرق ${x.f})</small>`:'');
   return `<div class="ka-rv-r ${cls} ${x.id===me?'me':''}" style="animation-delay:${i*.12}s"><span class="ic">${x.d==null?'⏰':x.ok?'✅':'❌'}</span><i class="ka-dot" style="background:${col(x.id)}"></i><span class="who" style="color:${col(x.id)}">${nm(x.id)}${x.id===me?' (أنت)':''}<small>${what}</small></span>${x.id===fast?'<em class="fast">⚡ الأسرع</em>':''}<span class="tm2"><b class="tm">${x.d==null?'—':sec(x.d)}</b><small>${kdUI.kFmt(P[x.id]?.score||0)} نقطة</small></span></div>`}).join('')}</div>`;
 }
@@ -2581,7 +2711,7 @@ setInterval(()=>{const e=$('kdT');if(!e||!data||data.type!=='kd')return;const k=
 /* ====== الصفحة الرئيسية + العملات ====== */
 const META={ending:['كتابة وضحك','#f59e0b'],gif:['ميمز','#ec4899'],pitch:['إقناع وضحك','#06b6d4'],cham:['خداع وتخمين','#10b981'],secret:['أسرار','#7c3aed'],cold:['تحقيق وغموض','#ef4444'],gartic:['رسم وضحك','#22c55e'],pct:['توقعات ومعلومات','#3b82f6'],news:['كتابة وارتجال','#f43f5e']};
 
-function homeG(){const g=ldS().g;$('homeGames').innerHTML=Object.entries(GAMES).sort((a,b)=>(g[b[0]]||0)-(g[a[0]]||0)).map(([k,x])=>{const m=META[k]||['','#f59e0b'];return `<details style="border-top:4px solid ${m[1]}"><summary><span style="font-size:1.6rem">${x.ic}</span> ${x.n}<small>${x.d} · 👥 ${k==='cham'?'3–8':'3–8'} لاعبين · ${m[0]}</small></summary><p>${HOW[k]}</p></details>`}).join('')}
+function homeG(){const g=ldS().g;$('homeGames').innerHTML=Object.entries(GAMES).sort((a,b)=>(g[b[0]]||0)-(g[a[0]]||0)).map(([k,x])=>{const m=META[k]||['','#f59e0b'];return `<details data-k="${k}" style="border-top:4px solid ${m[1]}"><summary><span style="font-size:1.6rem">${x.ic}</span> ${x.n}<small>${x.d} · 👥 ${k==='cham'?'3–8':'3–8'} لاعبين · ${m[0]}</small></summary><p>${HOW[k]}</p></details>`}).join('')}
 /* ====== المتجر + المظاهر 3D + الحفظ السحابي + الحضور ====== */
 function EQ(){try{return ldS().eq||{}}catch(e){return{}}}
 function XT(){try{const o=ldS().own||[];return[o.includes('pd')?1:0,o.includes('ps')?1:0]}catch(e){return[0,0]}}
@@ -2941,7 +3071,7 @@ function mhRender(d){const m=d.mh,P=d.players||{},ids=Object.keys(P),host=d.host
  else if(m.ph==='rev'&&m.Q){const q=KDB[m.Q.qi],a=m.Q.a||{},r=m.res||{};
   const cn={};act.forEach(p=>{const x=a[p];if(x&&x.v!=null)(cn[x.v]=cn[x.v]||[]).push(p)});const nv=act.filter(p=>a[p]).length||1,nA=act.filter(p=>!a[p]);
    const picks=q.options.map((t,i)=>{const vs=cn[i]||[],pc=Math.round(vs.length/nv*100);return `<div class="mh-rv${i===q.correctIndex?' c':''}${r.team===i?' t':''}"><span class="mh-rvb" style="width:${pc}%"></span><div class="mh-rvh"><span>${'أبجد'[i]}. ${esc(t)}${i===q.correctIndex?' ✅':''}</span><b>${vs.length} 🗳️</b></div><small>${vs.map(pn).join('، ')||'—'}${r.team===i?' · 👈 قرار الفريق':''}</small></div>`}).join('')+(nA.length?`<p class="note">⏳ لم يجب: ${nA.map(pn).join('، ')}</p>`:'');
-  h=hdr+`<h3 style="color:${r.ok?'#10b981':'#f87171'}">${r.ok?'✅ جواب الفريق صحيح! +'+mhFmt(MH_STEP):'❌ جواب الفريق خاطئ — الخزينة ما زادت'}</h3><div class="tnum" id="mhT"></div><div class="box"><span class="t">${esc(q.question)}</span>✔️ الصحيح: <b>${esc(q.options[q.correctIndex])}</b><br>🗳️ قرار الفريق: <b>${r.team>=0?esc(q.options[r.team]):'تعادل 🤝 (ما في قرار)'}</b></div><h3>🧐 مين اختار شو؟</h3>${picks}<p class="note">راقبوا الإجابات… الجاسوس ممكن يكون بينكم!</p>${host?'<button class="secondary" onclick="mhSkip()">التالي ⏭️</button>':''}`}
+  h=hdr+`<h3 style="color:${r.ok?'#10b981':'#f87171'}">${r.ok?'✅ جواب الفريق صحيح! +'+mhFmt(MH_STEP):'❌ جواب الفريق خاطئ — الخزينة ما زادت'}</h3><div class="tnum" id="mhT"></div><div class="box"><span class="t">${esc(q.question)}</span>✔️ الصحيح: <b>${esc(q.options[q.correctIndex])}</b>${q.ex?`<div class="qx">💡 ${esc(q.ex)}</div>`:''}🗳️ قرار الفريق: <b>${r.team>=0?esc(q.options[r.team]):'تعادل 🤝 (ما في قرار)'}</b></div><h3>🧐 مين اختار شو؟</h3>${picks}<p class="note">راقبوا الإجابات… الجاسوس ممكن يكون بينكم!</p>${host?'<button class="secondary" onclick="mhSkip()">التالي ⏭️</button>':''}`}
  else if(m.ph==='vote'){const vt=m.vt||{};
   h=hdr+`<h3>🗳️ التصويت على الجاسوس</h3><div class="tnum" id="mhT"></div><p class="note">مين تشك فيه؟ لازم أصوات أكثر من «التخطّي» عشان ينطرد (وبالتعادل ما حدا يطلع)</p>`
    +(alive?act.filter(p=>p!==me).map(p=>`<div class="vote${vt[me]===p?' sel':''}" onclick="mhVote('${p}')">${SK3(P[p],34)} ${NP(P[p])}</div>`).join('')+`<div class="vote${vt[me]==='skip'?' sel':''}" onclick="mhVote('skip')">⏭️ تخطّي — ما في جاسوس واضح</div>`:'<p class="note">🚪 تم إقصاؤك — بتتفرج</p>')+chips(act,p=>vt[p]?' ✅':' ⏳')}
@@ -3714,6 +3844,457 @@ setInterval(()=>{const d=data;if(!d||d.type!=='fb'||!d.fb)return;fbHost(d);const
   try{return await Promise.race([f.apply(this,a),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),22000))])}
   catch(e){console.error(n,e);if(!data)room=null;toast(netErr(e))}
   finally{busy=0}}});
+
+/* ===== v6: توسعة المحتوى (دفعة أ) ===== */
+ENDINGS.push(...[
+["أب (Up)","عجوز أرمل بيربط آلاف البالونات ببيته وبيطير فيه لأمريكا الجنوبية، وبيكتشف إنه في كشّاف صغير متخبّي على الشرفة...","البيت بيستقر جنب الشلالات اللي حلمت فيها زوجته، والعجوز بيحضر حفل تكريم الكشّاف كأنه جدّه وبياكلوا آيس كريم على الرصيف."],
+["كوكو","ولد مكسيكي بيحلم يصير موسيقي رغم إن عيلته بتمنع الموسيقى، وبليلة عيد الموتى بيلاقي حاله بعالم الأموات...","بيرجع ويغني «تذكّريني» لجدته العجوز كوكو، فبتتذكر أبوها الحقيقي وما بينمحى من الذاكرة، والعيلة بترجع تحب الموسيقى."],
+["زوتوبيا","أول أرنبة شرطية بمدينة حيوانات بتحقق باختفاء حيوانات مفترسة، ومضطرة تشتغل مع ثعلب محتال...","بيكتشفوا إن نائبة العمدة، النعجة اللطيفة، هي اللي ورا كل شي، والثعلب بيصير شرطي وشريك الأرنبة."],
+["قلباً وقالباً (Inside Out)","مشاعر بنت صغيرة (الفرح والحزن والغضب...) بتعيش جوّا راسها، ولما تنقل البنت لمدينة جديدة بيضيع الفرح والحزن بعيد عن غرفة التحكم...","الفرح بيفهم إن الحزن مهم، والبنت بتبكي قدام أهلها وبيحضنوها، وبتتكوّن ذكرى جديدة فيها فرح وحزن مع بعض."],
+["شركة المرعبين المحدودة","وحوش بتخوّف الأطفال عشان تولّد طاقة لمدينتها، لحد ما بنت صغيرة بتتسلل لعالمهم...","الوحوش بيكتشفوا إن الضحك بيولّد طاقة أكبر من الصراخ، وسولي بيرجع يزور البنت «بو» من بابها."],
+["الخارقون (The Incredibles)","عيلة أبطال خارقين عايشة متخبية كناس عاديين، لحد ما الأب بيرجع يشتغل بالسر وبيوقع بفخ عدو قديم...","العيلة كلها بتتعاون وبتهزم الروبوت الضخم، والشرير بينسحب لمحرك الطيارة بسبب عباءته، وبالآخر بيطلع شرير جديد من تحت الأرض."],
+["الأبطال الستة (Big Hero 6)","مراهق عبقري بيخسر أخوه بحريق، وبيلاقي روبوت طبي منفوخ اسمه بايماكس تركه أخوه...","بايماكس بيضحي بحاله ليطلع الولد والبنت من البوابة، والولد بيلاقي شريحة بايماكس بقبضة الصاروخ وبيرجع يبنيه."],
+["رابونزل (Tangled)","أميرة بشعر سحري طويل محبوسة ببرج من 18 سنة، وبيدخل عليها لص هربان...","اللص بيقص شعرها فبتنتهي قوته السحرية والساحرة بتشيخ وتختفي، ودمعة رابونزل بترجّع اللص للحياة."],
+["مولان","بنت صينية بتتنكر كرجل وبتنضم للجيش بدل أبوها العجوز، ومعها تنين صغير مزعج...","بتهزم قائد الغزاة بالألعاب النارية وبتنقذ الإمبراطور، والإمبراطور وكل الشعب بينحنوا إلها."],
+["حورية البحر الصغيرة","حورية بتعشق أمير إنسان وبتعطي صوتها لساحرة البحر مقابل رجلين...","الأمير بيطعن الساحرة بمقدمة السفينة، وأبو الحورية بيحوّلها لإنسانة وبتتزوج الأمير."],
+["الحاسة السادسة","طبيب نفسي بيحاول يساعد طفل بيقول إنه بيشوف الأموات حوالينه...","الطبيب بيكتشف إنه هو نفسه ميت من أول الفيلم، وإن الطفل كان بيشوفه كواحد من الأموات."],
+["فورست غامب","رجل طيب ذكاؤه محدود بيعيش أحداث أمريكا الكبرى بالصدفة، وطول عمره بيحب جيني...","جيني بتموت بعد ما يتزوجوا، وفورست بيربي ابنهم وبيوصّله لباص المدرسة، والريشة بتطير بالهوا."],
+["عرض ترومان","رجل عايش حياة عادية بمدينة صغيرة، بس بيبدأ يلاحظ إن كل شي حواليه غريب ومكرر...","بيكتشف إن حياته كلها برنامج تلفزيوني جوّا قبة ضخمة، وبيطلع من باب بالسما بعد ما يقول: «وإذا ما شفتكم: صباح الخير ومساء الخير وتصبحوا على خير»."],
+["العودة إلى المستقبل","مراهق بيرجع بالزمن لـ 1955 بسيارة عالم مجنون، وبالغلط بيخرّب لقاء أمه بأبوه...","بيرجّع أهله لبعض وبيرجع لـ 1985 بصاعقة على برج الساعة، وبيلاقي عيلته أحسن من قبل، والعالِم بيرجع بالسيارة يطلبه لمشكلة مع أولاده بالمستقبل."],
+["الفك المفترس","سمكة قرش عملاقة بتهاجم شاطئ سياحي بالصيف، وقائد الشرطة بيطلع بقارب صغير مع صياد وعالم بحار...","القائد بيطخ أسطوانة الأكسجين اللي بتم القرش فبينفجر، وبيرجع يسبح للشط مع عالم البحار."],
+["الخلاص من شاوشانك","مصرفي بيدخل السجن ظلم بتهمة قتل زوجته، وبيصاحب سجين قديم بيعرف يجيب أي شي من برّا...","بيهرب من نفق حفره 19 سنة ورا بوستر، وبيفضح فساد المدير، وصاحبه بيلحقه لشاطئ بالمكسيك."],
+["المصارع","قائد روماني بيتخان وبتنقتل عيلته، وبيصير عبد مصارع بالحلبات...","بيقتل الإمبراطور الظالم بالحلبة قدام الناس، وبيموت من جرحه، وبيرجع لعيلته بحقول القمح بعد الموت."],
+["بين النجوم (Interstellar)","الأرض بتموت وطيار سابق بيسافر عبر ثقب دودي يدوّر على كوكب جديد، وبيترك بنته الصغيرة...","بيوصل لمكان بخمس أبعاد ورا مكتبة بنته، وبيبعتلها المعادلة عن طريق عقارب الساعة، والبشرية بتنجو وبيلحق رفيقته لكوكب جديد."],
+["قراصنة الكاريبي","حداد شاب بيتحالف مع قرصان غريب الأطوار لينقذ بنت الحاكم من قراصنة ملعونين ما بيموتوا...","الحداد بيرجّع آخر قطعة ذهب بدمه فبتنفك اللعنة، والقرصان بيطخ القبطان الشرير، وبينجو من المشنقة وبيرجع على سفينته."],
+["إي تي","طفل بيلاقي مخلوق فضائي صغير ضايع بحديقة بيتهم، وبيخبيه عن أهله والحكومة...","بيطيروا بالبسكليتات بالسما ليهربوا، والفضائي بيرجع لسفينته وبيأشر على راس الطفل: «رح أكون هون»."],
+["كيف تدرّب تنينك","ابن زعيم الفايكنغ الضعيف بيصطاد تنين نادر، وبدل ما يقتله بيصاحبه...","بيهزموا التنين الأكبر مع بعض، والولد بيخسر رجله وبيركّبوله رجل صناعية زي ذيل تنينه، والقرية بتصير تعيش مع التنانين."],
+["مدغشقر","أسد ونمر مخطط وزرافة وفرس نهر بيهربوا من حديقة نيويورك وبيلاقوا حالهم بجزيرة بأفريقيا...","الأسد بيسيطر على جوعه وبياكل سوشي بدل أصحابه، وبيطلعوا بالسفينة للرجعة، والبطاريق بيكتشفوا إن البنزين خلص."],
+["إنكانتو","عيلة سحرية بكولومبيا كل واحد فيها عنده موهبة، إلا بنت وحدة ما عندها شي، والبيت السحري بيبدأ يتشقق...","البيت بينهار، والجدة بتتصالح مع البنت، والعيلة كلها بتعيد بناء البيت بإيديها والبنت بتحط مقبض الباب فبيرجع السحر."],
+["روح (Soul)","مدرّس موسيقى بيحلم بالجاز، وبنفس يوم فرصته الكبيرة بيوقع بحفرة وروحه بتطلع من جسمه...","بيعطي شارته لروح صغيرة لتعيش، وبينعطى فرصة ثانية للحياة، وبيقرر يعيش كل دقيقة."],
+["المخطوفة (Spirited Away)","بنت عمرها 10 سنين بتدخل عالم أرواح غامض، وأهلها بيتحولوا لخنازير بعد ما أكلوا أكل الأرواح...","بتعرف إنه ولا خنزير من القطيع هو أهلها، فبتتحرر هي وأهلها، وصاحبها الفتى بيتذكر اسمه الحقيقي كروح نهر."],
+["ألعاب الجوع","بنت بتتطوع بدل أختها الصغيرة بلعبة تلفزيونية قاتلة لازم يضل فيها ناجي واحد بس...","هي وزميلها بيهددوا ياكلوا توت سام مع بعض، فالمنظمين بيعلنوا الاثنين فائزين."],
+["المنبوذ (Cast Away)","موظف شحن بتسقط طيارته وبيعيش 4 سنين لحاله على جزيرة، وصاحبه الوحيد كرة طايرة اسمها ويلسون...","بيرجع ليلاقي حبيبته متزوجة، وبيوصّل آخر طرد لصاحبته، وبيوقف على مفترق طرق بيختار وين يروح."],
+["روكي","ملاكم مغمور بفيلادلفيا بتجيه فرصة نادرة يلاعب بطل العالم بمباراة استعراضية...","بيخسر بقرار الحكام بس بيصمد الجولات كلها، وبيصرخ باسم حبيبته «أدريان!» بنص الحلبة."],
+["ساحر أوز","بنت من كانساس بيشيلها إعصار لأرض سحرية، وبتمشي على طريق أصفر مع فزاعة ورجل صفيح وأسد جبان...","بتطقطق كعبين حذائها الأحمر وبتقول «ما في مكان زي البيت»، وبتصحى بسريرها محاطة بعيلتها."],
+["كينغ كونغ","فريق تصوير بيروح لجزيرة غامضة، وبيلاقوا غوريلا عملاقة بيخطفوها لنيويورك ليعرضوها...","الغوريلا بتطلع على قمة مبنى إمباير ستيت والطيارات بتطخها فبتوقع، و«الجمال هو اللي قتل الوحش»."],
+["هرقل","ابن إله بيتخطف وهو صغير وبيعيش كإنسان قوي، ولازم يثبت إنه بطل حقيقي ليرجع للأوليمب...","بينزل للعالم السفلي ليرجّع روح حبيبته وبيصير إله، بس بيختار يعيش إنسان معها على الأرض."]
+].map(([t,x,r])=>(REAL[t]=r,{t,x})));
+
+SITUATIONS.push("عزمت حالك على عشاء وطلع إنو المعزوم بس صاحب العيد ميلاد","نزلت عالسوق بشبشب وطلع أول شخص شفته مديرك","حكيت نكتة بالاجتماع وما حدا ضحك غيرك","طلبت من الجرسون الفاتورة وطلع صاحبك دافع من ساعة","لبست أحسن تيابك للمقابلة وطلعت مقابلة أونلاين بالصوت بس","وقفت تصلّح الستالايت عالسطح ونزلت المطر","حطيت المنبه على 7 وصحيت الساعة 12 الظهر يوم الامتحان","عملت لايك بالغلط لصورة عمرها 6 سنين","شكرت المدرّس على العلامة وطلع مخطئ بجمعها","دخلت المصعد وصار فيه 12 شخص وإنت آخر واحد","فتحت كيس الشيبس بالسينما بأكثر لحظة هدوء","قرأت رسالة صوتية بالغلط على السبيكر قدام عيلتك","جيت تدفع وطلعت البطاقة مرفوضة والطابور طويل","طلبت أكل من تطبيق ووصل لبيت الجيران","نسيت إنك فاتح المايك وإنت بتشتكي من الاجتماع","سمعت أهلك بيقولوا «في مفاجأة» وطلعت عزومة عمّتك","تحمست لمباراة وطلعت مأجلة لبكرا","رجعت من السفر ولقيت النبتة الوحيدة اللي عندك ميتة","حكيت «اسمعوا هالأغنية» وطلعت أغنية ثانية محرجة","استيقظت على 47 رسالة بالجروب وكلها عنك","خبّرت الكل إنك بتعرف تطبخ وطلبوا منك تعزمهم","دخلت عالغرفة الغلط بالمستشفى ومعك ورد","وصلت أول واحد على الموعد بعد ما الكل قال إنو رح يتأخر","فتحت الباب للدليفري وإنت لابس روب ومناشف عراسك","حاولت تفتح علبة مخلل قدام الضيوف وما انفتحت","صوّرت فيديو كامل وانتبهت إنك ما ضغطت تسجيل","سألت حدا «إمتى موعد الولادة؟» وطلعت مش حامل","طلبت قهوة بدون سكر واكتشفت إنها شاي حلو","عرفت إنو الكل كان عارف بالسر إلا إنت","ركبت التكسي وقلتله عنوان بيتك القديم من 5 سنين");
+
+PITCHES.push(['p','ساعة منبه بتصحّيك بعد الموعد بساعة'],['p','كاسة شاي بتبرد لحالها بثانية'],['p','بطانية قصيرة ما بتغطي الرجلين'],['p','مخدة محشية حجار للنوم العميق'],['p','موبايل شاشته من ورا'],['p','كفوف شتوية بدون أصابع ولا كف'],['p','شبشب بيصفّر مع كل خطوة'],['p','قلم أحمر بيكتب أخضر'],['p','سماعة بتشغّل نفس الأغنية للأبد'],['p','شوكة طرية زي الإسفنج'],['p','مكواة بتكرمش التياب'],['p','نظارة بتكبّر كل شي إلا اللي بدك تشوفه'],['p','طابعة بتطبع بس صور قطط'],['p','كيس زبالة مثقوب من تحت'],['p','شاشة تلفزيون دائرية'],
+['e','عذر لصاحبك ليش رحت عالمطعم اللي وعدته فيه بدونه'],['e','عذر لعيلتك ليش طلبت أكل وما جبت إلك ولهم'],['e','عذر للمدرب ليش غبت عن التمرين 3 أسابيع'],['e','عذر لأختك ليش لبست تيابها الجديدة قبلها'],['e','عذر لجارتك ليش القطة دخلت بيتها مع إنها قطتك'],['e','عذر للعريس ليش نسيت الهدية بالسيارة'],['e','عذر للمعلم ليش الواجب مكتوب بخط أمك'],['e','عذر لأبوك ليش فاتورة النت 3 أضعاف'],['e','عذر للمدير ليش ضيّعت مفتاح المكتب'],['e','عذر لصاحبك ليش رجعتله السيارة بدون مراية'],['e','عذر لستّك ليش ما أكلت من أكلها'],['e','عذر لزملائك ليش ما شاركت بمشروع الجامعة'],['e','عذر لأمك ليش الحمّام صار بركة'],['e','عذر للجيران ليش الطابة كسرت شبّاكهم مرتين'],['e','عذر لحالك ليش فتحت الثلاجة عشر مرات الليلة']);
+
+SECRETS.push("أكتر شي سويته عشان ما تروح عالمدرسة؟","أغرب أكلة بتحبها وما بتعترف؟","موقف ضحكت فيه وكان لازم تبكي؟","شو أكتر تطبيق بتضيّع وقتك فيه؟","أغرب مكان ضعت فيه؟","مين أول حدا بتتصل فيه لما تتورط؟","أكتر شي بتحسد صاحبك عليه؟","أطول وقت قعدته بدون موبايل؟","أسوأ نصيحة أخدتها وطبقتها؟","شو الشي اللي بتعرفه وما حدا بيعرفه عنك؟","أكبر مقلب عملته بحدا؟","أكبر مقلب انعمل فيك؟","أكتر موقف بكّاك من الضحك؟","شي عملته وإنت فاكر حالك بطل وطلع غلط؟","أغرب حوار صار معك مع غريب؟","شو آخر شي بحثت عنه على يوتيوب؟","موهبة غريبة عندك ما حدا بيعرفها؟","أكتر أكلة بتطبخها وبتفشل فيها؟","أكتر شخص مشهور بتتمنى تقابله؟","أغرب سبب زعلت فيه من حدا؟","شو أكتر كلمة بتقولها بدون ما تحس؟","أطول مكالمة عملتها بحياتك ومع مين؟","أول شي اشتريته من مصروفك؟","حلم بتشوفه أكتر من مرة؟","شي بتعمله كل ليلة قبل النوم؟","أكتر هدية فرحتك بحياتك؟","موقف حسيت فيه إنك عبقري؟","شي بتخاف تحكيه لأهلك لهلأ؟","أغرب شي صار معك بالمطار أو بالسفر؟","لو بدك تغير اسمك، شو بتختار؟");
+
+SCN.push("🦀🏦💍","🐫🎡🧁","👮🦄🍿","🐊🛁📚","🧓🛹🏆","🐼🚒🎂","🦉🎬🍝","🐢✈️🎒","🧛🏊🍦","🐰🏗️🎸","👻🛒🥖","🦍🎻🚲","🐟🏫🪁","🧜🏜️📱","🦩🚜☕","🐷🎭🛰️","🤠🍣🛗","🦔🚀🎤","🐿️⚖️🍔","🐐🏟️🎩","🦓🧺🌧️","🦜📺🎲","🐌🏁🔥","👸🛵🐫","🦞🎓🌋","🐶🧑‍🚀🧀","🐞🏰💻","🦘🛍️🚿","🦕🎈🏙️","🐨🚑🎨");
+
+CH.push(
+{n:"أكلات حلويات",w:"كنافة بقلاوة قطايف معمول هريسة أم_علي بسبوسة كيك دونات بوظة كريب وافل تشيزكيك تيراميسو مهلبية رز_بحليب عوامة غريبة كرواسون بان_كيك شوكولاتة_ساخنة ماكرون حلاوة_طحينية ناتشوز_حلو".split(' ')},
+{n:"أشياء بالبحر",w:"سمكة_قرش أخطبوط مرجان دلفين قارب غواصة صدفة نجمة_بحر سلطعون موجة منارة شبكة_صيد مرساة حوت قنديل_بحر جزيرة رمل لؤلؤة سفينة_قراصنة غطاس كنز ميناء شراع سلحفاة_بحرية".split(' ')},
+{n:"أبطال وشخصيات",w:"سوبرمان باتمان سبايدرمان علاء_الدين سندباد شرلوك_هولمز ماريو سونيك بيكاتشو ميكي_ماوس سبونج_بوب توم_وجيري كابتن_ماجد غرندايزر هالك ثور الجوكر هاري_بوتر شريك نيمو إلسا بوز_يطير ووودي".split(' ')},
+{n:"مطبخ وأدوات طبخ",w:"طنجرة مقلاة سكين ملعقة_خشب فرن ميكرويف خلاط ثلاجة غلاية صينية مصفاة مبشرة شوكة قدر_ضغط ميزان صحن كاسة إبريق_شاي فناجين ولاعة مريول_مطبخ نشافة مرطبان غسالة_صحون".split(' ')},
+{n:"أشياء بالمستشفى والصيدلية",w:"إبرة سرير ممرضة جبس أشعة كمامة سماعة_طبيب حبوب شراب_كحة لاصق ميزان_حرارة كرسي_متحرك إسعاف عملية تحليل_دم غرفة_انتظار وصفة مرهم معقم فيتامين قطن ضماد طبيب_أسنان نظارة_طبية".split(' ')},
+{n:"أشياء بالعرس",w:"عريس عروس زفة دبكة طبل كيكة خاتم فستان_أبيض بدلة قاعة مصور زغاريد حنة ورد سيارة_مزينة مطرب رقصة_أولى بطاقة_دعوة ضيوف كنافة_العرس تصفيق بوفيه شهر_عسل هدايا".split(' ')}
+);
+
+PCT.push(
+["كم بالمئة من سطح الكرة الأرضية مغطى بالمحيطات والبحار؟",71,"حوالي 71% من سطح الأرض ماء، والباقي (29%) يابسة."],
+["كم بالمئة من ماء الأرض مالح (بالمحيطات والبحار)؟",97,"حوالي 97% من ماء الأرض مالح، والماء العذب أقل من 3% وأغلبه متجمد."],
+["كم بالمئة من الهواء اللي بنتنفسه نيتروجين؟",78,"الهواء الجاف حوالي 78% نيتروجين و21% أكسجين والباقي غازات أخرى."],
+["كم بالمئة من الهواء اللي بنتنفسه أكسجين؟",21,"الأكسجين حوالي 21% من الهواء الجاف."],
+["كم بالمئة من جسم الإنسان البالغ ماء تقريباً؟",60,"جسم الإنسان البالغ حوالي 60% ماء، والنسبة أعلى عند الأطفال."],
+["كم بالمئة من الذهب في خاتم عيار 18؟",75,"العيار 24 هو ذهب صافٍ، فعيار 18 يعني 18 من 24 = 75% ذهب."],
+["كم بالمئة من الذهب في قطعة عيار 21؟",88,"21 من 24 = 87.5%، يعني تقريباً 88%."],
+["كم بالمئة من عظام جسم الإنسان موجودة في اليدين والقدمين؟",52,"في الجسم 206 عظمة، منها 106 بالكفين والقدمين، يعني حوالي 52%."],
+["كم بالمئة من مساحة اليابسة تغطيها قارة آسيا؟",30,"آسيا أكبر قارة، ومساحتها حوالي 30% من يابسة الأرض."],
+["كم بالمئة من سكان العالم يعيشون في آسيا؟",59,"حوالي 59–60% من سكان العالم يعيشون في آسيا."],
+["كم بالمئة من أيام السنة العادية هي أيام شهر رمضان (30 يوم)؟",8,"30 يوم من 365 يوم = حوالي 8%."],
+["كم بالمئة من دقائق اليوم هي ساعة واحدة؟",4,"ساعة من 24 ساعة = حوالي 4.2%."],
+["إذا نمت 8 ساعات باليوم، كم بالمئة من عمرك بتقضيه نايم؟",33,"8 من 24 = الثلث، يعني حوالي 33%."],
+["كم بالمئة من الشطرنج قطع جنود (بيادق) في بداية اللعبة؟",50,"في البداية 32 قطعة، منها 16 بيدق، يعني 50%."],
+["كم بالمئة من أوراق الشدة (52 ورقة) لونها أحمر؟",50,"الكبة والديناري حمر: 26 من 52 = 50%."],
+["كم بالمئة من أوراق الشدة (52 ورقة) هي صور (شايب، بنت، ولد)؟",23,"12 ورقة صور من 52 = حوالي 23%."],
+["كم بالمئة من الحروف العربية (28 حرف) فيها نقاط؟",54,"15 حرف منقوط من 28 (ب ت ث ج خ ذ ز ش ض ظ غ ف ق ن ي) = حوالي 54%."],
+["كم بالمئة من دول العالم المعترف فيها بالأمم المتحدة (193) عضو بالجامعة العربية (22)؟",11,"22 من 193 = حوالي 11%."],
+["كم بالمئة من الشمس عبارة عن هيدروجين (بالكتلة)؟",73,"الشمس حوالي 73% هيدروجين و25% هيليوم بالكتلة."],
+["كم بالمئة من الحمض النووي متطابق بين الإنسان والشمبانزي تقريباً؟",99,"التطابق حوالي 98–99% حسب طريقة المقارنة."],
+["كم بالمئة من مباريات كأس العالم 2022 (64 مباراة) كانت بدور المجموعات؟",75,"48 مباراة مجموعات من 64 = 75%."],
+["كم بالمئة من لاعبي فريق كرة القدم بالملعب حرّاس مرمى؟",9,"حارس واحد من 11 = حوالي 9%."],
+["كم بالمئة من أيام الأسبوع هي عطلة نهاية الأسبوع (يومين)؟",29,"2 من 7 = حوالي 29%."],
+["كم بالمئة من سنة كاملة هو شهر شباط في السنة العادية (28 يوم)؟",8,"28 من 365 = حوالي 7.7%، يعني تقريباً 8%."],
+["كم بالمئة من كواكب المجموعة الشمسية (8) أكبر من الأرض؟",50,"المشتري وزحل وأورانوس ونبتون أكبر من الأرض: 4 من 8 = 50%."],
+["كم بالمئة من عمر الإنسان (80 سنة) بيقضيه بالمدرسة لو درس 12 سنة؟",15,"12 من 80 = 15%."],
+["كم بالمئة من المثلث متساوي الأضلاع زواياه حادة؟",100,"زواياه الثلاث كل وحدة 60 درجة، يعني كلها حادة: 100%."],
+["كم بالمئة من الدائرة هي زاوية قائمة (90 درجة)؟",25,"90 من 360 درجة = 25%."],
+["كم بالمئة هي نسبة الماء في الخيار تقريباً؟",96,"الخيار من أكثر الخضار مائيةً: حوالي 95–96% ماء."],
+["كم بالمئة من مساحة الأرض اليابسة تغطيها الصحارى تقريباً؟",33,"الصحارى (الحارة والباردة) بتغطي حوالي ثلث يابسة الأرض."]
+);
+
+/* إزالة التكرار من البنوك القديمة */
+(()=>{const dd=(A,k)=>{const s=new Set();for(let i=A.length-1;i>=0;i--){}const out=[];A.forEach(x=>{const key=k(x);if(!s.has(key)){s.add(key);out.push(x)}});A.length=0;A.push(...out)};
+ const nz=t=>String(t).replace(/[\sً-ْ«»"'؟?!.،,]/g,'');
+ dd(ENDINGS,e=>nz(e.t));dd(SITUATIONS,nz);dd(PITCHES,p=>nz(p[1]));dd(SECRETS,nz);dd(SCN,x=>x);dd(PCT,p=>nz(p[0]));dd(CH,c=>nz(c.n))})();
+
+/* ===== v6: أسئلة جديدة لمملكة المعلومات ورهينة المليون (مع شرح) ===== */
+(()=>{const H=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,17);
+ const M=[
+ ['سهل','علوم','أي كوكب يُعرف بالكوكب الأحمر؟','المريخ',['الزهرة','المشتري','عطارد'],'لونه الأحمر سببه أكسيد الحديد (الصدأ) المنتشر بتربته.'],
+ ['سهل','علوم','كم عدد أرجل العنكبوت؟','8',['6','10','12'],'العنكبوت من العنكبيات وله 8 أرجل، أما الحشرات فلها 6.'],
+ ['سهل','جغرافيا','في أي قارة يقع معظم مساحة مصر؟','أفريقيا',['آسيا','أوروبا','أستراليا'],'معظم مصر في شمال شرق أفريقيا، وشبه جزيرة سيناء في آسيا.'],
+ ['سهل','أدب ولغة','ما جمع كلمة «كتاب»؟','كُتُب',['كتابات','أكتاب','كواتب'],'جمع التكسير لكلمة كتاب هو كُتُب.'],
+ ['سهل','رياضة','كم لاعباً لكل فريق داخل ملعب كرة السلة؟','5',['6','7','11'],'كل فريق يلعب بخمسة لاعبين داخل الملعب.'],
+ ['سهل','تكنولوجيا','أي شركة تطوّر نظام تشغيل أندرويد؟','جوجل',['آبل','مايكروسوفت','سامسونج'],'اشترت جوجل شركة أندرويد عام 2005 وتطوّر النظام منذ ذلك الحين.'],
+ ['سهل','الأردن والعالم العربي','على أي بحر تقع مدينة العقبة الأردنية؟','البحر الأحمر',['البحر المتوسط','البحر الميت','بحر العرب'],'العقبة على خليج العقبة، وهو ذراع شمالي من البحر الأحمر.'],
+ ['سهل','حساب وذكاء','ما ناتج 12 × 12؟','144',['124','132','154'],'12 × 12 = 144، ويسمى هذا العدد «غُرُس» (دزينة دزينات).'],
+ ['سهل','تاريخ','من أول إنسان مشى على سطح القمر؟','نيل آرمسترونغ',['باز ألدرين','يوري غاغارين','مايكل كولينز'],'نزل آرمسترونغ على القمر عام 1969 في رحلة أبولو 11، ولحقه ألدرين.'],
+ ['سهل','ثقافة عامة','كم دقيقة في الساعة الواحدة؟','60',['100','30','90'],'الساعة 60 دقيقة، والدقيقة 60 ثانية.'],
+ ['متوسط','علوم','ما العنصر الكيميائي الذي رمزه Fe؟','الحديد',['الفلور','الفضة','الرصاص'],'الرمز Fe من الاسم اللاتيني للحديد Ferrum.'],
+ ['متوسط','جغرافيا','ما عاصمة أستراليا؟','كانبرا',['سيدني','ملبورن','بيرث'],'سيدني أكبر مدينة، لكن العاصمة كانبرا التي بُنيت كحل وسط بين سيدني وملبورن.'],
+ ['متوسط','تاريخ','في أي عام سقط جدار برلين؟','1989',['1985','1991','1979'],'سقط الجدار في 9 نوفمبر 1989، وتوحدت ألمانيا عام 1990.'],
+ ['متوسط','أدب ولغة','من مؤلف كتاب «رسالة الغفران»؟','أبو العلاء المعري',['الجاحظ','المتنبي','ابن المقفع'],'كتبها الشاعر والفيلسوف أبو العلاء المعري ردّاً على رسالة ابن القارح.'],
+ ['متوسط','فن وترفيه','من رسم لوحة «ليلة النجوم»؟','فان غوخ',['كلود مونيه','بابلو بيكاسو','سلفادور دالي'],'رسمها الهولندي فينسنت فان غوخ عام 1889.'],
+ ['متوسط','رياضة','أي منتخب فاز بكأس العالم 2010 في جنوب أفريقيا؟','إسبانيا',['هولندا','ألمانيا','البرازيل'],'فازت إسبانيا على هولندا 1-0 بهدف إنييستا في الوقت الإضافي.'],
+ ['متوسط','تكنولوجيا','إلى ماذا يشير اختصار CPU في الحاسوب؟','وحدة المعالجة المركزية',['وحدة التخزين','الذاكرة العشوائية','بطاقة الرسوميات'],'CPU اختصار Central Processing Unit، وهي «عقل» الحاسوب.'],
+ ['متوسط','الأردن والعالم العربي','أي أديب عربي فاز بجائزة نوبل للآداب عام 1988؟','نجيب محفوظ',['طه حسين','توفيق الحكيم','يوسف إدريس'],'نجيب محفوظ هو العربي الوحيد الفائز بنوبل للآداب حتى الآن.'],
+ ['متوسط','علوم','كم عدد الأسنان الدائمة عند الإنسان البالغ عادة؟','32',['28','30','36'],'32 سناً بما فيها أضراس العقل الأربعة.'],
+ ['متوسط','حساب وذكاء','عمر أحمد ضعف عمر سامي، ومجموع عمريهما 36 سنة. كم عمر سامي؟','12',['18','10','14'],'سامي = س، أحمد = 2س، إذن 3س = 36 فـ س = 12.'],
+ ['صعب','علوم','ما أكثر غاز وفرة في الغلاف الجوي لكوكب المريخ؟','ثاني أكسيد الكربون',['النيتروجين','الأرغون','الأكسجين'],'غلاف المريخ الرقيق حوالي 95% ثاني أكسيد الكربون.'],
+ ['صعب','جغرافيا','أي دولة تضم أكبر عدد من البحيرات في العالم؟','كندا',['روسيا','فنلندا','الولايات المتحدة'],'في كندا مئات آلاف البحيرات، أي أكثر من نصف بحيرات العالم.'],
+ ['صعب','تاريخ','في أي معركة انهزم نابليون هزيمته الأخيرة عام 1815؟','واترلو',['أوسترليتز','لايبزيغ','بورودينو'],'هُزم في واترلو (بلجيكا اليوم) أمام ويلينغتون وبلوخر ونُفي إلى سانت هيلانة.'],
+ ['صعب','أدب ولغة','أي بحر شعري تفعيلاته: فعولن مفاعيلن فعولن مفاعيلن؟','الطويل',['البسيط','الكامل','الوافر'],'هذه تفعيلات البحر الطويل، وهو من أكثر بحور الشعر العربي القديم استعمالاً.'],
+ ['صعب','علوم','ما أصغر عظمة في جسم الإنسان؟','الركاب',['المطرقة','السندان','العصعص'],'الركاب عظمة صغيرة في الأذن الوسطى طولها حوالي 3 ملم.'],
+ ['صعب','رياضة','كم لقباً لدوري أبطال أوروبا حققه ريال مدريد حتى نهاية 2024؟','15',['13','14','12'],'لقبه الخامس عشر كان عام 2024 بالفوز على بوروسيا دورتموند 2-0.'],
+ ['صعب','تكنولوجيا','في أي عام أعلنت آبل عن أول هاتف آيفون؟','2007',['2005','2008','2010'],'أعلن عنه ستيف جوبز في يناير 2007 وطُرح في يونيو من العام نفسه.'],
+ ['صعب','فن وترفيه','من مؤلف رواية «مئة عام من العزلة»؟','غابرييل غارسيا ماركيز',['خورخي لويس بورخيس','بابلو نيرودا','ماريو بارغاس يوسا'],'كتبها الكولومبي ماركيز عام 1967، ونال نوبل للآداب عام 1982.'],
+ ['صعب','الأردن والعالم العربي','أي مدينة أثرية أردنية تُلقّب بـ«بومبي الشرق»؟','جرش',['البترا','أم قيس','عجلون'],'جرش من أفضل المدن الرومانية المحفوظة خارج إيطاليا، لذلك تُشبَّه ببومبي.'],
+ ['صعب','حساب وذكاء','ما العدد التالي في السلسلة: 2، 3، 5، 7، 11، ...؟','13',['12','15','14'],'هذه الأعداد الأولية، والعدد الأولي التالي بعد 11 هو 13.']];
+ const N=[
+ ['سهل','حساب وذكاء','كم يوماً في السنة الكبيسة؟',366,'يوم','السنة الكبيسة فيها 29 شباط، أي 366 يوماً.'],
+ ['سهل','جغرافيا','كم عدد قارات العالم حسب التقسيم الأشهر؟',7,'قارات','آسيا، أفريقيا، أمريكا الشمالية، أمريكا الجنوبية، القارة القطبية الجنوبية، أوروبا، أستراليا.'],
+ ['سهل','حساب وذكاء','كم ثانية في الساعة الواحدة؟',3600,'ثانية','60 دقيقة × 60 ثانية = 3600 ثانية.'],
+ ['سهل','رياضة','كم لاعباً لكل فريق داخل ملعب كرة القدم؟',11,'لاعب','11 لاعباً بينهم حارس المرمى.'],
+ ['سهل','حساب وذكاء','كم ضلعاً للشكل السداسي؟',6,'أضلاع','السداسي له 6 أضلاع و6 زوايا، مثل خلايا شمع العسل.'],
+ ['سهل','أدب ولغة','كم حرفاً في الأبجدية العربية؟',28,'حرف','الحروف الهجائية العربية 28 حرفاً.'],
+ ['سهل','علوم','عند أي درجة مئوية يغلي الماء عند مستوى سطح البحر؟',100,'°م','يغلي الماء عند 100° مئوية تحت الضغط الجوي العادي.'],
+ ['سهل','علوم','كم لوناً في قوس قزح حسب التقسيم المشهور؟',7,'ألوان','أحمر، برتقالي، أصفر، أخضر، أزرق، نيلي، بنفسجي.'],
+ ['سهل','علوم','كم كوكباً في المجموعة الشمسية؟',8,'كواكب','بعد إعادة تصنيف بلوتو عام 2006 أصبحت الكواكب 8.'],
+ ['سهل','ثقافة عامة','كم شهراً في السنة الهجرية؟',12,'شهر','12 شهراً قمرياً تبدأ بمحرم وتنتهي بذي الحجة.'],
+ ['متوسط','علوم','كم عظمة في جسم الإنسان البالغ؟',206,'عظمة','الطفل يولد بحوالي 270 عظمة يندمج بعضها لتصبح 206.'],
+ ['متوسط','تاريخ','في أي عام نزل الإنسان على القمر لأول مرة؟',1969,'','رحلة أبولو 11 في يوليو 1969.'],
+ ['متوسط','ثقافة عامة','كم عدد سور القرآن الكريم؟',114,'سورة','أولها الفاتحة وآخرها الناس.'],
+ ['متوسط','الأردن والعالم العربي','كم دولة عضو في جامعة الدول العربية؟',22,'دولة','تأسست الجامعة عام 1945 وتضم اليوم 22 دولة.'],
+ ['متوسط','تاريخ','في أي عام افتُتحت قناة السويس للملاحة؟',1869,'','افتُتحت القناة في نوفمبر 1869 في عهد الخديوي إسماعيل.'],
+ ['متوسط','جغرافيا','كم يبلغ طول نهر النيل تقريباً بالكيلومتر؟',6650,'كم','النيل حوالي 6650 كم، ويتنافس مع الأمازون على لقب الأطول.'],
+ ['متوسط','علوم','ما درجة حرارة جسم الإنسان الطبيعية تقريباً بالمئوية؟',37,'°م','المتوسط حوالي 37° مئوية مع اختلاف بسيط بين الأشخاص.'],
+ ['متوسط','تكنولوجيا','في أي عام تأسست شركة جوجل؟',1998,'','أسسها لاري بيج وسيرجي برين عام 1998.'],
+ ['متوسط','ثقافة عامة','كم عضواً في مجلس الأمن الدولي؟',15,'عضو','5 أعضاء دائمين و10 غير دائمين يُنتخبون لسنتين.'],
+ ['متوسط','فن وترفيه','كم مفتاحاً في البيانو القياسي؟',88,'مفتاح','52 مفتاحاً أبيض و36 مفتاحاً أسود.'],
+ ['صعب','علوم','كم يبعد القمر عن الأرض في المتوسط بالكيلومتر؟',384400,'كم','متوسط المسافة حوالي 384,400 كم.'],
+ ['صعب','علوم','كم تبلغ سرعة الضوء تقريباً بالكيلومتر في الثانية؟',300000,'كم/ث','الدقيق 299,792 كم/ث، أي حوالي 300 ألف كم في الثانية.'],
+ ['صعب','جغرافيا','كم يبلغ ارتفاع برج خليفة في دبي بالمتر؟',828,'متر','برج خليفة 828 متراً، وهو أطول مبنى في العالم منذ 2010.'],
+ ['صعب','تاريخ','في أي عام عبر طارق بن زياد إلى الأندلس؟',711,'م','عبر طارق بن زياد المضيق الذي يحمل اسمه اليوم عام 711م.'],
+ ['صعب','علوم','كم عنصراً في الجدول الدوري المعتمد حالياً؟',118,'عنصر','آخر العناصر المعتمدة أوغانيسون ورقمه الذري 118.'],
+ ['صعب','الأردن والعالم العربي','كم تبلغ مساحة الأردن تقريباً بالكيلومتر المربع؟',89342,'كم²','مساحة الأردن حوالي 89,342 كم².'],
+ ['صعب','جغرافيا','كم متراً تقريباً تحت مستوى سطح البحر يقع شاطئ البحر الميت؟',430,'متر','شاطئ البحر الميت أخفض نقطة يابسة على الأرض، حوالي 430 متراً تحت سطح البحر، ويزداد انخفاضاً كل سنة.'],
+ ['صعب','تاريخ','في أي عام تقريباً بدأ غوتنبرغ الطباعة بالحروف المتحركة في أوروبا؟',1440,'','بدأ يوهانس غوتنبرغ تجاربه في الطباعة حوالي عام 1440، وطبع إنجيله الشهير حوالي 1455.'],
+ ['صعب','تاريخ','كم سنة استمرت الحرب العالمية الثانية؟',6,'سنوات','من 1939 إلى 1945.'],
+ ['صعب','حساب وذكاء','كم عدد الثواني في يوم كامل؟',86400,'ثانية','24 × 60 × 60 = 86,400 ثانية.']];
+ const nz=t=>String(t).replace(/[\sً-ْ«»"'؟?!.،,:]/g,'');const have=new Set(KINGDOM_BANK.map(q=>nz(q.question)));
+ let n=KINGDOM_BANK.length;const add=[];
+ M.forEach(([d,c,q,a,w,ex])=>{if(have.has(nz(q)))return;const o=[a,...w],h=H(q);for(let i=o.length-1;i>0;i--){const j=(h>>(i*3))%(i+1);[o[i],o[j]]=[o[j],o[i]]}
+  add.push({id:'KD'+String(++n).padStart(4,'0'),type:'mcq',category:c,difficulty:d,question:q,options:o,correctIndex:o.indexOf(a),answer:a,ex})});
+ N.forEach(([d,c,q,a,u,ex])=>{if(have.has(nz(q)))return;add.push({id:'KD'+String(++n).padStart(4,'0'),type:'numeric',category:c,difficulty:d,question:q,answer:a,unit:u,ex})});
+ KINGDOM_BANK.push(...add);KDB.push(...add.filter(q=>q.type==='mcq'));window.__kdAdded=add.length})();
+
+/* ===== v6: فئات جديدة لساعة الحسم ===== */
+Object.assign(FL_CATS,{
+ arabmk:{n:'🕌 معالم عربية',items:[
+  ['🏜️🏛️','المدينة الوردية المنحوتة بالصخر في الأردن',['البتراء','البترا','petra']],
+  ['🔺🔺🔺','ثلاثة أهرامات شهيرة قرب القاهرة',['أهرامات الجيزة','الأهرامات','الاهرامات','الجيزة']],
+  ['🗼🏙️','أطول مبنى في العالم في دبي',['برج خليفة','خليفة']],
+  ['🏛️🌳','مدينة رومانية بشارع أعمدة في شمال الأردن',['جرش']],
+  ['🕌🌊','مسجد ضخم في الدار البيضاء جزء منه فوق البحر',['مسجد الحسن الثاني','الحسن الثاني']],
+  ['🏛️🇱🇧','مدينة لبنانية فيها معبد باخوس وأعمدة جوبيتر',['بعلبك']],
+  ['🪨🇸🇦','مدينة سعودية أثرية فيها مقابر نبطية منحوتة (الحِجر)',['العلا','العلى','الحجر','مدائن صالح']],
+  ['🗿🇪🇬','تمثال برأس إنسان وجسم أسد',['أبو الهول','ابو الهول']],
+  ['🏛️🇹🇳','مدينة أثرية فينيقية قرب تونس العاصمة',['قرطاج']],
+  ['💧🧂','أخفض نقطة يابسة على وجه الأرض',['البحر الميت']]]},
+ inv:{n:'💡 اختراعات ومخترعين',items:[
+  ['💡','حسّن المصباح الكهربائي وأنتجه تجارياً',['اديسون','إديسون','توماس اديسون','edison']],
+  ['📞','يُنسب له اختراع الهاتف',['غراهام بيل','جراهام بيل','بيل','bell']],
+  ['✈️','أول طيران بطائرة بمحرك عام 1903',['الأخوان رايت','الاخوان رايت','رايت','wright']],
+  ['🧫💊','اكتشف البنسلين عام 1928',['فلمنغ','فليمنج','الكسندر فلمنغ','fleming']],
+  ['🍎⬇️','صاحب قوانين الحركة والجاذبية',['نيوتن','اسحاق نيوتن','newton']],
+  ['➗📐','عالم مسلم يُنسب له علم الجبر',['الخوارزمي','خوارزمي']],
+  ['👁️🔦','عالم مسلم رائد علم البصريات',['ابن الهيثم','الحسن بن الهيثم']],
+  ['⚛️⏳','صاحب النظرية النسبية',['اينشتاين','أينشتاين','انشتاين','einstein']],
+  ['🖨️📜','الطباعة بالحروف المتحركة في أوروبا',['غوتنبرغ','جوتنبرج','غوتنبرج','gutenberg']],
+  ['🚗🏭','خط إنتاج السيارات وسيارة موديل T',['فورد','هنري فورد','ford']]]},
+ prov:{n:'📜 أمثال شعبية',items:[
+  ['🐦✋🌳','عصفور باليد ولا ...',['عشرة على الشجرة','عشره على الشجره','عشرة عالشجرة']],
+  ['🗣️🥈🤐','إذا كان الكلام من فضة ...',['فالسكوت من ذهب','السكوت من ذهب']],
+  ['👀❤️','البعيد عن العين ...',['بعيد عن القلب']],
+  ['⏰⚔️','الوقت كالسيف ...',['ان لم تقطعه قطعك','إن لم تقطعه قطعك']],
+  ['🐒👀👩','القرد بعين أمه ...',['غزال']],
+  ['🍞🧂','بيناتنا ... وملح',['خبز','عيش']],
+  ['🧒👴','من شبّ على شيء ...',['شاب عليه','شاب عليه']],
+  ['🐢🏃','في التأني السلامة وفي العجلة ...',['الندامة','الندامه']],
+  ['✋👏','إيد وحدة ...',['ما بتصفق','ما بتزقف','لا تصفق']],
+  ['🏠👨‍👩‍👦','الجار قبل ...',['الدار']]]},
+ arabst:{n:'⭐ نجوم الكرة العرب',items:[
+  ['🇪🇬👑','الفرعون المصري نجم ليفربول',['محمد صلاح','صلاح','salah']],
+  ['🇩🇿🪄','جناح جزائري توّج بأمم أفريقيا 2019 ولعب لليستر والسيتي',['رياض محرز','محرز','mahrez']],
+  ['🇲🇦🧤','حارس المغرب بمونديال 2022 اللي وصل نصف النهائي',['بونو','ياسين بونو','بونو ياسين','bounou']],
+  ['🇲🇦⚡','ظهير أيمن مغربي لاعب باريس سان جيرمان',['أشرف حكيمي','اشرف حكيمي','حكيمي','hakimi']],
+  ['🇸🇦⚽🇦🇷','سجّل هدف فوز السعودية التاريخي على الأرجنتين 2022',['سالم الدوسري','الدوسري']],
+  ['🇯🇴🌟','نجم الأردن اللي وصل نهائي كأس آسيا 2023',['موسى التعمري','التعمري']],
+  ['🇪🇬❤️','أمير القلوب نجم الأهلي المصري',['أبو تريكة','ابو تريكة','محمد أبو تريكة']],
+  ['🇲🇦🎯','مهاجم مغربي سجّل برأسه بمرمى البرتغال بمونديال 2022',['يوسف النصيري','النصيري']],
+  ['🇩🇿🏆','المدرب اللي قاد الجزائر للقب أمم أفريقيا 2019',['جمال بلماضي','بلماضي']],
+  ['🇸🇦🔟','نجم الهلال والسعودية اللي لعب 4 كؤوس عالم (1994–2006)',['سامي الجابر','الجابر']]]}
+});
+
+
+/* ===== v6: تحديات جديدة (30 لكل نوع) ===== */
+FBQ.who.push(
+['كرة',['فرنسي ولد عام 1972 في مرسيليا','من أصول جزائرية','لعب لكان وبوردو ثم يوفنتوس وريال مدريد','سجل هدفين برأسه في نهائي 1998','طُرد في نهائي 2006 بعد نطحة'],'زين الدين زيدان',['ميشيل بلاتيني','تييري هنري','كريم بنزيما']],
+['كرة',['حارس إيطالي ولد عام 1978','قضى أغلب مسيرته مع يوفنتوس','فاز بكأس العالم 2006','لعب موسماً مع باريس سان جيرمان','اعتزل عام 2023 مع بارما'],'جانلويجي بوفون',['ديدا','فرانشيسكو تولدو','أنجيلو بيروتزي']],
+['كرة',['مهاجم فرنسي ولد عام 1977','بدأ مع موناكو','الهداف التاريخي لأرسنال','فاز بكأس العالم 1998 ويورو 2000','لعب لبرشلونة ثم نيويورك ريد بولز'],'تييري هنري',['دافيد تريزيغيه','نيكولا أنيلكا','كريم بنزيما']],
+['كرة',['لاعب وسط كرواتي ولد عام 1985','لعب لدينامو زغرب وتوتنهام','انضم لريال مدريد 2012','قاد كرواتيا لنهائي مونديال 2018','فاز بالكرة الذهبية 2018'],'لوكا مودريتش',['إيفان راكيتيتش','ماريو ماندزوكيتش','إيفان بيريشيتش']],
+['كرة',['مهاجم بولندي ولد عام 1988','لعب لدورتموند ثم بايرن ميونخ','سجل 5 أهداف في 9 دقائق عام 2015','سجل 41 هدفاً في موسم واحد بالبوندسليغا','انتقل لبرشلونة عام 2022'],'روبرت ليفاندوفسكي',['أركاديوس ميليك','ياكوب بلاشيكوفسكي','لوكاس بيشتشيك']],
+['كرة',['جناح مصري ولد عام 1992','بدأ مع المقاولون العرب','لعب لبازل وتشيلسي وفيورنتينا وروما','انضم لليفربول عام 2017','فاز مع ليفربول بالدوري ودوري الأبطال'],'محمد صلاح',['محمد النني','عمر مرموش','محمود تريزيغيه']],
+['أنمي',['نينجا شعره فضي','يغطي نصف وجهه بقناع','عنده شارينغان بعين وحدة','معلم الفريق السابع','صار الهوكاجي السادس'],'كاكاشي هاتاكي',['ميناتو','جيرايا','إيتاتشي']],
+['أنمي',['طالب ياباني عبقري','لقي دفتراً سقط من إله موت','يكتب أسماء المجرمين فيموتون','لقبه كيرا','يطارده المحقق L'],'لايت ياغامي',['L','ريوك','ميسا']],
+['أنمي',['محقق عبقري تحوّل لطفل','شرب سماً من منظمة سوداء','يعيش عند ران وأبوها','عنده ساعة تخدير وربطة عنق تغيّر الصوت','اسمه الحقيقي شينيتشي كودو'],'المحقق كونان',['كايتو كيد','هيجي هاتوري','الدكتور أغاسا']],
+['أنمي',['لاعب كرة قدم في أنمي شهير','اسمه بالعربي ماجد','زميله الحارس وليد','منافسه بسام','حلمه يفوز بكأس العالم'],'كابتن ماجد',['وليد','بسام','ياسين']],
+['أنمي',['محارب سايان بشعر شوكي','بياكل كميات ضخمة','بيتحول لسوبر سايان','بيركب سحابة طايرة','ابنه اسمه غوهان'],'غوكو',['فيجيتا','غوهان','ترانكس']],
+['أنمي',['شاب من مقاطعة شيغانشينا','شاف أمه تُؤكل من عملاق','انضم لفيلق الاستطلاع','بيقدر يتحول لعملاق','صديقة طفولته ميكاسا'],'إيرين ييغر',['أرمين أرليرت','ليفاي','راينر']],
+['تاريخ',['مجاهد ليبي لُقّب بشيخ الشهداء','قاوم الاحتلال الإيطالي حوالي 20 سنة','كان معلماً للقرآن','أُعدم عام 1931','قصته بفيلم أسد الصحراء'],'عمر المختار',['عبد القادر الجزائري','عبد الكريم الخطابي','أحمد عرابي']],
+['تاريخ',['ملكة من أصل مقدوني حكمت مصر','آخر ملوك البطالمة الفعليين','ارتبطت بيوليوس قيصر','ثم بمارك أنطونيو','هزمها أوكتافيوس في أكتيوم'],'كليوباترا',['نفرتيتي','حتشبسوت','زنوبيا']],
+['تاريخ',['سلطان عثماني شاب','حكم في القرن الخامس عشر','نقل السفن براً','فتح القسطنطينية 1453','لقبه الفاتح'],'محمد الفاتح',['سليمان القانوني','سليم الأول','مراد الثاني']],
+['تاريخ',['ملكة عربية حكمت تدمر','تحدّت روما في القرن الثالث','وسّعت مملكتها حتى مصر','أسرها الإمبراطور أورليان','تدمر اليوم في سوريا'],'زنوبيا',['بلقيس','كليوباترا','شجرة الدر']],
+['تاريخ',['قائد عسكري من كورسيكا','نصّب نفسه إمبراطوراً 1804','قاد حملة على مصر 1798','هُزم في واترلو','نُفي إلى سانت هيلانة'],'نابليون بونابرت',['لويس السادس عشر','شارل ديغول','دوق ويلينغتون']],
+['تاريخ',['ملك أردني ولد عام 1935','تولى سلطاته الدستورية 1953','حكم نحو 46 سنة','وقّع معاهدة السلام 1994','توفي عام 1999'],'الملك الحسين بن طلال',['الملك عبدالله الأول','الملك طلال','الملك عبدالله الثاني']],
+['علوم',['عالم إنجليزي ولد عام 1809','سافر على سفينة بيغل','زار جزر غالاباغوس','ألّف كتاب أصل الأنواع','صاحب نظرية الانتقاء الطبيعي'],'تشارلز داروين',['غريغور مندل','ألفرد والاس','لويس باستور']],
+['علوم',['عالم فرنسي ولد عام 1822','طوّر طريقة لتعقيم الحليب','الطريقة سُميت باسمه','طوّر لقاحاً ضد داء الكلب','من مؤسسي علم الأحياء الدقيقة'],'لويس باستور',['روبرت كوخ','إدوارد جينر','ماري كوري']],
+['علوم',['عالم مسلم ولد قرب بخارى','لقبه الشيخ الرئيس','ألّف القانون في الطب','دُرّس كتابه بأوروبا قروناً','عاش بين 980 و1037م'],'ابن سينا',['الرازي','ابن رشد','الفارابي']],
+['علوم',['عالم إيطالي ولد عام 1564','طوّر التلسكوب ورصد به السماء','اكتشف أكبر 4 أقمار للمشتري','أيّد دوران الأرض حول الشمس','حوكم بسبب آرائه'],'غاليليو غاليلي',['كوبرنيكوس','كبلر','تيخو براهي']],
+['علوم',['مخترع صربي أمريكي ولد عام 1856','اشتغل مع إديسون فترة قصيرة','طوّر أنظمة التيار المتردد','وحدة الفيض المغناطيسي باسمه','شركة سيارات كهربائية تحمل اسمه'],'نيكولا تسلا',['جورج وستنغهاوس','مايكل فاراداي','ألكسندر بيل']],
+['علوم',['عالمة بريطانية ولدت عام 1920','متخصصة بالتصوير بالأشعة السينية','التقطت «الصورة 51»','صورتها ساعدت بكشف بنية DNA','توفيت شابة عام 1958'],'روزاليند فرانكلين',['ماري كوري','دوروثي هودجكين','جين غودال']],
+['جغرافيا',['دولة في جنوب شرق آسيا','أكثر دولة إسلامية سكاناً','مكونة من آلاف الجزر','عاصمتها جاكرتا','فيها جزيرة بالي'],'إندونيسيا',['ماليزيا','الفلبين','تايلاند']],
+['جغرافيا',['دولة عربية بشمال أفريقيا','أكبر دولة أفريقية مساحة','عاصمتها على المتوسط','معظمها صحراء كبرى','استقلت عام 1962'],'الجزائر',['ليبيا','السودان','مصر']],
+['جغرافيا',['دولة في أمريكا الجنوبية','طويلة جداً وضيقة','فيها صحراء أتاكاما','عاصمتها سانتياغو','تطل على المحيط الهادئ'],'تشيلي',['بيرو','الأرجنتين','الإكوادور']],
+['جغرافيا',['دولة جزرية بالمحيط الهندي','قرب الساحل الشرقي لأفريقيا','رابع أكبر جزيرة بالعالم','موطن حيوانات الليمور','عاصمتها أنتاناناريفو'],'مدغشقر',['موريشيوس','سريلانكا','جزر القمر']],
+['جغرافيا',['دولة أوروبية صغيرة جداً','موجودة داخل روما','أصغر دولة في العالم','مقر البابا','فيها كاتدرائية القديس بطرس'],'الفاتيكان',['موناكو','سان مارينو','مالطا']],
+['جغرافيا',['دولة عربية خليجية','أرخبيل من الجزر','عاصمتها المنامة','جسر بيربطها بالسعودية','أصغر دولة عربية مساحة'],'البحرين',['قطر','الكويت','الإمارات']]);
+
+FBQ.link.push(
+['كرة',['ريفالدو • رونالدينيو • ليونيل ميسي'],'فازوا بالكرة الذهبية وهم لاعبو برشلونة',['لعبوا لريال مدريد','فازوا بكأس العالم','لعبوا بالدوري الإنجليزي']],
+['كرة',['أنفيلد • أولد ترافورد • الإمارات'],'ملاعب أندية بالدوري الإنجليزي',['ملاعب في إسبانيا','ملاعب منتخبات','ملاعب نهائيات كأس العالم']],
+['كرة',['فرنسا 1998 • إسبانيا 2010 • ألمانيا 2014'],'منتخبات فازت بكأس العالم',['منتخبات خسرت النهائي','استضافوا كأس العالم','فازوا باليورو بنفس السنة']],
+['كرة',['بيب غوارديولا • زين الدين زيدان • كارلو أنشيلوتي'],'فازوا بدوري الأبطال لاعبين ومدربين',['دربوا منتخب إسبانيا','دربوا بايرن ميونخ','لعبوا لريال مدريد']],
+['كرة',['الأهلي • الوداد • الترجي'],'أندية عربية فازت بدوري أبطال أفريقيا',['أندية سعودية','أندية من نفس الدولة','أندية تأسست بعد 2000']],
+['كرة',['ميروسلاف كلوزه • رونالدو نازاريو • غيرد مولر'],'من أكثر الهدافين بتاريخ كأس العالم',['فازوا بالكرة الذهبية','لعبوا لبرشلونة','حراس مرمى']],
+['أنمي',['ناروتو • ون بيس • بليتش'],'أنميات الشونين الثلاثة الكبار',['أنميات رياضية','أفلام استوديو جيبلي','أنميات رعب']],
+['أنمي',['المخطوفة • جاري توتورو • أميرة مونونوكي'],'أفلام استوديو جيبلي',['أنميات كرة قدم','أنميات شونين','مسلسلات بوكيمون']],
+['أنمي',['بيكاتشو • تشارمندر • سكويرتل'],'شخصيات بوكيمون',['شخصيات ديجيمون','شخصيات دراغون بول','شخصيات ون بيس']],
+['أنمي',['كابتن ماجد • سلام دانك • هايكيو!!'],'أنميات رياضية',['أنميات خيال علمي','أفلام جيبلي','أنميات طبخ']],
+['أنمي',['غوكو • فيجيتا • بيكولو'],'شخصيات دراغون بول',['شخصيات ناروتو','شخصيات ون بيس','شخصيات بليتش']],
+['أنمي',['إيرين ييغر • ميكاسا • ليفاي'],'شخصيات هجوم العمالقة',['شخصيات ديث نوت','شخصيات ناروتو','شخصيات ون بيس']],
+['تاريخ',['حطين • عين جالوت • اليرموك'],'معارك انتصر فيها المسلمون',['معارك الحرب العالمية','معارك نابليون','معارك بحرية']],
+['تاريخ',['الأبجدية الفينيقية • الكتابة المسمارية • الهيروغليفية'],'أنظمة كتابة قديمة',['لغات حديثة','أرقام رومانية','رموز موسيقية']],
+['تاريخ',['البتراء • تدمر • قرطاج'],'مدن أثرية عربية على قائمة التراث العالمي',['عواصم حالية','مدن بُنيت بالقرن العشرين','مدن أوروبية']],
+['تاريخ',['جورج واشنطن • أبراهام لنكولن • فرانكلين روزفلت'],'رؤساء أمريكيون',['ملوك بريطانيون','مخترعون','قادة فرنسيون']],
+['تاريخ',['الفراعنة • السومريون • البابليون'],'حضارات قديمة في الشرق الأوسط',['حضارات الأمريكيتين','ممالك أوروبية','حضارات شرق آسيا']],
+['تاريخ',['ماجلان • كولومبوس • فاسكو دا غاما'],'مستكشفون بحريون',['علماء فلك','قادة عسكريون','ملوك إسبان']],
+['علوم',['الهيليوم • النيون • الأرغون'],'غازات نبيلة',['فلزات قلوية','عناصر مشعة','هالوجينات']],
+['علوم',['الكبد • الكلية • البنكرياس'],'أعضاء داخلية في جسم الإنسان',['عظام الجمجمة','عضلات الذراع','أجزاء العين']],
+['علوم',['الزئبق • الذهب • الفضة'],'عناصر فلزية',['غازات','لا فلزات','مركبات عضوية']],
+['علوم',['الحوت • الخفاش • الدلفين'],'ثدييات',['أسماك','طيور','زواحف']],
+['علوم',['عطارد • الزهرة • المريخ'],'كواكب صخرية',['كواكب غازية','أقمار','نجوم']],
+['علوم',['نيوتن • أمبير • فولت'],'وحدات قياس سُميت بأسماء علماء',['أسماء كواكب','عناصر كيميائية','أقمار صناعية']],
+['جغرافيا',['الفرات • دجلة • الأردن'],'أنهار في الشرق الأوسط',['أنهار أوروبية','أنهار جافة تماماً','أنهار أفريقية']],
+['جغرافيا',['إيفرست • كي2 • كانغشينجونغا'],'أعلى ثلاث قمم في العالم',['براكين نشطة','جبال أوروبية','قمم أفريقية']],
+['جغرافيا',['اليابان • الفلبين • إندونيسيا'],'دول مكونة من جزر',['دول حبيسة','دول أفريقية','دول بلا سواحل']],
+['جغرافيا',['الربع الخالي • الصحراء الكبرى • غوبي'],'صحارى',['غابات','بحيرات','سلاسل جبلية']],
+['جغرافيا',['باريس • روما • مدريد'],'عواصم أوروبية',['مدن ساحلية','عواصم آسيوية','مدن أمريكية']],
+['جغرافيا',['قناة السويس • قناة بنما • قناة كيل'],'قنوات ملاحية صناعية',['مضائق طبيعية','أنهار','بحيرات']]);
+
+FBQ.num.push(
+['كرة','كم مرة فازت البرازيل بكأس العالم؟',5,'مرات'],['كرة','كم هدفاً سجل كلوزه في كؤوس العالم؟',16,'هدف'],['كرة','كم هدفاً سجلت ألمانيا بمرمى البرازيل بنصف نهائي 2014؟',7,'أهداف'],['كرة','كم منتخباً يشارك في مونديال 2026؟',48,'منتخب'],['كرة','كم دقيقة مدة المباراة الأصلية بدون إضافي؟',90,'دقيقة'],['كرة','كم لقباً لدوري أبطال أفريقيا حققه الأهلي المصري حتى 2024؟',12,'لقب'],
+['أنمي','كم ذيلاً للوحش المختوم داخل ناروتو؟',9,'ذيول'],['أنمي','في أي سنة صدر فيلم المخطوفة؟',2001,''],['أنمي','كم عمر كونان (بشكله الطفل) حسب القصة؟',7,'سنوات'],['أنمي','كم بوكيمون في الجيل الأول؟',151,'بوكيمون'],['أنمي','في أي سنة بدأ نشر مانغا ون بيس؟',1997,''],['أنمي','كم عدد أفراد الفريق السابع مع المعلم كاكاشي؟',4,'أفراد'],
+['تاريخ','في أي سنة وقعت معركة حطين؟',1187,''],['تاريخ','في أي سنة توحدت السعودية باسمها الحالي؟',1932,''],['تاريخ','في أي سنة بدأت الحرب العالمية الأولى؟',1914,''],['تاريخ','في أي سنة تأسست إمارة شرق الأردن؟',1921,''],['تاريخ','كم سنة استمرت الدولة العثمانية تقريباً (1299–1922)؟',623,'سنة'],['تاريخ','في أي سنة وصل فاسكو دا غاما للهند بحراً؟',1498,''],
+['علوم','كم زوجاً من الأضلاع في جسم الإنسان؟',12,'زوج'],['علوم','كم درجة الصفر المطلق بالسيليزيوس تقريباً؟',-273,'°م'],['علوم','كم حجرة في قلب الإنسان؟',4,'حجرات'],['علوم','كم يوماً تحتاج الأرض لتدور حول الشمس تقريباً؟',365,'يوم'],['علوم','ما الرقم الذري للكربون؟',6,''],['علوم','كم رِجلاً للحشرة؟',6,'أرجل'],
+['جغرافيا','كم دولة عضو في الأمم المتحدة؟',193,'دولة'],['جغرافيا','كم دولة مستقلة في أمريكا الجنوبية؟',12,'دولة'],['جغرافيا','كم محافظة في الأردن؟',12,'محافظة'],['جغرافيا','كم ولاية في الولايات المتحدة؟',50,'ولاية'],['جغرافيا','كم دولة في مجلس التعاون الخليجي؟',6,'دول'],['جغرافيا','كم مليون كم² تقريباً مساحة روسيا؟',17,'مليون كم²']);
+
+FBQ.ord.push(
+['كرة','رتّب حسب عدد ألقاب كأس العالم من الأكثر',['البرازيل','ألمانيا','الأرجنتين','فرنسا']],['كرة','رتّب نسخ كأس العالم من الأقدم',['المكسيك 1986','الولايات المتحدة 1994','كوريا واليابان 2002','قطر 2022']],['كرة','رتّب حسب عدد الكرات الذهبية من الأكثر',['ليونيل ميسي','كريستيانو رونالدو','ميشيل بلاتيني','لوكا مودريتش']],['كرة','رتّب أندية كريستيانو رونالدو من الأقدم',['سبورتنغ لشبونة','مانشستر يونايتد','ريال مدريد','يوفنتوس']],['كرة','رتّب مراحل البطولة من الأولى',['دور المجموعات','ثمن النهائي','ربع النهائي','نصف النهائي']],['كرة','رتّب حسب ألقاب دوري الأبطال من الأكثر',['ريال مدريد','ميلان','بايرن ميونخ','برشلونة']],
+['أنمي','رتّب أفلام جيبلي من الأقدم',['جاري توتورو','أميرة مونونوكي','المخطوفة','قلعة هاول المتحركة']],['أنمي','رتّب تحولات غوكو من الأضعف',['سوبر سايان','سوبر سايان 2','سوبر سايان 3','سوبر سايان غود']],['أنمي','رتّب الأنميات حسب بداية عرضها',['دراغون بول','ون بيس','ناروتو','هجوم العمالقة']],['أنمي','رتّب الهوكاجي من الأول',['هاشيراما','توبيراما','هيروزن','ميناتو']],['أنمي','رتّب المانغا حسب بداية نشرها',['كابتن تسوباسا','دراغون بول','ون بيس','ديث نوت']],['أنمي','رتّب طاقم قبعة القش حسب انضمامهم',['زورو','نامي','أوسوب','سانجي']],
+['تاريخ','رتّب الدول من الأقدم',['الدولة الأموية','الدولة العباسية','الدولة الأيوبية','الدولة العثمانية']],['تاريخ','رتّب الأحداث من الأقدم',['اختراع الطباعة','اكتشاف أمريكا','الثورة الفرنسية','الحرب العالمية الأولى']],['تاريخ','رتّب ملوك الأردن من الأول',['عبدالله الأول','طلال','الحسين','عبدالله الثاني']],['تاريخ','رتّب الحضارات من الأقدم',['السومريون','الدولة المصرية القديمة','الإغريق الكلاسيكيون','الإمبراطورية الرومانية']],['تاريخ','رتّب الأحداث من الأقدم',['الحرب العالمية الأولى','الكساد الكبير','الحرب العالمية الثانية','سقوط جدار برلين']],['تاريخ','رتّب المعارك من الأقدم',['اليرموك','حطين','عين جالوت','فتح القسطنطينية']],
+['علوم','رتّب ألوان قوس قزح من الأعلى',['أحمر','برتقالي','أصفر','أخضر']],['علوم','رتّب من الأصغر',['ذرة','جزيء ماء','خلية','نملة']],['علوم','رتّب من الأخف',['ريشة','تفاحة','كرة بولينغ','سيارة']],['علوم','رتّب أطوار حياة الفراشة',['بيضة','يرقة','شرنقة','فراشة']],['علوم','رتّب حسب الرقم الذري من الأصغر',['هيدروجين','كربون','أكسجين','حديد']],['علوم','رتّب من الأسرع',['الضوء','الصوت في الهواء','الفهد','الإنسان العدّاء']],
+['جغرافيا','رتّب الدول الأوروبية من الأكبر مساحة',['فرنسا','إسبانيا','ألمانيا','إيطاليا']],['جغرافيا','رتّب الدول العربية من الأكبر مساحة',['الجزائر','السعودية','السودان','ليبيا']],['جغرافيا','رتّب الدول من الغرب للشرق',['المغرب','الجزائر','ليبيا','مصر']],['جغرافيا','رتّب حسب عدد السكان من الأكثر',['الهند','الصين','الولايات المتحدة','إندونيسيا']],['جغرافيا','رتّب المدن الأردنية من الشمال للجنوب',['إربد','عمّان','الكرك','العقبة']],['جغرافيا','رتّب القارات حسب السكان من الأكثر',['آسيا','أفريقيا','أوروبا','أمريكا الشمالية']]);
+
+FBQ.odd.push(
+['كرة','لاعبون فازوا بكأس العالم',['زين الدين زيدان','رونالدينيو','أندريس إنييستا','ليونيل ميسي'],'كريستيانو رونالدو'],['كرة','أندية إنجليزية',['أرسنال','تشيلسي','ليفربول','توتنهام'],'يوفنتوس'],['كرة','حراس مرمى',['بوفون','كاسياس','نوير','أليسون'],'راموس'],['كرة','منتخبات أفريقية شاركت بمونديال 2022',['المغرب','السنغال','تونس','الكاميرون'],'مصر'],['كرة','أندية ألمانية',['بايرن ميونخ','دورتموند','لايبزيغ','ليفركوزن'],'أياكس'],['كرة','مدربون إسبان',['بيب غوارديولا','لويس إنريكي','تشابي ألونسو','ميكيل أرتيتا'],'يورغن كلوب'],
+['أنمي','شخصيات هجوم العمالقة',['إيرين','ميكاسا','أرمين','ليفاي'],'غوكو'],['أنمي','شخصيات ناروتو',['ساسكي','ساكورا','كاكاشي','إيتاتشي'],'فيجيتا'],['أنمي','أفلام استوديو جيبلي',['جاري توتورو','المخطوفة','قلعة هاول المتحركة','أميرة مونونوكي'],'اسمك (Your Name)'],['أنمي','بوكيمونات نارية',['تشارمندر','فولبكس','بونيتا','غروليث'],'سكويرتل'],['أنمي','شخصيات دراغون بول',['غوكو','فيجيتا','بيكولو','فريزا'],'لوفي'],['أنمي','أنميات رياضية',['كابتن ماجد','سلام دانك','هايكيو!!','كوروكو نو باسكت'],'ديث نوت'],
+['تاريخ','مدن أندلسية',['قرطبة','غرناطة','إشبيلية','طليطلة'],'فاس'],['تاريخ','عواصم إسلامية تاريخية',['دمشق','بغداد','القاهرة','قرطبة'],'باريس'],['تاريخ','رؤساء أمريكيون',['واشنطن','لنكولن','روزفلت','أوباما'],'تشرشل'],['تاريخ','عجائب الدنيا السبع القديمة',['هرم خوفو','حدائق بابل المعلقة','منارة الإسكندرية','تمثال زيوس'],'سور الصين العظيم'],['تاريخ','حضارات أمريكا القديمة',['المايا','الأزتيك','الإنكا','الأولمك'],'الفينيقيون'],['تاريخ','قادة فتوحات إسلامية',['خالد بن الوليد','عمرو بن العاص','طارق بن زياد','سعد بن أبي وقاص'],'ريتشارد قلب الأسد'],
+['علوم','غازات نبيلة',['هيليوم','نيون','أرغون','كريبتون'],'أكسجين'],['علوم','ثدييات',['حوت','خفاش','دلفين','فيل'],'قرش'],['علوم','أعضاء الجهاز التنفسي',['الرئتان','القصبة الهوائية','الحنجرة','الحجاب الحاجز'],'المعدة'],['علوم','أعضاء الجهاز الهضمي',['المعدة','الأمعاء الدقيقة','المريء','الكبد'],'الرئة'],['علوم','حشرات',['نحلة','نملة','فراشة','جرادة'],'عنكبوت'],['علوم','مصادر طاقة متجددة',['الشمس','الرياح','الماء','حرارة باطن الأرض'],'الفحم'],
+['جغرافيا','دول خليجية',['السعودية','الكويت','قطر','عُمان'],'الأردن'],['جغرافيا','دول تمر بها جبال الألب',['سويسرا','النمسا','إيطاليا','فرنسا'],'إسبانيا'],['جغرافيا','عواصم آسيوية',['طوكيو','بكين','سيول','بانكوك'],'سيدني'],['جغرافيا','دول مطلة على البحر المتوسط',['لبنان','تونس','اليونان','إسبانيا'],'الأردن'],['جغرافيا','أنهار أفريقية',['النيل','الكونغو','النيجر','الزمبيزي'],'الدانوب'],['جغرافيا','دول أمريكا الجنوبية',['البرازيل','الأرجنتين','كولومبيا','بيرو'],'المكسيك']);
+
+FBQ.emo.push(
+['كرة','🇧🇷😁⚽','رونالدينيو',['نيمار','روماريو','كاكا']],['كرة','🇫🇷🐢⚡','كيليان مبابي',['أنطوان غريزمان','عثمان ديمبيلي','أوليفييه جيرو']],['كرة','🧤🇩🇪🧱','مانويل نوير',['أوليفر كان','تير شتيغن','يان أوبلاك']],['كرة','🏆🇦🇷🇫🇷⚽⚽⚽','نهائي مونديال 2022',['نهائي مونديال 2018','نهائي يورو 2016','نهائي كوبا أمريكا 2021']],['كرة','🐦🔴🏟️','ليفربول',['مانشستر يونايتد','أرسنال','نوتنغهام فورست']],['كرة','👑🤍🇪🇸','ريال مدريد',['برشلونة','أتلتيكو مدريد','إشبيلية']],
+['أنمي','⚡🐭💛','بيكاتشو',['جيغلي باف','ميوث','إيفي']],['أنمي','🧪⚙️🦾👬','الخيميائي المعدني',['هجوم العمالقة','ناروتو','بليتش']],['أنمي','🧱👹🗡️','هجوم العمالقة',['قاتل الشياطين','بليتش','ون بيس']],['أنمي','🕵️👦👓🎀','المحقق كونان',['ديث نوت','ناروتو','هنتر × هنتر']],['أنمي','⚽👦🌟🥅','كابتن ماجد',['سلام دانك','هايكيو','كوروكو']],['أنمي','🐉🔮7️⃣','دراغون بول',['بوكيمون','ديجيمون','ناروتو']],
+['تاريخ','🧱🇨🇳🐉','سور الصين العظيم',['المدينة المحرمة','تاج محل','أنغكور وات']],['تاريخ','🏛️🦁⚔️👥','المصارعون الرومان',['الساموراي','الفايكنغ','الفرسان']],['تاريخ','⛵🪓🛡️❄️','الفايكنغ',['القراصنة الكاريبيون','الإغريق','المغول']],['تاريخ','🐴🪵🏰','حصان طروادة',['حرب داحس والغبراء','حصار القسطنطينية','معركة واترلو']],['تاريخ','🌙🏰🇪🇸🌹','الأندلس',['الدولة العثمانية','الدولة الفاطمية','بلاد فارس']],['تاريخ','🧱🇩🇪🔨','سقوط جدار برلين',['الثورة الفرنسية','بداية الحرب الباردة','توحيد إيطاليا']],
+['علوم','🌱☀️💧🍃','التمثيل الضوئي',['التنفس الخلوي','الهضم','التبخر']],['علوم','🧲⬆️⬇️','المغناطيسية',['الجاذبية','الكهرباء الساكنة','الاحتكاك']],['علوم','🧬🔍👨‍🔬','الحمض النووي DNA',['البروتين','الخلية العصبية','الفيروس']],['علوم','🌈☀️🌧️','قوس قزح',['الشفق القطبي','السراب','الكسوف']],['علوم','🌑☀️🌍','كسوف الشمس',['خسوف القمر','المد والجزر','الفصول الأربعة']],['علوم','💉🦠🛡️','اللقاح',['المضاد الحيوي','المسكّن','فيتامين سي']],
+['جغرافيا','🍕🏛️🛵','إيطاليا',['اليونان','إسبانيا','فرنسا']],['جغرافيا','🗽🍎🚕','نيويورك',['لوس أنجلوس','شيكاغو','لندن']],['جغرافيا','🐪🏜️🌴🔺','مصر',['السعودية','ليبيا','المغرب']],['جغرافيا','🎎🗻🍣','اليابان',['الصين','كوريا الجنوبية','تايلاند']],['جغرافيا','🍁🏒🐻','كندا',['روسيا','السويد','النرويج']],['جغرافيا','🧀🍫⌚🏔️','سويسرا',['النمسا','بلجيكا','هولندا']]);
+
+FBQ.mc.push(
+['كرة','من سجل هدف فوز ألمانيا بنهائي مونديال 2014؟','ماريو غوتزه',['توماس مولر','ميروسلاف كلوزه','أندريه شورله']],['كرة','أي منتخب كان أول منتخب أفريقي يصل نصف نهائي كأس العالم؟','المغرب',['الكاميرون','غانا','السنغال']],['كرة','من مدرب ليفربول اللي فاز بالدوري الإنجليزي 2020؟','يورغن كلوب',['آرسين فينغر','رافا بينيتيز','بريندان رودجرز']],['كرة','أي نادٍ يُلقّب بالسيدة العجوز؟','يوفنتوس',['ميلان','روما','إنتر']],['كرة','وين أقيم كأس العالم 2018؟','روسيا',['ألمانيا','البرازيل','قطر']],['كرة','من فاز بالكرة الذهبية 2023؟','ليونيل ميسي',['إرلينغ هالاند','كيليان مبابي','كيفن دي بروين']],
+['أنمي','ما اسم إله الموت المرافق للايت في ديث نوت؟','ريوك',['رم','شيدو','جيلوس']],['أنمي','لأي فيلق انضم إيرين ليحارب العمالقة؟','فيلق الاستطلاع',['الشرطة العسكرية','فيلق الحامية','فيلق المتدربين']],['أنمي','ما اسم والد ناروتو؟','ميناتو ناميكازي',['جيرايا','هاشيراما','كاكاشي']],['أنمي','ما لون شعر غوكو لما يتحول لسوبر سايان؟','ذهبي',['أزرق','أحمر','أبيض']],['أنمي','ما اسم أخت تانجيرو اللي تحولت لشيطانة؟','نيزوكو',['كاناو','شينوبو','ميتسوري']],['أنمي','ما اسم بطل أنمي هنتر × هنتر؟','غون فريكس',['كيلوا','كورابيكا','ليوريو']],
+['تاريخ','من قاد أول رحلة بحرية حول العالم (بدأها)؟','فرديناند ماجلان',['كولومبوس','فاسكو دا غاما','جيمس كوك']],['تاريخ','أي حضارة بنت مدينة البتراء؟','الأنباط',['الرومان','الفراعنة','الآشوريون']],['تاريخ','أي إمبراطورية أسسها جنكيز خان؟','المغولية',['العثمانية','الفارسية','الرومانية']],['تاريخ','في أي سنة انتهت الحرب العالمية الثانية؟','1945',['1944','1946','1939']],['تاريخ','من الملكة اللي حكمت بريطانيا أطول فترة؟','إليزابيث الثانية',['فيكتوريا','آن','ماري الأولى']],['تاريخ','في أي مدينة كانت عاصمة الدولة الأموية؟','دمشق',['بغداد','القاهرة','قرطبة']],
+['علوم','ما الغاز اللي بتطلقه النباتات بالتمثيل الضوئي؟','الأكسجين',['ثاني أكسيد الكربون','النيتروجين','الهيدروجين']],['علوم','أي عضو بيصفّي الدم وبينتج البول؟','الكلية',['الرئة','المعدة','القلب']],['علوم','ما وحدة قياس شدة التيار الكهربائي؟','الأمبير',['الفولت','الواط','الأوم']],['علوم','ما أقرب نجم للأرض بعد الشمس؟','بروكسيما سنتوري',['الشعرى اليمانية','نجم القطب','منكب الجوزاء']],['علوم','كم قلباً للأخطبوط؟','3',['1','2','8']],['علوم','أي كوكب أشهر بحلقاته؟','زحل',['المريخ','عطارد','الزهرة']],
+['جغرافيا','ما أكبر جزيرة في العالم؟','غرينلاند',['مدغشقر','بورنيو','غينيا الجديدة']],['جغرافيا','ما عاصمة المغرب؟','الرباط',['الدار البيضاء','مراكش','فاس']],['جغرافيا','أي نهر بيمر ببغداد؟','دجلة',['الفرات','النيل','الأردن']],['جغرافيا','ما عاصمة البرازيل؟','برازيليا',['ريو دي جانيرو','ساو باولو','سلفادور']],['جغرافيا','أي بحر هو الأكثر ملوحة بين هدول؟','البحر الميت',['البحر الأحمر','البحر المتوسط','بحر العرب']],['جغرافيا','ما أطول سلسلة جبال على اليابسة؟','جبال الأنديز',['الهيمالايا','جبال الروكي','جبال الألب']]);
+
+FBQ.fill.push(
+['كرة','فاز بكأس أمم أفريقيا 2019 منتخب ____','الجزائر',['السنغال','مصر','نيجيريا']],['كرة','فاز بكأس آسيا 2023 منتخب ____','قطر',['الأردن','اليابان','كوريا الجنوبية']],['كرة','يلعب برشلونة تاريخياً على ملعب ____','كامب نو',['سانتياغو برنابيو','ميتروبوليتانو','مستايا']],['كرة','لقب منتخب البرازيل ____','السيليساو',['الألبيسيليستي','الأتزوري','المانشافت']],['كرة','فاز بكأس العالم 2018 منتخب ____','فرنسا',['كرواتيا','بلجيكا','إنجلترا']],['كرة','لقب مانشستر يونايتد ____','الشياطين الحمر',['السيتيزنز','المدفعجية','البلوز']],
+['أنمي','لايت ياغامي بيكتب أسماء ضحاياه في دفتر ____','الموت',['الأسرار','الذكريات','الأحلام']],['أنمي','في هجوم العمالقة البشر عايشين جوّا ____ ضخمة','أسوار',['أنفاق','سفن','أبراج']],['أنمي','ناروتو بيقول دايماً: ما رح أتراجع عن ____','كلمتي',['قريتي','حلمي','فريقي']],['أنمي','أول بوكيمون لآش هو ____','بيكاتشو',['تشارمندر','بولباسور','سكويرتل']],['أنمي','في المحقق كونان، المنظمة الشريرة اسمها المنظمة ____','السوداء',['الحمراء','البيضاء','الخفية']],['أنمي','تانجيرو بيستعمل أسلوب تنفّس ____','الماء',['النار','البرق','الريح']],
+['تاريخ','بنى الأنباط مدينة ____ بجنوب الأردن','البتراء',['جرش','أم قيس','العقبة']],['تاريخ','من أشهر الشرائع القديمة شريعة الملك البابلي ____','حمورابي',['نبوخذ نصر','سرجون','آشور بانيبال']],['تاريخ','بدأت الثورة الفرنسية عام ____','1789',['1776','1815','1848']],['تاريخ','وصل ____ إلى أمريكا عام 1492','كريستوفر كولومبوس',['ماجلان','فاسكو دا غاما','أمريغو فسبوتشي']],['تاريخ','عاصمة الدولة العباسية الأشهر كانت ____','بغداد',['دمشق','القاهرة','المدينة المنورة']],['تاريخ','بنى شاه جهان ____ تخليداً لزوجته','تاج محل',['القلعة الحمراء','المسجد الجامع','قطب منار']],
+['علوم','الرمز الكيميائي للصوديوم ____','Na',['So','Sd','S']],['علوم','أكبر عضو في جسم الإنسان ____','الجلد',['الكبد','الرئتان','الأمعاء']],['علوم','الصوت أسرع في ____ منه في الهواء','الماء',['الفراغ','الدخان','الهيليوم البارد']],['علوم','الوحدة الأساسية لقياس الكتلة ____','الكيلوغرام',['النيوتن','الجول','اللتر']],['علوم','الكوكب الأقرب للشمس ____','عطارد',['الزهرة','المريخ','الأرض']],['علوم','السمك بيتنفّس عن طريق ____','الخياشيم',['الرئتين','الجلد','الزعانف']],
+['جغرافيا','أطول نهر في أوروبا نهر ____','الفولغا',['الدانوب','الراين','السين']],['جغرافيا','عاصمة تركيا ____','أنقرة',['إسطنبول','إزمير','بورصة']],['جغرافيا','مضيق ____ بيفصل أوروبا عن أفريقيا','جبل طارق',['هرمز','باب المندب','البوسفور']],['جغرافيا','أعلى قمة في أفريقيا جبل ____','كليمنجارو',['كينيا','طوبقال','رونزوري']],['جغرافيا','عاصمة السودان ____','الخرطوم',['أم درمان','بورتسودان','كسلا']],['جغرافيا','مدينة ____ بيمر فيها نهر التايمز','لندن',['باريس','برلين','روما']]);
+
+FBQ.liar.push(
+['كرة','اكشف الكذبة عن كريستيانو رونالدو','بدأ مسيرته مع بنفيكا',['لعب لمانشستر يونايتد','فاز بيورو 2016','لعب لنادي النصر']],['كرة','اكشف الكذبة عن كأس العالم','أول نسخة أقيمت بالبرازيل',['بتقام كل 4 سنوات','البرازيل أكثر منتخب فوزاً فيها','نسخة 2026 فيها 48 منتخب']],['كرة','اكشف الكذبة عن ليفربول','ما فاز بدوري الأبطال أبداً',['ملعبه أنفيلد','لونه الأحمر','فاز بالدوري 2020']],['كرة','اكشف الكذبة عن المغرب بمونديال 2022','طلع من دور المجموعات',['حارسه ياسين بونو','مدربه وليد الركراكي','أقصى إسبانيا والبرتغال']],['كرة','اكشف الكذبة عن زيدان','لعب لبرشلونة',['فرنسي من أصول جزائرية','سجل هدفين بنهائي 1998','درّب ريال مدريد']],['كرة','اكشف الكذبة عن قوانين الكرة','البطاقة الصفراء تعني الطرد',['الفار تقنية فيديو','ضربة الجزاء من 11 متر','التسلل بيُحسب لحظة التمرير']],
+['أنمي','اكشف الكذبة عن دراغون بول','غوكو أصله من كوكب الأرض',['غوكو من السايان','ابنه غوهان','بيحب الأكل كتير']],['أنمي','اكشف الكذبة عن ديث نوت','L هو صاحب دفتر الموت',['لايت لقبه كيرا','ريوك إله موت','ريوك بيحب التفاح']],['أنمي','اكشف الكذبة عن هجوم العمالقة','ليفاي أخو إيرين',['إيرين بيتحول لعملاق','ميكاسا صديقة طفولته','البشر عايشين جوّا أسوار']],['أنمي','اكشف الكذبة عن بوكيمون','بيكاتشو من نوع الماء',['آش مدرب بوكيمون','بيكاتشو كهربائي','الكرة اسمها بوكيبول']],['أنمي','اكشف الكذبة عن المحقق كونان','كونان أخو ران',['اسمه الحقيقي شينيتشي','عايش عند ران','بيستعمل ساعة تخدير']],['أنمي','اكشف الكذبة عن قاتل الشياطين','تانجيرو بيكره أخته نيزوكو',['نيزوكو تحولت لشيطانة','تانجيرو بيحمل سيف','بيحارب الشياطين بالليل']],
+['تاريخ','اكشف الكذبة عن الأهرامات','انبنت بالعصر الروماني',['أكبرها هرم خوفو','موجودة بالجيزة','من عجائب الدنيا القديمة']],['تاريخ','اكشف الكذبة عن الأندلس','سقطت غرناطة عام 1300',['قرطبة كانت عاصمتها فترة طويلة','فيها قصر الحمراء','دخلها طارق بن زياد']],['تاريخ','اكشف الكذبة عن نابليون','حكم إيطاليا بس وما حكم فرنسا',['ولد بكورسيكا','قاد حملة على مصر','نُفي لسانت هيلانة']],['تاريخ','اكشف الكذبة عن البتراء','بناها الرومان من الصفر',['بناها الأنباط','بجنوب الأردن','من عجائب الدنيا السبع الجديدة']],['تاريخ','اكشف الكذبة عن الحرب العالمية الأولى','انتهت عام 1945',['بدأت 1914','انسمّت الحرب العظمى','انتهت بهدنة 1918']],['تاريخ','اكشف الكذبة عن الإسكندر الأكبر','كان ملكاً على روما',['من مقدونيا','تلميذ أرسطو','أسس الإسكندرية']],
+['علوم','اكشف الكذبة عن الماء','بيغلي على 50 درجة بمستوى البحر',['صيغته H2O','بيتجمد على 0 درجة','بيغطي أغلب سطح الأرض']],['علوم','اكشف الكذبة عن الحيوانات','الحوت من الأسماك',['الخفاش من الثدييات','البطريق طائر ما بيطير','العنكبوت مش حشرة']],['علوم','اكشف الكذبة عن القمر','إله ضوء خاص فيه',['بيدور حول الأرض','بيسبب المد والجزر','نزل عليه الإنسان 1969']],['علوم','اكشف الكذبة عن الدم','الصفائح الدموية بتنقل الأكسجين',['الكريات الحمراء بتنقل الأكسجين','البيضاء بتقاوم الأمراض','القلب بيضخ الدم']],['علوم','اكشف الكذبة عن الضوء','الصوت أسرع من الضوء',['الضوء بيمشي بالفراغ','قوس قزح تحلل للضوء','الضوء الأبيض مزيج ألوان']],['علوم','اكشف الكذبة عن النباتات','بتمتص الأكسجين بالتمثيل الضوئي',['بتحتاج ضو الشمس','بتمتص الماء من الجذور','بتطلق الأكسجين']],
+['جغرافيا','اكشف الكذبة عن الأردن','عاصمته إربد',['فيه البحر الميت','بيطل على خليج العقبة','فيه البتراء']],['جغرافيا','اكشف الكذبة عن اليابان','عاصمتها أوساكا',['مكونة من جزر','فيها جبل فوجي','عملتها الين']],['جغرافيا','اكشف الكذبة عن البرازيل','لغتها الرسمية الإسبانية',['أكبر دولة بأمريكا الجنوبية','فيها غابات الأمازون','عاصمتها برازيليا']],['جغرافيا','اكشف الكذبة عن السعودية','عاصمتها جدة',['فيها الربع الخالي','بتطل على البحر الأحمر','أكبر دول الخليج مساحة']],['جغرافيا','اكشف الكذبة عن نهر النيل','بيصب بالبحر الأحمر',['بيمر بمصر والسودان','بيصب بالبحر المتوسط','من منابعه بحيرة فيكتوريا']],['جغرافيا','اكشف الكذبة عن القارة القطبية الجنوبية','عايش فيها الدب القطبي',['أبرد قارة','مغطاة بالجليد','فيها بطاريق']]);
+
+FBQ.scr.push(
+['كرة','نادٍ كتالوني شهير','برشلونة'],['كرة','مكان المباراة','الملعب'],['كرة','نجم فرنسا السريع','مبابي'],['كرة','نادٍ إيطالي أبيض وأسود','يوفنتوس'],['كرة','نجم كرواتيا صاحب الكرة الذهبية 2018','مودريتش'],['كرة','اللاعب اللي بيحمي المرمى','الحارس'],
+['أنمي','بوكيمون كهربائي أصفر','بيكاتشو'],['أنمي','المحقق الصغير صاحب النظارة','كونان'],['أنمي','صديقة إيرين المقاتلة','ميكاسا'],['أنمي','إله الموت محب التفاح','ريوك'],['أنمي','أمير السايان المغرور','فيجيتا'],['أنمي','معلم الفريق السابع','كاكاشي'],
+['تاريخ','المدينة الوردية','البتراء'],['تاريخ','عاصمة الخلافة العباسية','بغداد'],['تاريخ','لقب صلاح الدين نسبة لأسرته','الأيوبي'],['تاريخ','حضارة بنت الأهرامات','الفراعنة'],['تاريخ','إمبراطور فرنسا الشهير','نابليون'],['تاريخ','مدينة أندلسية فيها قصر الحمراء','غرناطة'],
+['علوم','أصغر وحدة حية','الخلية'],['علوم','الكوكب صاحب الحلقات','زحل'],['علوم','عضو التفكير','الدماغ'],['علوم','قوة بتشدّنا للأرض','الجاذبية'],['علوم','أداة لرؤية الأشياء الدقيقة','المجهر'],['علوم','العنصر اللي رمزه Fe','الحديد'],
+['جغرافيا','عاصمة مصر','القاهرة'],['جغرافيا','أكبر قارة','آسيا'],['جغرافيا','عاصمة لبنان','بيروت'],['جغرافيا','أطول نهر بأفريقيا','النيل'],['جغرافيا','عاصمة إسبانيا','مدريد'],['جغرافيا','مدينة الأردن على البحر الأحمر','العقبة']);
+
+FBQ.seq.push(
+['كرة','أكمل: 2010 إسبانيا ← 2014 ألمانيا ← 2018 فرنسا ← 2022 ؟','الأرجنتين',['كرواتيا','البرازيل','المغرب']],['كرة','أكمل مسيرة ميسي: نيويلز أولد بويز ← برشلونة ← باريس سان جيرمان ← ؟','إنتر ميامي',['مانشستر سيتي','الهلال','إنتر ميلان']],['كرة','أكمل الكرة الذهبية: 2019 ميسي ← 2021 ميسي ← 2022 ؟','كريم بنزيما',['كيليان مبابي','ليفاندوفسكي','لوكا مودريتش']],['كرة','أكمل مضيفي اليورو: فرنسا 2016 ← عدة دول 2020 ← ألمانيا 2024 ← 2028 ؟','بريطانيا وأيرلندا',['إيطاليا','إسبانيا','تركيا']],['كرة','أكمل مضيفي المونديال: روسيا 2018 ← قطر 2022 ← أمريكا وكندا والمكسيك 2026 ← 2030 ؟','المغرب وإسبانيا والبرتغال',['السعودية','الصين','أستراليا']],['كرة','أكمل أبطال آسيا: 2015 أستراليا ← 2019 قطر ← 2023 ؟','قطر',['الأردن','اليابان','السعودية']],
+['أنمي','أكمل تحولات غوكو: سوبر سايان ← سوبر سايان 2 ← ؟','سوبر سايان 3',['سوبر سايان 4','الغريزة الفائقة','سوبر سايان بلو']],['أنمي','أكمل: تشارمندر ← تشارميليون ← ؟','تشارزارد',['بلاستويز','فينوسور','دراغونايت']],['أنمي','أكمل: سكويرتل ← وارتورتل ← ؟','بلاستويز',['تشارزارد','فينوسور','جيارادوس']],['أنمي','أكمل: بولباسور ← آيفيسور ← ؟','فينوسور',['بلاستويز','تشارزارد','فايلبلوم']],['أنمي','أكمل: بيتشو ← بيكاتشو ← ؟','رايتشو',['جولتيون','إلكترابز','ماغنيمايت']],['أنمي','أكمل الهوكاجي: ميناتو ← تسونادي ← كاكاشي ← ؟','ناروتو',['ساسكي','شيكامارو','جيرايا']],
+['تاريخ','أكمل: عبدالله الأول ← طلال ← الحسين ← ؟','عبدالله الثاني',['الحسين بن عبدالله','فيصل','زيد']],['تاريخ','أكمل: العصر الحجري ← العصر البرونزي ← ؟','العصر الحديدي',['العصر الذهبي','العصر الجليدي','العصر الحديث']],['تاريخ','أكمل: 1914 الحرب الأولى ← 1939 الحرب الثانية ← 1945 ؟','تأسيس الأمم المتحدة',['سقوط جدار برلين','الثورة الفرنسية','الكساد الكبير']],['تاريخ','أكمل الخلفاء العباسيين: السفاح ← المنصور ← المهدي ← الهادي ← ؟','هارون الرشيد',['المأمون','المعتصم','الأمين']],['تاريخ','أكمل مصر الفرعونية: الدولة القديمة ← الدولة الوسطى ← ؟','الدولة الحديثة',['الدولة البطلمية','الدولة الرومانية','الدولة الفاطمية']],['تاريخ','أكمل ملوك السعودية: فيصل ← خالد ← فهد ← عبدالله ← ؟','سلمان',['سعود','نايف','سلطان']],
+['علوم','أكمل: 2 ← 4 ← 8 ← 16 ← ؟','32',['24','30','64']],['علوم','أكمل: 1 ← 4 ← 9 ← 16 ← ؟','25',['20','24','36']],['علوم','أكمل: كربون ← نيتروجين ← أكسجين ← ؟','فلور',['نيون','صوديوم','كلور']],['علوم','أكمل: مليمتر ← سنتيمتر ← متر ← ؟','كيلومتر',['ميل','قدم','إنش']],['علوم','أكمل: المشتري ← زحل ← أورانوس ← ؟','نبتون',['بلوتو','المريخ','عطارد']],['علوم','أكمل: 100 ← 81 ← 64 ← 49 ← ؟','36',['40','25','42']],
+['جغرافيا','أكمل على ساحل المتوسط: لبنان ← فلسطين ← مصر ← ؟','ليبيا',['السودان','الأردن','قبرص']],['جغرافيا','أكمل غرباً: تونس العاصمة ← الجزائر العاصمة ← ؟','الرباط',['طرابلس','القاهرة','بنغازي']],['جغرافيا','أكمل: الربيع ← الصيف ← الخريف ← ؟','الشتاء',['الربيع','المطر','الثلج']],['جغرافيا','أكمل مع عقارب الساعة: شمال ← شرق ← جنوب ← ؟','غرب',['شمال','شمال شرق','جنوب غرب']],['جغرافيا','أكمل: كانون الثاني ← شباط ← آذار ← ؟','نيسان',['أيار','حزيران','تموز']],['جغرافيا','أكمل المحيطات حسب المساحة: الهادئ ← الأطلسي ← الهندي ← ؟','المتجمد الجنوبي',['المتجمد الشمالي','البحر المتوسط','البحر الأحمر']]);
+
+/* ===== v6: نظام التحفيز (XP · مستويات · سلسلة أيام · تحديات يومية وأسبوعية · سجل · أفضل نتيجة) ===== */
+const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const DAYK=()=>dKey(new Date());
+const WEEKK=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return 'w'+dKey(d)};/* الأسبوع يبدأ السبت */
+const BIGN={kd:['🏰','مملكة المعلومات'],mh:['💰','رهينة المليون'],fl:['⏳','ساعة الحسم'],fb:['🎯','التحديات']};
+const GLB=g=>GAMES[g]?[GAMES[g].ic,GAMES[g].n]:BIGN[g]||['🎮','لعبة'];
+const MET={r:s=>(s.rounds||0)+(s.kdn||0),w:s=>(s.wins||0)+(s.kdw||0),b:s=>s.kdn||0,sv:s=>s.solved||0,ca:s=>s.caught||0,f:s=>s.finals||0};
+const DPOOL=[['r',3,'العب 3 جولات',60],['r',6,'العب 6 جولات',100],['w',1,'اربح جلسة أو لعبة أساسية',120],['b',1,'العب لعبة أساسية (المملكة، المليون، الحسم، التحديات)',80],['sv',1,'احلّ قضية باردة',100],['f',1,'كمّل جلسة ألعاب الجمعة للآخر',80],['gk',2,'العب لعبتين مختلفتين',70],['ca',1,'اكشف الحرباء بالتصويت',90]];
+const WPOOL=[['r',20,'العب 20 جولة هالأسبوع',300],['w',3,'اربح 3 مرات هالأسبوع',400],['b',4,'العب 4 ألعاب أساسية',300],['gk',5,'جرّب 5 ألعاب مختلفة',350],['sv',3,'احلّ 3 قضايا باردة',350],['f',3,'كمّل 3 جلسات للآخر',300]];
+const hsh=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const CHL=(P,k)=>(P==='d'?DPOOL:WPOOL).map((c,i)=>[hsh(k+i),c]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+const LVL=s=>{const e=Math.max(0,coinsOf(s)+(s.spent||0)),lv=Math.floor(Math.sqrt(e/60))+1,lo=60*(lv-1)**2,hi=60*lv*lv;return{lv,e,lo,hi,pc:Math.min(100,Math.round((e-lo)/(hi-lo)*100))}};
+const chProg=(s,P,c)=>{const p=s.ch&&s.ch[P];if(!p)return 0;return c[0]==='gk'?(p.gs||[]).length:Math.max(0,MET[c[0]](s)-(p.base[c[0]]||0))};
+let gQ=[];
+function GAMI(s){
+ let old={};try{old={...blank(),...JSON.parse(localStorage.getItem(SK)||'{}')}}catch(e){old=blank()}
+ const play=MET.r(s)>MET.r(old),today=DAYK();s.ch=s.ch||{};
+ for(const [P,k] of [['d',today],['w',WEEKK()]])if(!s.ch[P]||s.ch[P].k!==k)s.ch[P]={k,base:Object.fromEntries(Object.keys(MET).map(m=>[m,MET[m](old)])),gs:[],done:[]};
+ if(play){
+  if(s.day!==today){const y=new Date();y.setDate(y.getDate()-1);s.streak=s.day===dKey(y)?(s.streak||0)+1:1;s.bestStreak=Math.max(s.bestStreak||0,s.streak);s.day=today;if(s.streak>1)gQ.push('🔥 سلسلة '+s.streak+' أيام ورا بعض!')}
+  const d=window.__jbData&&window.__jbData(),g=d?(d.type&&BIGN[d.type]?d.type:d.game):'',sc=(d&&d.players&&d.players[me]&&d.players[me].score)||0,won=MET.w(s)>MET.w(old);
+  s.hist=(s.hist||[]).slice(-29);s.hist.push({g:g||'',t:Date.now(),sc,w:won?1:0});
+  if(g){s.hs=s.hs||{};if(sc>(s.hs[g]||0)){if(s.hs[g])gQ.push('🏆 رقم قياسي جديد بـ'+GLB(g)[1]+': '+sc);s.hs[g]=sc}
+   for(const P of ['d','w']){const gs=s.ch[P].gs||(s.ch[P].gs=[]);if(!gs.includes(g))gs.push(g)}}}
+ for(const P of ['d','w']){const p=s.ch[P];p.done=p.done||[];CHL(P,p.k).forEach((c,i)=>{if(!p.done.includes(i)&&chProg(s,P,c)>=c[1]){p.done.push(i);s.bonus=(s.bonus||0)+c[3];s.chDone=(s.chDone||0)+1;gQ.push('✅ تحدي '+(P==='d'?'يومي':'أسبوعي')+': '+c[2]+' · +'+c[3]+' 🪙')}})}
+ const L=LVL(s);if(s.lvl&&L.lv>s.lvl){gQ.push('⬆️ وصلت المستوى '+L.lv+'!');setTimeout(()=>{try{confetti();fx('win',[80,40,80])}catch(e){}},900)}s.lvl=L.lv;
+ ACH.forEach(a=>{if(!s.ach[a.id]&&a.f(s)){s.ach[a.id]=Date.now();setTimeout(()=>{try{achPop(a)}catch(e){}},1200)}});
+ if(gQ.length){const q=gQ;gQ=[];q.forEach((m,i)=>setTimeout(()=>toast(m),2600+i*2800))}
+ setTimeout(()=>{try{homeDash()}catch(e){}},50)}
+ACH.push(
+ {id:'st3',ic:'🔥',n:'متحمّس',d:'العب 3 أيام ورا بعض',f:s=>(s.bestStreak||0)>=3},
+ {id:'st7',ic:'🌋',n:'ما بيوقف',d:'العب 7 أيام ورا بعض',f:s=>(s.bestStreak||0)>=7},
+ {id:'ch5',ic:'🎯',n:'صاحب التحديات',d:'كمّل 5 تحديات يومية أو أسبوعية',f:s=>(s.chDone||0)>=5},
+ {id:'ch25',ic:'🏹',n:'قنّاص التحديات',d:'كمّل 25 تحدي',f:s=>(s.chDone||0)>=25},
+ {id:'lv5',ic:'⭐',n:'نجم صاعد',d:'وصّل المستوى 5',f:s=>LVL(s).lv>=5},
+ {id:'lv10',ic:'🌟',n:'أسطورة جمعة',d:'وصّل المستوى 10',f:s=>LVL(s).lv>=10},
+ {id:'all',ic:'🧭',n:'المستكشف',d:'جرّب 8 ألعاب مختلفة',f:s=>new Set([...Object.keys(s.g||{}),...(s.hist||[]).map(h=>h.g).filter(Boolean)]).size>=8},
+ {id:'big5',ic:'🏰',n:'لاعب أساسي',d:'العب 5 ألعاب أساسية',f:s=>(s.kdn||0)>=5});
+window.__jbData=()=>data;
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'هلأ':m<60?'قبل '+m+' د':m<1440?'قبل '+Math.round(m/60)+' س':'قبل '+Math.round(m/1440)+' يوم'};
+const left=P=>{const n=new Date(),e=new Date(n);if(P==='d'){e.setHours(24,0,0,0)}else{e.setHours(0,0,0,0);e.setDate(e.getDate()+(7-((e.getDay()+1)%7)))}const h=Math.max(1,Math.round((e-n)/36e5));return h<24?'بتتجدد بعد '+h+' ساعة':'بتتجدد بعد '+Math.ceil(h/24)+' أيام'};
+function homeDash(){const el=$('jbDash');if(!el)return;const s=ldS(),L=LVL(s),nm=($('playerName')?.value||'').trim(),today=DAYK();
+ const st=s.day===today||(()=>{const y=new Date();y.setDate(y.getDate()-1);return s.day===dKey(y)})()?(s.streak||0):0;
+ const chs=P=>{const k=P==='d'?today:WEEKK(),p=s.ch&&s.ch[P]&&s.ch[P].k===k?s.ch[P]:null;return CHL(P,k).map((c,i)=>{const v=p?chProg(s,P,c):0,dn=p&&(p.done||[]).includes(i),pc=Math.min(100,Math.round(v/c[1]*100));return `<li class="${dn?'dn':''}"><span class="cht">${esc(c[2])}</span><span class="chr">${dn?'✓':'+'+c[3]+' 🪙'}</span><i class="chb"><b style="width:${dn?100:pc}%"></b></i><small>${dn?'تم':Math.min(v,c[1])+' / '+c[1]}</small></li>`}).join('')};
+ const H=(s.hist||[]).slice(-5).reverse(),played=new Set([...Object.keys(s.g||{}).filter(k=>GAMES[k]),...(s.hist||[]).map(h=>h.g).filter(g=>BIGN[g])]).size,tot=Object.keys(GAMES).length+4;
+ el.innerHTML=`<section class="dsh-me"><div class="dsh-lv"><b>${L.lv}</b><small>مستوى</small></div><div class="dsh-x"><div class="dsh-hi">${nm?'أهلاً '+esc(nm)+' 👋':'أهلاً بك في جمعة بوكس 👋'}</div><i class="dsh-bar" aria-label="تقدّم المستوى"><b style="width:${L.pc}%"></b></i><small>${L.e-L.lo} / ${L.hi-L.lo} XP للمستوى ${L.lv+1}</small></div><div class="dsh-pills"><span title="أيام لعب متتالية">🔥 ${st}</span><span title="عملاتك">🪙 ${coinsOf(s)}</span></div></section>
+ <div class="dsh-qp"><button class="dsh-go" onclick="quickPlay()">⚡ العب الآن</button><button class="secondary dsh-jn" onclick="$('joinCodeInput').focus();$('joinCodeInput').scrollIntoView({block:'center',behavior:'smooth'})">🔑 عندي كود</button></div>
+ <section class="dsh-card"><h3>🎯 تحديات اليوم <small>${left('d')}</small></h3><ul class="chl">${chs('d')}</ul><h3>🗓️ تحديات الأسبوع <small>${left('w')}</small></h3><ul class="chl">${chs('w')}</ul></section>
+ <section class="dsh-card"><h3>🕹️ لعبت مؤخراً <small>جرّبت ${played} من ${tot} ألعاب</small></h3>${H.length?`<ul class="rec">${H.map(h=>{const[ic,n]=GLB(h.g);return `<li><span class="ri">${ic}</span><span class="rn">${esc(n)}<small>${ago(h.t)}</small></span><span class="rs">${h.w?'🏆 فوز':h.sc?h.sc+' نقطة':'—'}</span></li>`}).join('')}</ul>`:`<div class="empty"><span>🎲</span><p>لسا ما لعبت ولا جولة. ابدأ غرفة وادعُ أصحابك، وسجلك بيظهر هون.</p></div>`}</section>`}
+window.quickPlay=()=>{if(!($('playerName')?.value||'').trim()){openSheet('me');return toast('اكتب اسمك أولاً 👤')}createRoom()};
+/* تصنيف الألعاب بالصفحة الرئيسية */
+const GCAT={ending:'fun',gif:'fun',pitch:'fun',gartic:'fun',news:'fun',cham:'trick',secret:'trick',cold:'trick',pct:'quiz'};
+function homeCats(){const sh=$('screen-home');if(!sh||$('jbCats'))return;
+ const map=[['createRoom()','fun trick'],['ka-online-entry','quiz'],['createMH()','quiz trick'],['createFL()','quiz'],['createFB()','quiz']];
+ sh.querySelectorAll(':scope>.card').forEach(c=>{const h=c.innerHTML;for(const[k,v]of map)if(h.includes(k)){c.dataset.cat=v;c.classList.add('gcard')}});
+ const bar=document.createElement('div');bar.id='jbCats';bar.className='jbcats';bar.setAttribute('role','tablist');
+ bar.innerHTML=[['all','كل الألعاب'],['quiz','🧠 معلومات'],['fun','😂 ضحك وإبداع'],['trick','🕵️ خداع وتحقيق']].map(([k,n],i)=>`<button role="tab" class="${i?'':'on'}" data-k="${k}">${n}</button>`).join('');
+ const first=sh.querySelector(':scope>.card.gcard');if(first)sh.insertBefore(bar,first);
+ const hd=document.createElement('div');hd.className='sec';hd.textContent='🎮 اختار لعبتك';sh.insertBefore(hd,bar);
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.k;
+  sh.querySelectorAll('.gcard').forEach(c=>c.classList.toggle('hidden',k!=='all'&&!c.dataset.cat.split(' ').includes(k)));
+  $('homeGames').querySelectorAll('details').forEach(d=>d.classList.toggle('hidden',k!=='all'&&GCAT[d.dataset.k]!==k))})}
+(()=>{const sh=$('screen-home');if(!sh)return;const d=document.createElement('div');d.id='jbDash';d.className='dsh';const top=sh.querySelector('.top');top?top.after(d):sh.prepend(d);
+ const f=document.createElement('footer');f.className='jbft';f.innerHTML='<b>جمعة بوكس</b><span>ألعاب جماعية عربية · من 2 لـ 16 لاعب · بدون تحميل</span><span>تقدّمك محفوظ على جهازك وحسابك السحابي</span>';sh.after(f);
+ homeCats();homeDash();$('playerName')?.addEventListener('input',()=>{try{homeDash()}catch(e){}});setInterval(()=>{try{if(!sh.classList.contains('hidden'))homeDash()}catch(e){}},60000)})();
+
+
+/* ===== v6: 10 قضايا باردة جديدة ===== */
+CASES.push(
+{t:"عقد اللؤلؤ بقاعة الأفراح",x:"عقد لؤلؤ قديم اختفى من غرفة العروس خلال الزفة، والغرفة كانت مقفلة بالمفتاح وما فيها كسر.",
+s:[SS("منى",45,"خياطة الفستان","معها نسخة مفتاح الغرفة لتعديلات آخر لحظة.",[2,7,1,0,0],"قالت إنها سلّمت مفتاحها لمدير القاعة الساعة 8.","قالت إنها كانت بالزفة طول الوقت."),SS("سامر",31,"مصوّر الفيديو","عليه أقساط كاميرا جديدة.",[3,1,0,2,0],"قال إنه صوّر العروس بغرفتها 8:30 والعقد على الطاولة.","قال إنه صوّر الزفة كاملة بدون ما يوقف."),SS("هالة",27,"صاحبة العروس","مستلفة مصاري من العروس وما رجعتهم.",[1,6,3,0,8],"قالت إنها ما دخلت غرفة العروس أبداً.","قالت إنها شافت المصوّر طالع من الممر."),SS("رامي",50,"مدير القاعة","مسؤول عن كل مفاتيح القاعة.",[4,0,5,3,0],"قال إنه حط مفتاح الخياطة بالدرج 8:05.","قال إن الدرج ما بيتقفل.")],
+l:[LL("غرفة العروس","💍","القفل سليم، والعقد ظاهر بصورة الساعة 8:30.","على الطاولة كاسة عصير عليها أحمر شفاه بنفس لون هالة."),LL("فيديو الزفة","🎥","الفيديو متواصل من 8:20 لـ 9:10 وصوت سامر بيعلّق طول الوقت.","هالة بتختفي من الزفة بين 8:40 و8:55."),LL("درج المفاتيح","🗝️","الدرج مفتوح ومفتاح غرفة العروس فيه بصمات جديدة.","كاميرا الممر: هالة عند مكتب المدير 8:38.")],
+c:2,w:"العقد كان موجود 8:30، وسامر بيصوّر بدون انقطاع. هالة كذبت إنها ما دخلت الغرفة: كاستها هناك، أخذت المفتاح من الدرج المفتوح 8:38 واختفت من الزفة 8:40–8:55."},
+{t:"تسريب تصميم اللعبة",x:"تصميم لعبة سري انتشر على الإنترنت الساعة 3:12 فجراً من حساب المصمم الرئيسي في الاستوديو.",
+s:[SS("ليث",34,"المصمم الرئيسي","النشر صار من حسابه هو.",[2,2,0,3,1],"قال إنه كان نايم وموبايله مطفي.","قال إن كلمة سره مكتوبة على ورقة صفرا بمكتبه."),SS("دانة",29,"مبرمجة","زعلت لأن اسمها ما انذكر بالإعلان.",[1,6,1,0,0],"قالت إنها اشتغلت من البيت للساعة 2.","قالت إنها ما بتعرف كلمة سر ليث."),SS("كريم",41,"مدير المبيعات","عرض عليه منافس وظيفة الشهر الماضي.",[3,7,0,5,0],"قال إنه ضل بالمكتب لـ3 بالليل يجهّز عرض.","قال إنه ما بيعرف يستعمل برامج التصميم."),SS("تالا",23,"متدربة","قاعدة جنب مكتب ليث.",[0,13,3,0,4],"قالت إنها روّحت الساعة 6.","قالت إنها شافت ورقة صفرا ملزقة على شاشة ليث.")],
+l:[LL("سجل الدخول","💻","النشر صار من كمبيوتر رقم 4، مش من موبايل ليث.","كمبيوتر 4 موجود بقاعة المبيعات."),LL("بطاقات الدخول","🪪","بطاقة كريم طلعت من المبنى 3:20 فجراً.","بطاقة تالا طلعت 6:02 وما رجعت."),LL("مكتب ليث","🗒️","الورقة الصفرا اختفت عن الشاشة.","بسلة كريم ورقة صفرا مكتوب عليها كلمة سر ليث.")],
+c:2,w:"النشر 3:12 من كمبيوتر بقاعة المبيعات، وكريم الوحيد بالمبنى لحد 3:20، وورقة كلمة سر ليث لقيناها بسلّته."},
+{t:"حصّالة الصف",x:"حصّالة التبرعات بالصف انكسرت واختفت مصاريها خلال الاستراحة، وباب الصف ما فيه كسر.",
+s:[SS("يزن",12,"طالب","بدو يشتري لعبة جديدة.",[3,4,0,0,0],"قال إنه لعب كورة بالملعب كل الاستراحة.","قال إن الحصالة كانت مليانة قبل الاستراحة."),SS("ميس",11,"مسؤولة الصف","معها مفتاح الصف.",[1,8,2,0,0],"قالت إنها قفلت الصف وطلعت أول وحدة.","قالت إنها رجعت 5 دقايق تجيب سندويشتها."),SS("أبو صالح",58,"الآذن","بينظف الصفوف بالاستراحة.",[5,0,5,4,0],"قال إنه كان بينظف صف ثاني بنفس الطابق.","قال إنه لقى باب الصف مفتوح."),SS("عمر",13,"طالب من صف ثاني","خسر مصروفه امبارح.",[2,1,1,0,0],"قال إنه ما بيعرف وين هالصف.","قال إنه كان بالمقصف كل الاستراحة.")],
+l:[LL("الصف","🏫","الحصالة مكسورة من تحت وجوّاها فتات خبز وزعتر.","الباب ما فيه كسر: انفتح بالمفتاح."),LL("الملعب","⚽","يزن لعب كورة كل الاستراحة والكل شافه.","عمر جاب كورة يزن لما طارت من السور."),LL("المقصف","🥪","عمر واقف بالدور طول الاستراحة.","البياعة باعت سندويشة زعتر لميس قبل الاستراحة.")],
+c:1,w:"فتات خبز الزعتر جوّا الحصالة من سندويشة ميس، والباب انفتح بالمفتاح اللي معها، وهي اعترفت إنها رجعت للصف. يزن كان بالملعب قدام الكل وعمر بالمقصف."},
+{t:"موبايل المدير بالرحلة",x:"موبايل مدير الشركة اختفى من الباص خلال رحلة الموظفين، وآخر مرة انشاف بجيب مقعده.",
+s:[SS("جود",30,"منظمة الرحلة","زعلانة لأنه المدير رفض ترقيتها.",[1,9,1,0,0],"قالت إنها قاعدة بالمقعد الأول طول الطريق.","قالت إن المدير حط موبايله بجيب المقعد."),SS("باسل",26,"السائق","عليه مخالفات سير كتير.",[4,3,0,2,7],"قال إنه ما ترك المقود أبداً.","قال إن الباص وقف مرة وحدة بالاستراحة."),SS("نور",35,"محاسبة","قاعدة ورا المدير.",[0,6,3,0,1],"قالت إنها نامت من أول الطريق.","قالت إنها نزلت بالاستراحة تشتري قهوة."),SS("مازن",40,"موظف قديم","بيدوّر على أخطاء المدير ليشتكي عليه.",[2,0,0,7,0],"قال إنه نزل بالاستراحة مع الكل.","قال إنه شاف نور نايمة.")],
+l:[LL("الباص","🚌","جيب مقعد المدير فاضي، وعلى المقعد شاحن موصول.","تحت مقعد مازن غطاء موبايل بنفس لون غطاء المدير."),LL("الاستراحة","☕","الكاميرا: كل الركاب نزلوا إلا مازن.","السائق كان برّا جنب الباص بيدخّن."),LL("موقع الموبايل","📱","آخر موقع للموبايل جوّا الباص وقت الاستراحة.","الموبايل انطفى 10:14 والباص فاضي من الركاب.")],
+c:3,w:"الموبايل انطفى 10:14 وهو جوّا الباص وقت ما كل الركاب نازلين إلا مازن، اللي كذب إنه نزل. السائق كان برّا بيدخّن، وغطاء الموبايل تحت مقعد مازن."},
+{t:"كيكة عيد الميلاد",x:"كيكة عيد ميلاد المديرة اختفت من ثلاجة المكتب قبل الحفلة بساعة، وما ضل إلا العلبة.",
+s:[SS("سلمى",28,"صاحبة فكرة الحفلة","هي اللي اشترت الكيكة.",[1,13,1,0,0],"قالت إنها حطت الكيكة بالثلاجة الساعة 11.","قالت إنها كانت باجتماع من 12 لـ 1."),SS("فادي",33,"موظف","عامل دايت قاسي ومبيّن عليه الجوع.",[3,2,0,3,0],"قال إنه ما بيقرب السكر أبداً.","قال إنه كان بالمستودع وقت الاجتماع."),SS("أبو خليل",60,"الحارس","بيلف على الممرات كل نص ساعة.",[5,0,5,5,7],"قال إنه شاف حدا داخل المطبخ 12:30.","قال إن اللي دخل كان لابس جاكيت أحمر."),SS("ريما",25,"متدربة","عندها جاكيت أحمر.",[0,6,4,0,0],"قالت إنها كانت بالاجتماع مع سلمى.","قالت إن جاكيتها معلّق بالمطبخ من الصبح.")],
+l:[LL("المطبخ","🍰","علبة الكيكة بالزبالة وعليها كريمة شوكولاتة.","الجاكيت الأحمر معلّق وعلى كمّه كريمة شوكولاتة."),LL("قاعة الاجتماعات","📋","سلمى وريما وقّعوا حضور من 12 لـ 1.","فادي غاب عن الاجتماع من 12:20 لـ 12:45."),LL("المستودع","📦","المستودع مقفل من 11 والمفتاح عند المدير.","على مكتب فادي منديل عليه شوكولاتة.")],
+c:1,w:"المستودع مقفل فكذبة فادي مكشوفة. غاب 12:20–12:45 ولبس الجاكيت الأحمر المعلّق بالمطبخ، فشافه الحارس، والكريمة على الكم وعلى منديله. ريما وسلمى كانوا بالاجتماع."},
+{t:"ساعة المزاد",x:"ساعة نادرة انعرضت بالمزاد طلعت مزيفة الصبح، مع إن الخبير فحصها أصلية امبارح.",
+s:[SS("هشام",52,"خبير الساعات","هو اللي فحص الساعة.",[4,0,5,4,1],"قال إن الساعة كانت أصلية لما فحصها الساعة 5.","قال إنه سلّمها لموظفة المخزن."),SS("رنا",37,"موظفة المخزن","عليها دين كبير.",[1,9,2,0,0],"قالت إنها قفلت الخزنة 5:15.","قالت إن الخزنة ما انفتحت للصبح."),SS("وليد",44,"صانع ساعات تقليد","محله بنفس الشارع.",[3,3,1,1,0],"قال إنه ما دخل المزاد بحياته.","قال إن الساعة المزيفة شغل محترف."),SS("سيرين",30,"منظمة المزاد","الخزنة بتنفتح بكودين.",[0,13,0,0,8],"قالت إنها أعطت رنا الكود الثاني لأنها مسافرة.","قالت إنها روّحت الساعة 6.")],
+l:[LL("الخزنة","🔐","سجل الخزنة: انفتحت الساعة 9:40 مساءً بالكودين.","بعدها ما انفتحت لحد الصبح."),LL("كاميرا الشارع","📹","رنا طلعت من المزاد 5:20 ورجعت 9:35.","سيرين ما رجعت بعد الساعة 6."),LL("محل وليد","⌚","فاتورة: وليد صنع ساعة مطابقة بطلب من «ر. ع» قبل أسبوع.","كاميرا محله بتبيّنه جوّا المحل لحد الساعة 10.")],
+c:1,w:"الخزنة انفتحت 9:40 بالكودين، ورنا الوحيدة اللي معها الكودين ورجعت للمزاد 9:35، وكذبت إنها ما انفتحت. وليد صنع النسخة بطلب «ر. ع» بس هو كان بمحله."},
+{t:"فرامل سيارة السباق",x:"قبل سباق الكارتينغ اكتشفوا إن خط فرامل سيارة الفريق مقصوص، والكراج كان فاضي ساعة الغدا.",
+s:[SS("طارق",24,"المتسابق المنافس","خسر السباق الماضي بفارق بسيط.",[2,10,0,0,2],"قال إنه كان بالتمرين على الحلبة.","قال إن الكراج مفتوح للكل."),SS("ليلى",32,"ميكانيكية الفريق","بتعرف السيارة قطعة قطعة.",[1,7,9,0,0],"قالت إنها فحصت الفرامل الساعة 2 وكانت سليمة.","قالت إنها طلعت تتغدى 2:15."),SS("سعيد",47,"مالك الفريق","أمّن على السيارة بمبلغ كبير الشهر الماضي.",[4,2,5,6,0],"قال إنه ما دخل الكراج اليوم.","قال إنه كان بالمكتب مع الرعاة."),SS("جاد",19,"متطوع","جديد بالفريق.",[3,1,0,0,6],"قال إنه شاف حدا بجاكيت الفريق داخل الكراج 2:30.","قال إنه ما بيفهم بالميكانيك.")],
+l:[LL("الكراج","🔧","خط الفرامل مقصوص بمقص احترافي.","على المقص آثار قفاز جلد فاخر."),LL("سجل الحلبة","🏁","طارق بالتمرين من 2 لـ 3 حسب التوقيت الإلكتروني.","جاد بالمدرجات طول الوقت بالكاميرا."),LL("مكتب الرعاة","💼","الرعاة بيقولوا سعيد طلع من الاجتماع 2:25 ورجع 2:40.","بدرج سعيد قفازات جلد عليها زيت فرامل.")],
+c:2,w:"ليلى فحصت الفرامل سليمة الساعة 2، وطارق بالتمرين وجاد بالمدرجات. سعيد كذب إنه ما دخل الكراج: غاب 2:25–2:40، قفازاته عليها زيت فرامل، ومستفيد من التأمين."},
+{t:"بسكليت العمارة",x:"بسكليت جديد انسرق من مدخل عمارة بالليل، والبوابة ما بتنفتح إلا بالكود.",
+s:[SS("حمزة",16,"جار بالطابق الثاني","كان بدو يستلف البسكليت وانرفض طلبه.",[2,1,0,0,6],"قال إنه كان بالبيت بيلعب أونلاين.","قال إن البسكليت كان مربوط بالقفل الساعة 7."),SS("أم رائد",55,"حارسة العمارة","بتقعد جنب البوابة.",[4,11,0,0,1],"قالت إنها شافت شاب بخوذة زرقاء 7:30.","قالت إن البوابة بتنفتح بس بالكود."),SS("زياد",20,"عامل توصيل","وصّل طلب للعمارة بنفس الوقت.",[5,3,0,1,7],"قال إنه وصّل الطلب 7:25 وطلع فوراً.","قال إن خوذته حمرا."),SS("قيس",17,"صاحب حمزة","ما بيسكن بالعمارة.",[3,17,0,0,0],"قال إنه كان مع حمزة باللعبة أونلاين.","قال إنه ما بيعرف كود البوابة.")],
+l:[LL("المدخل","🚲","القفل مقصوص وجنبه شريط لاصق أزرق.","كود البوابة انضغط الساعة 7:28."),LL("سجل اللعبة","🎮","حمزة أونلاين من 7 لـ 8 من جهاز البيت.","قيس أوفلاين من 7:15 لـ 7:50، وصورة بروفايله بخوذة زرقاء."),LL("موبايل حمزة","📱","حمزة بعت كود البوابة لقيس على واتساب الأسبوع الماضي.","GPS زياد: طلع من العمارة 7:26.")],
+c:3,w:"الكود انضغط 7:28 بعد ما زياد طلع 7:26. قيس كذب مرتين: كان أوفلاين وقت السرقة، وعنده الكود من حمزة، وخوذته الزرقا متل ما شافت الحارسة."},
+{t:"وردة المسابقة",x:"الوردة المرشحة للفوز بمسابقة الحدائق ذبلت فجأة الصبح، والتربة حولها طلعت مالحة.",
+s:[SS("سهى",48,"منافسة بالمسابقة","خسرت المركز الأول السنة الماضية.",[1,13,2,0,0],"قالت إنها ما قربت من البيت البلاستيكي.","قالت إنها بتسقي نباتاتها بمي مفلترة."),SS("نادر",35,"البستاني","هو اللي بيسقي كل النباتات.",[4,4,0,3,7],"قال إنه سقى النباتات الساعة 6 الصبح.","قال إن الوردة كانت ذابلة لما وصل."),SS("غسان",60,"حكم المسابقة","زار البيت البلاستيكي امبارح.",[0,0,6,10,1],"قال إنه زار للتقييم المبدئي الساعة 5 المسا.","قال إن الوردة كانت ممتازة وقتها."),SS("منير",29,"صحفي المسابقة","بيدوّر على قصة مثيرة.",[3,2,1,0,0],"قال إنه وصل الساعة 7 الصبح ليصوّر.","قال إن سهى كانت متوترة كتير امبارح.")],
+l:[LL("البيت البلاستيكي","🌹","التربة حول الوردة مالحة كأنها انسقت بمي وملح.","آثار جزمة بنعل مخطط مقاس 38."),LL("بوابة الحديقة","🚪","الكاميرا: غسان طلع 5:20 المسا، ونادر دخل 6:00 الصبح.","شخص بقبعة قش دخل 5:40 المسا وطلع 5:50."),LL("سيارة سهى","🚗","بالصندوق جزمة زراعية بنعل مخطط مقاس 38 عليها تراب.","وقبعة قش وزجاجة فيها مي مالحة.")],
+c:0,w:"الوردة كانت سليمة لما طلع غسان 5:20. الشخص بقبعة القش دخل 5:40، وبسيارة سهى نفس القبعة والجزمة المطابقة لآثار الأقدام وزجاجة المي المالحة، فكذبت إنها ما قربت."},
+{t:"ملف المناقصة",x:"ملف مناقصة سري اختفى من مكتب مدير البلدية بعد الدوام، والباب انفتح بمفتاح بدون كسر.",
+s:[SS("معتز",39,"مقاول منافس","بدّه يفوز بالمناقصة بأي طريقة.",[2,7,0,3,2],"قال إنه ما زار البلدية من أسبوع.","قال إن عرضه أرخص بكثير ومش محتاج يغش."),SS("هبة",31,"سكرتيرة المدير","معها مفتاح المكتب.",[1,6,1,0,8],"قالت إنها قفلت المكتب الساعة 3.","قالت إن النسخة الثانية من المفتاح مع عامل النظافة."),SS("عادل",52,"عامل النظافة","معه نسخة المفتاح.",[5,0,5,4,0],"قال إنه نظّف المكتب الساعة 4 والملف على الطاولة.","قال إنه سلّم المفتاح لموظف الأمن 4:30."),SS("رائد",45,"موظف الأمن","ابن عم معتز.",[3,3,0,7,0],"قال إنه ما فتح المكتب بعد ما استلم المفتاح.","قال إنه ما ترك البوابة لحد الساعة 8.")],
+l:[LL("مكتب المدير","🗂️","الملف اختفى بين الساعة 4 والـ6.","قفل الباب سليم: انفتح بالمفتاح."),LL("دفتر البوابة","📓","معتز مسجّل دخول 5:10 «زيارة قريب».","رائد ترك البوابة من 5:05 لـ 5:25."),LL("موبايل رائد","📱","مكالمة من معتز الساعة 5:02 مدتها دقيقة.","صور لصفحات المناقصة انبعتت لمعتز الساعة 5:20.")],
+c:3,w:"عادل شاف الملف 4 وسلّم المفتاح لرائد 4:30. رائد كذب: ترك البوابة 5:05–5:25، فتح المكتب بالمفتاح، وصوّر المناقصة وبعتها لابن عمه معتز اللي كذب إنه ما زار البلدية."}
+);
+
 </script>
 <script>
 (function(){const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let raf=0;
