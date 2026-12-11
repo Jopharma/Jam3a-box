@@ -338,18 +338,6 @@ details{border-radius:16px}
 .mh-sp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mh-sp button{margin:0}
 .mh-steal{background:#b91c1c!important;color:#fff!important}
 
-/* ===== حيتان السوق ===== */
-.ws-tick{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
-.ws-st{flex:none;min-width:112px;background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;cursor:pointer;transition:.15s}
-.ws-st.on{border-color:#22d3ee;background:#0c2233;box-shadow:0 0 14px rgba(34,211,238,.35)}
-.ws-st b{display:block;font-size:.82rem;margin:2px 0}.ws-st strong{font-size:1.15rem;color:#fde047}
-.ws-up{color:#10b981;font-size:.74rem;font-weight:800}.ws-dn{color:#ef4444;font-size:.74rem;font-weight:800}
-.ws-news{background:linear-gradient(90deg,#1e1b4b,#311042);border-right:4px solid #ec4899;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:.85rem;line-height:1.5}
-.ws-clue{background:linear-gradient(135deg,#064e3b,#022c22);border:1.5px dashed #10b981;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:.85rem;line-height:1.5}
-.ws-frz{background:#1e3a8a;border:2px solid #38bdf8;border-radius:12px;padding:10px;text-align:center;margin-bottom:10px;font-weight:800;animation:pulseRed 1s infinite}
-.ws-act{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.ws-act button{margin:0;padding:9px 4px;font-size:.8rem}
-.ws-wh{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.82rem;line-height:1.5}
 /* ===== ساعة الحسم (The Floor) ===== */
 .fl-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:12px}
 .fl-p{background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;transition:.2s}
@@ -471,80 +459,6 @@ body.lite.fl-panic::after,.lite.fl-panic::after{animation:none;opacity:.5}
 @keyframes mhfall{to{transform:translateY(112vh) rotate(540deg);opacity:.9}}
 .mh-steal{box-shadow:0 6px 0 #450a0a,0 14px 22px rgba(0,0,0,.4)!important}
 .lite .mh-role,.lite .mh-role.spy,.lite #mhT.urgent{animation:none}
-
-/* ===== حيتان السوق: شاشة تداول ===== */
-#screen-ws{perspective:1100px}
-.ws-st{background:linear-gradient(160deg,#16233f,#0a1224);border-top:3px solid #475569;box-shadow:0 5px 0 #060b1a,0 10px 16px rgba(0,0,0,.4)}
-.ws-st.up{border-top-color:#10b981}.ws-st.dn{border-top-color:#ef4444}
-.ws-st.on{transform:translateY(-5px) scale(1.05);box-shadow:0 8px 0 #082f49,0 0 22px rgba(34,211,238,.45)}
-@keyframes wsup{0%{background:#065f46}100%{}}@keyframes wsdn{0%{background:#7f1d1d}100%{}}
-.ws-st.fl-up{animation:wsup 1.1s ease-out}.ws-st.fl-dn{animation:wsdn 1.1s ease-out}
-.ws-chart{background:linear-gradient(160deg,#101c36,#070d1c);border:1.5px solid #2c3f6b;border-radius:18px;padding:10px 12px 8px;margin-bottom:10px;box-shadow:0 6px 0 #04091a,0 14px 22px rgba(0,0,0,.4)}
-.ws-chart-t{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:4px}
-@keyframes wsdot{50%{r:7;opacity:.55}}
-.ws-dot{animation:wsdot 1.3s ease-in-out infinite}
-.ws-news{position:relative;padding-right:62px;animation:slide .4s}
-.ws-news::before{content:"عاجل";position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;background:#ec4899;color:#fff;font-weight:900;font-size:.72rem;border-radius:0 8px 8px 0;animation:wsblink 1.2s infinite}
-@keyframes wsblink{50%{background:#be185d}}
-.ws-act button[onclick^="wsTrade('buy'"]{background:linear-gradient(180deg,#6ee7b7,#10b981 55%,#047857)!important;color:#022c22;box-shadow:0 5px 0 #064e3b,0 10px 16px rgba(0,0,0,.4)!important}
-.ws-act button[onclick^="wsTrade('sell'"]{background:linear-gradient(180deg,#fca5a5,#ef4444 55%,#b91c1c)!important;color:#fff;box-shadow:0 5px 0 #7f1d1d,0 10px 16px rgba(0,0,0,.4)!important;text-shadow:0 1px 0 #7f1d1d}
-.ws-act button:active{transform:translateY(4px);box-shadow:0 1px 0 #000!important}
-#wsT{--pct:100%;padding:4px 12px;border-radius:20px;color:#fff;background:linear-gradient(90deg,rgba(34,211,238,.85) var(--pct),#1e293b var(--pct));border:1px solid rgba(255,255,255,.2)}
-#wsT.urgent{background:linear-gradient(90deg,rgba(239,68,68,.95) var(--pct),#450a0a var(--pct));animation:kdurg .5s infinite}
-.ws-pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:30;pointer-events:none;font-size:2.4rem;font-weight:900;padding:10px 24px;border-radius:40px;animation:wspop 1.9s ease-out forwards;text-shadow:0 3px 0 #000a}
-.ws-pop.g{background:rgba(6,95,70,.92);color:#6ee7b7;box-shadow:0 0 40px rgba(16,185,129,.7)}
-.ws-pop.r{background:rgba(127,29,29,.92);color:#fca5a5;box-shadow:0 0 40px rgba(239,68,68,.7)}
-@keyframes wspop{0%{transform:translate(-50%,30px) scale(.5);opacity:0}20%{transform:translate(-50%,0) scale(1.1);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
-.lite .ws-st.fl-up,.lite .ws-st.fl-dn,.lite .ws-dot,.lite .ws-news::before,.lite #wsT.urgent{animation:none}
-.kd-stage{perspective:none!important;touch-action:manipulation;cursor:default}
-.kd-scroll{overflow:auto;max-height:68vh;-webkit-overflow-scrolling:touch;border-radius:20px}
-#kdSvg{will-change:transform;max-width:none!important;transition:transform .45s ease!important}
-.kd-scroll{perspective:1100px}
-.kd-map-poly:hover{filter:none}.kd-map-poly:active{filter:brightness(1.4)}
-.kd-toolbar button{width:42px;height:42px;font-size:1.2rem}
-.kd-tip{font-size:.92rem;padding:9px 12px}
-.kd-map-poly.sel{stroke:#fff!important;stroke-width:4.5px!important;animation:kdsel .9s infinite}
-@keyframes kdsel{50%{filter:brightness(1.45)}}
-.kd-tip{min-height:46px}
-.kd-map-poly{transition:transform .15s,filter .18s}
-.kd-map-poly.sel{transform:translateY(-4px)}
-.kd-stage{box-shadow:0 22px 44px rgba(0,0,0,.7),0 0 0 1px rgba(251,191,36,.25)}
-@keyframes auspin{to{transform:rotate(360deg)}}
-@keyframes aupulse{50%{opacity:.95;transform:scale(1.1)}}
-@keyframes ausp{0%{transform:rotate(0) translateX(var(--rd)) scale(.5);opacity:0}30%{opacity:1}100%{transform:rotate(360deg) translateX(var(--rd)) scale(.5);opacity:0}}
-@keyframes fmsh{0%,50%{left:-45%}100%{left:140%}}
-.au{position:relative;display:inline-flex;vertical-align:middle;border-radius:50%;padding:var(--p);line-height:1;animation:float3 3s ease-in-out infinite}
-.au>i{position:absolute;pointer-events:none;border-radius:50%}
-.au>.ag{inset:-24%;background:radial-gradient(circle,var(--c),transparent 66%);opacity:.55;filter:blur(5px);animation:aupulse 2.4s ease-in-out infinite}
-.au>.ar{inset:0;background:var(--g);animation:auspin 6s linear infinite;box-shadow:0 0 14px var(--c)}
-.au>.ar2{inset:-14%;border:2px dashed var(--c);opacity:.75;animation:auspin 10s linear infinite reverse}
-.au>.as{position:absolute;left:50%;top:50%;margin:-.12em;font-size:.24em;color:#fff;text-shadow:0 0 6px var(--c);animation:ausp 3.2s linear infinite;pointer-events:none}
-.au>.ae{position:absolute;top:-.34em;left:50%;transform:translateX(-50%);font-size:.42em;z-index:3;filter:drop-shadow(0 2px 2px #000)}
-.au>.hv{position:relative;z-index:1;display:inline-flex;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b4a6b,#111827);box-shadow:inset 0 0 0 2px #ffffff26}
-.fm{position:relative;display:inline-flex;vertical-align:middle;margin:var(--p);padding:var(--p);border-radius:var(--rad);box-shadow:0 0 var(--gl) var(--c),0 var(--p) 0 #000a,inset 0 2px 3px #fff8,inset 0 -2px 3px #0009}
-.fm::before{content:"";position:absolute;inset:calc(var(--p)*.5);border-radius:calc(var(--rad)*.85);border:1px solid #fff6;pointer-events:none;z-index:2}
-.fm>.sh{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
-.fm>.sh::after{content:"";position:absolute;top:-50%;bottom:-50%;width:30%;left:-45%;background:linear-gradient(100deg,transparent,#ffffffa0,transparent);transform:skewX(-20deg);animation:fmsh 3.4s ease-in-out infinite}
-.fm.r1>.sh,.fm.r2>.sh{display:none}
-.fm>.cg{position:absolute;z-index:4;font-style:normal;filter:drop-shadow(0 1px 2px #000)}
-.fm>.in{display:inline-flex;border-radius:calc(var(--rad)*.7);background:#0f172a;padding:1px;position:relative;z-index:1}
-.lite .au *,.lite .fm *,.lite .au,.lite .fm>.sh::after{animation:none!important}
-.shme{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;margin:6px 0 12px;background:radial-gradient(circle at 20% 30%,#2a3a6b,#131a33);border:1px solid #ffffff1a}.shme small{display:block;color:var(--muted);margin-top:4px}
-.cat-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cat-t{position:relative;border-radius:22px;padding:14px 10px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(160deg,var(--a),#0b1020 85%);border:1.5px solid var(--b);box-shadow:0 10px 22px #0007,inset 0 1px 0 #ffffff30;transition:transform .15s}
-.cat-t:active{transform:scale(.96)}.cat-t .ct-pv{min-height:62px;display:flex;align-items:center;justify-content:center}.cat-t b{font-size:1rem}.cat-t small{color:#cbd5e1;font-size:.72rem}
-.cat-t em{position:absolute;top:8px;left:8px;font-style:normal;font-size:.7rem;font-weight:900;background:#000a;border-radius:20px;padding:2px 8px;color:var(--b)}
-.shbar{display:flex;align-items:center;gap:10px;margin:6px 0 8px}.shbar button{width:auto;margin:0;padding:8px 14px}.shbar b{font-size:1.05rem}
-.shc{position:relative;border-radius:20px;padding:0 0 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;background:linear-gradient(180deg,#1b2745,#121a30);border:1.5px solid var(--rc);box-shadow:0 8px 20px #0006,inset 0 1px 0 #ffffff18;overflow:hidden;font-size:.82rem}
-.shc.eq{box-shadow:0 0 0 2px var(--rc),0 0 20px var(--rc)}
-.shc .stg{position:relative;width:100%;min-height:104px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ffffff05 0 6px,transparent 6px 12px)}
-.shc .stg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,var(--rc),transparent 70%);opacity:.28}.shc .stg>*{position:relative}
-.shc .rt{position:absolute;top:8px;right:8px;z-index:2;font-size:.66rem;font-weight:900;padding:2px 9px;border-radius:20px;background:var(--rc);color:#0b1020}
-.shc .nm{padding:0 6px;font-size:.85rem}.shc .ok{color:#4ade80}
-.shc button{width:calc(100% - 20px)!important;margin:0 10px!important;padding:9px!important;font-size:.88rem}
-.shc button.buy{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#1c1003}.shc button.poor{filter:saturate(.55);opacity:.88}.shc button small{display:block;font-weight:400;font-size:.68rem}
-.wal{margin:8px 0;background:#17203a;border-radius:16px;padding:10px;border:1px dashed #ffffff30}.wal summary{font-weight:900;cursor:pointer;color:#fde68a}
-.mpv{width:86%;height:64px;border-radius:12px;position:relative;box-shadow:inset 0 0 0 1px #fff3,0 6px 14px #0007}.mpv i{position:absolute;width:22px;height:18px;border-radius:40% 60% 50% 50%;background:#fff3;border:1px solid #fff5}.mpv i:nth-child(1){left:14%;top:20%}.mpv i:nth-child(2){left:42%;top:46%}.mpv i:nth-child(3){left:68%;top:18%}
 
 /* ===== زر الخروج العام + شاشة فوز بالانسحاب ===== */
 #exitBtn{position:fixed;top:10px;left:10px;z-index:60;width:auto;margin:0;padding:8px 13px;border-radius:12px;background:rgba(127,29,29,.94);color:#fff;font-size:.85rem;border:1px solid #ef4444;display:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
@@ -813,8 +727,8 @@ ul.ka-players li:only-child{grid-column:1/-1}
     <div class="card" style="background:linear-gradient(135deg,#7c2d12,#1e1b4b);border:1px solid #fb923c"><h3>🎲 ألعاب الجمعة <small style="color:var(--muted)">لعبة أساسية · 3–8 لاعبين</small></h3><p class="note" style="text-align:right">مجموعة ألعاب جماعية سريعة: اكتب، صوّت، خمّن، واكشف الحرباء والجاسوس. صاحب اللعبة بيختار الألعاب وعدد الجولات، والأصدقاء بينضموا بالكود أو الرابط.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubJB"></label><button onclick="createRoom()">ابدأ ألعاب الجمعة 🎲</button></div>
     <div class="card ka-entry"><div class="ka-entry-hero"><div id="ka-cover" aria-hidden="true"></div><div class="ka-entry-copy"><div class="ka-entry-tags">٢–٤ لاعبين · ٤ خرائط</div><h3>مملكة المعلومات</h3><p>ابدأ بقلعة. أجب عن الأسئلة ومدّ حدود مملكتك.</p></div></div><div class="ka-entry-foot"><label class="pub-toggle"><span>غرفة عامة</span><input type="checkbox" id="pubKD"></label><div class="ka-entry-actions"><button class="ka-primary" id="ka-online-entry" type="button">أنشئ غرفة</button><button id="ka-try" type="button">تدرّب على الخريطة</button></div><small id="ka-net" role="status"></small></div></div>
     <div class="card" style="background:linear-gradient(135deg,#422006,#1c1917);border:1px solid #f59e0b"><h3>💰 رهينة المليون <small style="color:var(--muted)">لعبة أساسية · 3–8 لاعبين</small></h3><p class="note" style="text-align:right">خزينة مشتركة تجمعوها بالأسئلة لحد المليون… لكن بينكم جاسوس مخرّب! استعينوا بوسائل المساعدة، وصوّتوا على الجاسوس بعد الجولة 5 والجولة 10، وبالنهاية: تقاسم أو سرقة؟</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubMH"></label><button onclick="createMH()">ابدأ رهينة المليون 💰</button></div>
-        <div class="card" style="background:linear-gradient(135deg,#0c4a6e,#0f172a);border:1px solid #38bdf8"><h3>🦈 حيتان السوق <small style="color:var(--muted)">لعبة أساسية · 2–8 لاعبين</small></h3><p class="note" style="text-align:right">بورصة أونلاين لحظية! اشترِ وبِع الأسهم، اقرأ تسريباتك السرية، ارسل همسات أو صفقات ضمان، واستخدم التجميد والإشاعات لتتصدر الثروة.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubWS"></label><button onclick="createWS()">ابدأ حيتان السوق 🦈</button></div>
     <div class="card" style="background:linear-gradient(135deg,#064e3b,#0f172a);border:1px solid #10b981"><h3>⏳ ساعة الحسم <small style="color:var(--muted)">لعبة أساسية · 2–16 لاعباً</small></h3><p class="note" style="text-align:right">العب فردي (لحد 6 لاعبين مع بعض)، أو فرق 2 ضد 2، أو تحدي 1 ضد 1! كل لاعب معه 60 ثانية، جاوب بسرعة لتنقل الدور لخصمك، واللي يخلص وقته يطلع لحد ما يبقى بطل واحد.</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubFL"></label><button onclick="createFL()">ابدأ ساعة الحسم ⚡</button></div>
+    <div class="card" style="background:linear-gradient(135deg,#14532d,#0f172a);border:1px solid #22c55e"><h3>🎯 تحديات <small style="color:var(--muted)">لعبة أساسية · 2–8 لاعبين</small></h3><p class="note" style="text-align:right">اختر فئة (كرة ⚽ أنمي 🎌 تاريخ 🏛️ علوم 🔬 جغرافيا 🌍) وأنواع تحديات مختلفة: تلميحات، اكشف الكذبة، فك الحروف، كمّل التسلسل، إيموجي، ترتيب، أقرب رقم، الدخيل وغيرها!</p><label class="pub-toggle"><span>🌐 غرفة عامة (بدون كود)</span><input type="checkbox" id="pubFB"></label><button onclick="createFB()">ابدأ تحديات الكرة ⚽</button></div>
 <div class="sec">🎲 ألعاب الجمعة وكيف تلعبها</div>
     <div id="homeGames"></div>
   </div>
@@ -881,8 +795,8 @@ ul.ka-players li:only-child{grid-column:1/-1}
   </div>
   <div id="screen-kd" class="card hidden"><div id="kdBody"></div></div>
   <div id="screen-mh" class="card hidden"><div id="mhBody"></div></div>
-  <div id="screen-ws" class="card hidden"><div id="wsBody"></div></div>
   <div id="screen-fl" class="card hidden"><div id="flBody"></div></div>
+  <div id="screen-fb" class="card hidden"><div id="fbBody"></div></div>
   <div id="who"></div><button id="skipBtn" class="secondary hidden" onclick="skipVote()"></button>
 </div>
 
@@ -1761,7 +1675,7 @@ window.createRoom=async()=>{if(!(await ensureAuth()))return;
 function kdLimit(map){return map==="jor"?2:4}
 const joinApply=(d,uid,profile)=>{
   if(!d||typeof d!=='object')return null;
-  const tp=d.type,T=tp==='kd'||tp==='mh'||tp==='ws'||tp==='fl';
+  const tp=d.type,T=tp==='kd'||tp==='mh'||tp==='fl'||tp==='fb';
   if(tp==='kd'&&!d.kd)return null;
   const lim=tp==='kd'?kdLimit(d.kd.map):tp==='fl'?16:8;
   const lobby=T?(d[tp]&&d[tp].ph)==='lobby':d.state==='lobby';
@@ -1895,7 +1809,7 @@ function showcase(){const d=data,A=d.answers||{},ks=Object.keys(A).filter(k=>k!=
  else if(d.host===me)advance('vote2')}
 setInterval(()=>{if(data&&data.state==='showcase')showcase()},250);
 setInterval(live,250);
-function show(id){document.body.classList.toggle('ka-online',id==='kd');document.body.classList.toggle('inroom',id!=='home');['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh','ws','fl'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
+function show(id){document.body.classList.toggle('ka-online',id==='kd');document.body.classList.toggle('inroom',id!=='home');['home','lobby','write','vote','results','cham','cold','reveal','show','kd','mh','fl','fb'].forEach(s=>$('screen-'+s).classList.add('hidden'));$('screen-'+id).classList.remove('hidden');$('hero').classList.toggle('compact',id!=='home');if(window.__scr!==id){window.__scr=id;document.querySelectorAll('.dz').forEach(e=>e.remove());window.scrollTo(0,0)}}
 
 /* ====== منطق الهوست ====== */
 async function advance(to){
@@ -1934,11 +1848,11 @@ setInterval(()=>{
 function syncPub(code,d){
  if(!code||!d||d.host!==me)return;
  const pr=ref(db,'publicRooms/'+code);
- const tp=d.type,isKd=tp==='kd',isMh=tp==='mh',isWs=tp==='ws',isFl=tp==='fl',inLobby=(isKd||isMh||isWs||isFl)?(d[tp]?.ph==='lobby'):(d.state==='lobby');
+ const tp=d.type,isKd=tp==='kd',isMh=tp==='mh',isFl=tp==='fl',isFb=tp==='fb',inLobby=(isKd||isMh||isFl||isFb)?(d[tp]?.ph==='lobby'):(d.state==='lobby');
  const cnt=liveN(d.players),mx=isKd?kdLimit(d.kd?.map):isFl?16:8;
  if(!d.pub||!inLobby||cnt>=mx){set(pr,null).catch(()=>{});return}
  onDisconnect(pr).remove().catch(()=>{});
- set(pr,{code,type:isKd?'kd':isMh?'mh':isWs?'ws':isFl?'fl':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:isKd?(KM[d.kd?.map||'arab']?.n||''):isMh?'تحدي المليون والجاسوس':isWs?'بورصة ومضاربات':isFl?'مواجهات 60 ثانية':'مجموعة ألعاب جماعية',cnt,mx,ts:now()}).catch(()=>{});
+ set(pr,{code,type:isKd?'kd':isMh?'mh':isFl?'fl':isFb?'fb':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:isKd?(KM[d.kd?.map||'arab']?.n||''):isMh?'تحدي المليون والجاسوس':isFl?'مواجهات 60 ثانية':isFb?'كرة · أنمي · تاريخ · علوم · جغرافيا':'مجموعة ألعاب جماعية',cnt,mx,ts:now()}).catch(()=>{});
 }
 window.PUBH=p=>`<span class="swk ${p?'on':''}"><i></i></span><span>${p?'🌐 غرفة عامة — الكل بيشوفها':'🔒 غرفة خاصة — بالكود فقط'}<small>اضغط مرة وحدة للتبديل</small></span>`;
 window.toggleRoomPub=async()=>{if(!data||data.host!==me||window.__pb)return;window.__pb=1;const v=!data.pub;
@@ -1954,7 +1868,7 @@ onValue(ref(db,'publicRooms'),sn=>{
  const el=$('pubList');if(!el)return;
  const v=sn.val()||{},list=Object.values(v).filter(r=>r&&r.cnt<r.mx&&(!r.ts||now()-r.ts<7200000)).sort((a,b)=>(b.vip?1:0)-(a.vip?1:0)||(b.ts||0)-(a.ts||0));
  if(!list.length){el.innerHTML='<p class="note">ما في غرف عامة مفتوحة حالياً — أنشئ أول غرفة عامة! 🌐</p>';return}
- el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='ws'?'🦈 حيتان السوق':r.type==='fl'?'⏳ ساعة الحسم':'🎲 ألعاب الجمعة'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
+ el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='fl'?'⏳ ساعة الحسم':r.type==='fb'?'🎯 تحديات':'🎲 ألعاب الجمعة'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
 },()=>{const el=$('pubList');if(el)el.innerHTML='<p class="note">فعّل قواعد publicRooms في Firebase لعرض الغرف العامة 🌐</p>'});
 
 function listen(code){localStorage.setItem('jb_room',code);room=code;
@@ -1964,7 +1878,7 @@ function listen(code){localStorage.setItem('jb_room',code);room=code;
     if(!d){if(data){data=null;toast('الغرفة انغلقت');leave()}return}
     const mine=(d.players||{})[me];if(!mine||!mine.name){toast('تم إخراجك من الغرفة');leave();return}data=d;
     if(d.host===me){const gh=Object.keys(d.players||{}).filter(k=>!(d.players[k]&&d.players[k].name));if(gh.length&&!window.__ghc){window.__ghc=1;update(R(),Object.fromEntries(gh.map(k=>['players/'+k,null]))).catch(()=>{}).then(()=>setTimeout(()=>{window.__ghc=0},2500))}}try{forfeitCheck(d)}catch(e){}if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
-    if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}if(d.type==='ws'){wsSnap(d);return}if(d.type==='fl'){flSnap(d);return}
+    if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){mhSnap(d);return}if(d.type==='fl'){flSnap(d);return}if(d.type==='fb'){fbSnap(d);return}
     const P=d.players||{},ids=Object.keys(P),A=d.answers||{},V=d.votes||{},S=d.skip||{},st=d.state,N=d.n||5;
     const sk=Object.keys(S).filter(k=>P[k]).length;
     if(d.host===me){
@@ -2106,11 +2020,11 @@ window.leave=async()=>{window.__leaving=1;
  })(),new Promise(r=>setTimeout(r,3500))])}catch(e){}
  localStorage.removeItem('jb_room');location.href=location.pathname};
 /* ===== الخروج + الفوز بالانسحاب ===== */
-const ACTIVE=d=>{const t=d.type;if(t==='kd'||t==='mh'||t==='ws'||t==='fl'){const p=d[t]?.ph;return !!p&&p!=='lobby'&&p!=='end'}return ['writing','voting','cold','cham','showcase','reveal'].includes(d.state)};
+const ACTIVE=d=>{const t=d.type;if(t==='kd'||t==='mh'||t==='fl'||t==='fb'){const p=d[t]?.ph;return !!p&&p!=='lobby'&&p!=='end'}return ['writing','voting','cold','cham','showcase','reveal'].includes(d.state)};
 window.exitRoom=()=>{const d=data;if(!room||!d)return leave();const act=ACTIVE(d)&&Object.keys(d.players||{}).length>1;if(confirm(act?'إذا طلعت من المباراة بتنلغي وخصمك بيعتبر فايز. بدك تطلع؟':'بدك تطلع من الغرفة؟'))leave()};
 let ffMulti='',ffT0=0,ffSince=0,ffShown='';
 function ffClose(){$('ffOv')?.remove()}
-window.ffBack=()=>{ffClose();const t=data?.type;try{if(t==='kd')kdLobby();else if(t==='mh')mhLobby();else if(t==='ws')wsLobby();else if(t==='fl')flLobby();else backToLobby()}catch(e){}};
+window.ffBack=()=>{ffClose();const t=data?.type;try{if(t==='kd')kdLobby();else if(t==='mh')mhLobby();else if(t==='fl')flLobby();else if(t==='fb')fbLobby();else backToLobby()}catch(e){}};
 function forfeitCheck(d){
  if(!d||!room||window.__leaving)return;
  if(!ACTIVE(d)){ffMulti='';ffSince=0;ffShown='';ffClose();return}
@@ -2939,228 +2853,6 @@ setInterval(()=>{if(data&&data.type==='mh')mhHost(data)},500);
 setInterval(()=>{const e=$('mhT');if(!e||!data||data.type!=='mh')return;const m=data.mh,t=now();let l=null,tt=1;if(m.ph==='Q'&&m.Q){l=MH_Q+(m.Q.ext||0)-(t-m.Q.t0)/1000;tt=MH_Q+(m.Q.ext||0)}else{const L={role:MH_ROLE,rev:MH_REV,vote:MH_V,vres:MH_VR,split:MH_S}[m.ph];if(L){l=L-(t-(m.t0||t))/1000;tt=L}}if(l!==null){e.textContent='⏱️ '+Math.max(0,Math.ceil(l))+' ث';e.style.setProperty('--pct',Math.max(0,Math.min(100,l/tt*100))+'%');e.classList.toggle('urgent',l<=5)}},300);
 
 
-/* ====== 🦈 حيتان السوق (Whale Market) ====== */
-const WS_ST=[
- {id:'ENG',n:'طاقة المستقبل',ic:'⚡',p0:100},
- {id:'TEC',n:'تيك العرب',ic:'💻',p0:120},
- {id:'BNK',n:'بنك الذهب',ic:'🏦',p0:90},
- {id:'LOG',n:'لوجستيك إكس',ic:'🚚',p0:80},
- {id:'PHR',n:'فارما بلس',ic:'💊',p0:110}
-];
-const WS_T=45,WS_ST_T=6,WS_CASH0=1000;
-const WS_HOW='💵 كل مستثمر يبدأ بـ <b>1,000 كاش</b>.<br>📈 كل جولة <b>45 ثانية</b>: اشترِ وبِع الأسهم حسب الأخبار وتسريبك السري الخاص.<br>🤫 <b>الهمسات</b>: راسل أي لاعب لنصيحة أو خدعة (Pump & Dump).<br>🤝 <b>صفقات الضمان (Escrow)</b>: تبادل أسهم أو كاش بأمان.<br>💥 <b>قدرات التخريب</b> (3 شحنات): ❄️ تجميد محفظة · 📢 إشاعة تقلب السعر · 🕵️ تجسس.';
-let wsKey='',wsBusy=0,wsSel=0,wsTab='tr';
-
-function wsGenRound(pr){
- const nx=WS_ST.map(()=>Math.round((Math.random()*52-24))); // -24%..+28%
- const best=nx.map((v,i)=>[v,i]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));
- const newsPool=[
-  `📰 تقارير عن عقود كبرى لـ ${WS_ST[best[0][1]].n} وتحركات حذر في السوق`,
-  `📰 تقلبات حادة متوقعة في قطاعي ${WS_ST[0].n} و${WS_ST[1].n}`,
-  `📰 تسريبات مالية تهز ثقة المستثمرين ببعض الشركات`,
-  `📰 موجة سيولة جديدة تدخل البورصة وسط ترقب النتائج`
- ];
- return{nx,news:newsPool[rnd(newsPool.length)]};
-}
-function wsMakeClues(ids,nx){
- const clues={};
- ids.forEach((p,k)=>{
-  const i=(k+rnd(WS_ST.length))%WS_ST.length,v=nx[i];
-  const txt=v>=8?`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سيرتفع بقوة (+${v}% تقريباً) الجولة القادمة!`:v<=-8?`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سينهار (${v}% تقريباً) الجولة القادمة!`:`🔒 تسريب حصري: سهم ${WS_ST[i].ic} ${WS_ST[i].n} سيبقى مستقراً نسبياً الجولة القادمة.`;
-  clues[p]={txt,si:i,v};
- });
- return clues;
-}
-window.createWS=async()=>{
- if(!(await ensureAuth()))return;
- const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
- localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
- const pub=!!$('pubWS')?.checked;
- await putRoom(code,{host:me,pub,type:'ws',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},ws:{ph:'lobby',R:6}});
- if(pub)syncPub(code,{pub:1,type:'ws',host:me,players:{[me]:{name,vip:isVip(ldS())}},ws:{ph:'lobby'}});
- listen(code);
-};
-window.wsSet=(a,v)=>{if(data?.host===me)update(R(),{['ws/'+a]:v})};
-window.wsLobby=()=>{const w=data.ws,u={ws:{ph:'lobby',R:w.R||6}};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
-window.wsGo=async()=>{
- const d=data,ids=Object.keys(d.players);if(ids.length<2)return toast('لازم لاعبين على الأقل');
- const pr=WS_ST.map(s=>s.p0),{nx,news}=wsGenRound(pr),clues=wsMakeClues(ids,nx),pf={},up={};
- ids.forEach(p=>{pf[p]={cash:WS_CASH0,sh:[0,0,0,0,0],frz:0,act:3};up[`players/${p}/score`]=WS_CASH0});
- up.ws={ph:'trade',rd:1,R:d.ws.R||6,t0:now(),pr,pv:[...pr],rum:[0,0,0,0,0],hist:pr.map(x=>[x]),news,nx,clues,pf,wh:[],esc:{},spy:{}};
- await update(R(),up);
-};
-const wsPrice=(w,i)=>Math.max(20,Math.round((w.pr[i]||100)*(1+((w.rum||[])[i]||0)/100)));
-const wsWorth=(w,p)=>{const f=(w.pf||{})[p]||{cash:0,sh:[]};return Math.round((f.cash||0)+WS_ST.reduce((s,_,i)=>s+(f.sh?.[i]||0)*wsPrice(w,i),0))};
-window.wsPickSt=i=>{wsSel=i;wsKey='';wsRender(data)};
-window.wsSwitchTab=t=>{wsTab=t;wsKey='';wsRender(data)};
-window.wsTrade=(side,qty)=>{
- const w=data?.ws;if(!w||w.ph!=='trade')return;
- const f=(w.pf||{})[me];if(!f)return;
- if((f.frz||0)>now())return toast('❄️ محفظتك مجمّدة حالياً!');
- const p=wsPrice(w,wsSel),sh=[...(f.sh||[0,0,0,0,0])];
- if(side==='buy'){
-  const cost=p*qty;if(f.cash<cost)return toast('الكاش ما بيكفي 💵');
-  f.cash-=cost;sh[wsSel]+=qty;fx('send',[15]);
- }else{
-  const n=qty===999?sh[wsSel]:Math.min(qty,sh[wsSel]);if(n<=0)return toast('ما عندك أسهم من هالشركة');
-  f.cash+=p*n;sh[wsSel]-=n;fx('tap',[15]);
- }
- update(R(`ws/pf/${me}`),{cash:f.cash,sh});
-};
-window.wsWhisper=()=>{
- const w=data?.ws;if(!w||w.ph!=='trade')return;
- const to=$('wsWhTo')?.value,txt=($('wsWhTxt')?.value||'').trim();
- if(!to||!txt)return toast('اختار المستلم واكتب همستك 🤫');
- const wh=[...(w.wh||[]),{from:me,to,txt:txt.slice(0,80),t:now()}].slice(-20);
- $('wsWhTxt').value='';fx('send',[15]);set(R('ws/wh'),wh);
-};
-window.wsProposeEsc=()=>{
- const w=data?.ws;if(!w||w.ph!=='trade')return;
- const to=$('wsEsTo')?.value,si=+($('wsEsSt')?.value||0),shN=+($('wsEsSh')?.value||0),cashN=+($('wsEsCa')?.value||0),dir=$('wsEsDir')?.value||'sell';
- if(!to||shN<1||cashN<1)return toast('تأكد من بيانات الصفقة');
- const f=w.pf[me];
- if(dir==='sell'&&(f.sh?.[si]||0)<shN)return toast('ما عندك أسهم كافية للبيع');
- if(dir==='buy'&&f.cash<cashN)return toast('ما عندك كاش كافي للشراء');
- const id='e_'+Math.random().toString(36).slice(2,8);
- fx('send',[20]);
- set(R('ws/esc/'+id),{id,from:me,to,dir,si,shN,cashN,st:'open'});
- toast('تم إرسال عرض الضمان 🤝');
-};
-window.wsAnsEsc=async(id,acc)=>{
- const w=data?.ws,e=(w?.esc||{})[id];if(!e||e.st!=='open'||e.to!==me)return;
- if(!acc){await set(R(`ws/esc/${id}/st`),'no');return}
- const pfA={...(w.pf[e.from]||{})},pfB={...(w.pf[me]||{})};
- const shA=[...(pfA.sh||[0,0,0,0,0])],shB=[...(pfB.sh||[0,0,0,0,0])];
- if(e.dir==='sell'){
-  if((shA[e.si]||0)<e.shN||(pfB.cash||0)<e.cashN)return toast('أحد الطرفين لم يعد يملك الرصيد الكافي ❌');
-  shA[e.si]-=e.shN;pfA.cash+=e.cashN;shB[e.si]+=e.shN;pfB.cash-=e.cashN;
- }else{
-  if((pfA.cash||0)<e.cashN||(shB[e.si]||0)<e.shN)return toast('أحد الطرفين لم يعد يملك الرصيد الكافي ❌');
-  pfA.cash-=e.cashN;shA[e.si]+=e.shN;pfB.cash+=e.cashN;shB[e.si]-=e.shN;
- }
- await update(R(),{[`ws/pf/${e.from}/cash`]:pfA.cash,[`ws/pf/${e.from}/sh`]:shA,[`ws/pf/${me}/cash`]:pfB.cash,[`ws/pf/${me}/sh`]:shB,[`ws/esc/${id}/st`]:'ok'});
- fx('win',[40]);toast('تمت صفقة الضمان بنجاح 🤝');
-};
-window.wsPower=async kind=>{
- const w=data?.ws,f=(w?.pf||{})[me];if(!w||w.ph!=='trade'||!f)return;
- if((f.act||0)<1)return toast('خلصت قدراتك الهجومية!');
- const tg=$('wsPwTg')?.value;if(!tg&&kind!=='rumor')return toast('اختار منافساً أولاً');
- const u={[`ws/pf/${me}/act`]:f.act-1};
- if(kind==='freeze'){
-  u[`ws/pf/${tg}/frz`]=now()+10000;
-  toast('❄️ جمّدت محفظة '+esc(data.players[tg]?.name||'المنافس')+' لـ 10 ثوانٍ!');
- }else if(kind==='rumor'){
-  const si=+($('wsPwSt')?.value||0),sgn=Math.random()<.5?18:-18;
-  u[`ws/rum/${si}`]=((w.rum||[])[si]||0)+sgn;
-  u['ws/news']=`📢 إشاعة عاجلة في السوق حول ${WS_ST[si].ic} ${WS_ST[si].n}!`;
-  toast('📢 أطلقت إشاعة على '+WS_ST[si].n);
- }else if(kind==='spy'){
-  const tf=w.pf[tg]||{},cl=(w.clues||{})[tg]?.txt||'لا يوجد';
-  u[`ws/spy/${me}`]={tg,cash:tf.cash||0,sh:tf.sh||[0,0,0,0,0],cl,t:now()};
-  toast('🕵️ تم التجسس على '+esc(data.players[tg]?.name||'المنافس'));
- }
- fx('drum',[35]);await update(R(),u);
-};
-async function wsHost(d){
- const w=d.ws;if(d.host!==me||wsBusy||!w||!w.ph||w.ph==='lobby'||w.ph==='end')return;wsBusy=1;
- try{
-  const t=now(),el=t-(w.t0||0),ids=Object.keys(d.players||{});
-  if(w.ph==='trade'&&el>=WS_T*1000){
-   const pv=[...w.pr],pr=w.pr.map((p,i)=>Math.max(20,Math.round(p*(1+(w.nx[i]||0)/100)))),hist=(w.hist||pr.map(()=>[])).map((a,i)=>[...a,pr[i]].slice(-8)),up={};
-   ids.forEach(p=>up[`players/${p}/score`]=wsWorth({...w,pr,rum:[0,0,0,0,0]},p));
-   if((w.rd||1)>=(w.R||6)){
-    await update(R(),{...up,'ws/ph':'end','ws/pr':pr,'ws/pv':pv,'ws/rum':[0,0,0,0,0],'ws/hist':hist,'ws/t0':t});
-   }else{
-    const {nx,news}=wsGenRound(pr),clues=wsMakeClues(ids,nx);
-    await update(R(),{...up,'ws/ph':'settle','ws/pr':pr,'ws/pv':pv,'ws/rum':[0,0,0,0,0],'ws/hist':hist,'ws/nx':nx,'ws/news':news,'ws/clues':clues,'ws/t0':t});
-   }
-  }else if(w.ph==='settle'&&el>=WS_ST_T*1000){
-   await update(R(),{'ws/ph':'trade','ws/rd':(w.rd||1)+1,'ws/t0':t,'ws/esc':{}});
-  }
- }catch(e){console.warn('ws',e)}
- wsBusy=0;
-}
-function wsSpark(arr,col){
- if(!arr||arr.length<2)return '';
- const mn=Math.min(...arr),mx=Math.max(...arr),sp=Math.max(1,mx-mn);
- const pts=arr.map((v,i)=>`${Math.round(i/(arr.length-1)*90)},${Math.round(24-(v-mn)/sp*20)}`).join(' ');
- return `<svg viewBox="0 0 90 28" style="width:90px;height:28px;display:block;margin:2px auto"><polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts}"/></svg>`;
-}
-function wsRender(d){
- const w=d.ws,P=d.players||{},ids=Object.keys(P),host=d.host===me,B=$('wsBody'),pn=p=>esc(P[p]?.name||'؟'),Rtot=w.R||6;
- const chips=`<div style="text-align:center">${ids.map(p=>`<span class="chip">${SK3(P[p],28)} ${NP(P[p])} · 💵${wsWorth(w,p)}</span>`).join('')}</div>`;
- let h='';
- if(w.ph==='lobby'){
-  h=`<div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود البورصة 🦈</div><div class="room-code">${room}</div></div><button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button>${host?`<button class="secondary pubsw" onclick="toggleRoomPub()">${PUBH(d.pub)}</button>`:''}<h3>المستثمرون (${ids.length}/8):</h3>`
-   +`<div style="text-align:center">${ids.map(p=>`<span class="chip">${SK3(P[p],28)} ${NP(P[p])}</span>`).join('')}</div>`
-   +(host?`<h3>عدد الجولات:</h3><div class="tabs">${[4,3].map(r=>`<button class="${Rtot===r?'on':''}" onclick="wsSet('R',${r})">${r} جولات</button>`).join('')}</div>`:`<p class="note">${Rtot} جولات</p>`)
-   +`<div class="box">${WS_HOW}</div><button class="secondary" onclick="leave()">🚪 خروج</button>`
-   +(host?`<button ${ids.length<2?'disabled':''} onclick="wsGo()">${ids.length<2?'لازم لاعبين على الأقل':'افتح البورصة 🦈'}</button>`:'<p class="note">بانتظار صاحب الغرفة...</p>');
- }else if(w.ph==='trade'||w.ph==='settle'){
-  const f=(w.pf||{})[me]||{cash:0,sh:[0,0,0,0,0],frz:0,act:0},frz=(f.frz||0)>now(),cur=WS_ST[wsSel],pNow=wsPrice(w,wsSel),worth=wsWorth(w,me);
-  const ticker=`<div class="ws-tick">${WS_ST.map((s,i)=>{const p=wsPrice(w,i),pv=(w.pv||[])[i]||p,df=Math.round((p-pv)/pv*100);return `<div class="ws-st${wsSel===i?' on':''}${df>=0?' up':' dn'}${wsFl(i,p)}" onclick="wsPickSt(${i})">${s.ic}<b>${s.n}</b><strong>${p}</strong>${wsSpark((w.hist||[])[i],df>=0?'#10b981':'#ef4444')}<div class="${df>=0?'ws-up':'ws-dn'}">${df>=0?'▲ +':'▼ '}${df}%</div><small style="color:var(--muted)">معك: ${f.sh?.[i]||0}</small></div>`}).join('')}</div>`;
-  const clue=(w.clues||{})[me];
-  h=`<div class="cscore"><span>🦈 جولة ${w.rd}/${Rtot}</span><span id="wsT"></span><span>💰 ثروتك: ${worth}</span></div>`
-   +`<div class="ws-news">${esc(w.news||'')}</div>`
-   +(clue?`<div class="ws-clue">${esc(clue.txt)}</div>`:'')
-   +(frz?`<div class="ws-frz">❄️ محفظتك مجمّدة مؤقتاً!</div>`:'')
-   +ticker;
-  if(w.ph==='settle'){
-   h+=`<div class="box"><span class="t">🔔 إغلاق الجولة ${w.rd}</span>تم تحديث أسعار السوق! الجولة التالية تبدأ بعد لحظات...</div>${chips}`;
-  }else{
-   const myWh=(w.wh||[]).filter(x=>x.to===me||x.from===me).slice(-4).reverse();
-   const openEsc=Object.values(w.esc||{}).filter(e=>e.st==='open'&&(e.to===me||e.from===me));
-   const spy=(w.spy||{})[me];
-   const others=ids.filter(p=>p!==me);
-   h+=`<div class="tabs"><button class="${wsTab==='tr'?'on':''}" onclick="wsSwitchTab('tr')">📈 تداول</button><button class="${wsTab==='wh'?'on':''}" onclick="wsSwitchTab('wh')">🤫 همس (${myWh.length})</button><button class="${wsTab==='es'?'on':''}" onclick="wsSwitchTab('es')">🤝 ضمان (${openEsc.length})</button><button class="${wsTab==='pw'?'on':''}" onclick="wsSwitchTab('pw')">💥 تخريب (${f.act||0})</button></div>`;
-   if(wsTab==='tr'){
-     h+=`<div class="ws-chart">${wsChart((w.hist||[])[wsSel],pNow,cur)}</div>`;
-    h+=`<div class="box" style="margin-bottom:8px"><span class="t">${cur.ic} ${cur.n} — السعر: ${pNow} 💵</span>الكاش المتاح: <b>${f.cash}</b> · أسهمك من ${cur.n}: <b>${f.sh?.[wsSel]||0}</b></div>`
-     +`<div class="ws-act"><button ${frz?'disabled':''} onclick="wsTrade('buy',1)">شراء 1</button><button ${frz?'disabled':''} onclick="wsTrade('buy',5)">شراء 5</button><button class="secondary" ${frz?'disabled':''} onclick="wsTrade('sell',1)">بيع 1</button><button class="secondary" ${frz?'disabled':''} onclick="wsTrade('sell',999)">بيع الكل</button></div>`;
-   }else if(wsTab==='wh'){
-    h+=`<label class="lbl">همس لـ:</label><select id="wsWhTo" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select>`
-     +`<div class="row" style="margin-bottom:10px"><input id="wsWhTxt" placeholder="نصيحة أو خدعة..." maxlength="80"><button onclick="wsWhisper()">إرسال</button></div>`
-     +(myWh.length?myWh.map(x=>`<div class="ws-wh"><b>${x.from===me?'أنت ← '+pn(x.to):pn(x.from)+' ← أنت'}:</b> ${esc(x.txt)}</div>`).join(''):'<p class="note">ما في همسات بعد</p>');
-   }else if(wsTab==='es'){
-    h+=`<div class="box" style="padding:10px"><div class="row" style="margin-bottom:6px"><select id="wsEsDir" style="padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)"><option value="sell">أبيع أسهم</option><option value="buy">أشتري أسهم</option></select><select id="wsEsTo" style="flex:1;padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select></div><div class="row" style="margin-bottom:6px"><select id="wsEsSt" style="flex:1;padding:8px;border-radius:10px;background:var(--card2);color:#fff;border:1px solid var(--line)">${WS_ST.map((s,i)=>`<option value="${i}">${s.ic} ${s.n}</option>`).join('')}</select><input id="wsEsSh" type="number" min="1" value="2" style="width:70px" placeholder="العدد"><input id="wsEsCa" type="number" min="10" value="200" style="width:85px" placeholder="كاش"></div><button style="margin:0;padding:10px" onclick="wsProposeEsc()">إرسال صفقة مضمونة 🤝</button></div>`
-     +openEsc.map(e=>`<div class="ws-wh"><b>${e.from===me?'عرضك لـ '+pn(e.to):pn(e.from)+' يعرض عليك'}:</b> ${e.dir==='sell'?`${e.shN} ${WS_ST[e.si].n} مقابل ${e.cashN} كاش`:`${e.cashN} كاش مقابل ${e.shN} ${WS_ST[e.si].n}`}${e.to===me?`<div class="acts"><button onclick="wsAnsEsc('${e.id}',1)">قبول ✅</button><button class="secondary" onclick="wsAnsEsc('${e.id}',0)">رفض ❌</button></div>`:' <small>(بانتظار الرد)</small>'}</div>`).join('');
-   }else{
-    h+=`<label class="lbl">المنافس المستهدف:</label><select id="wsPwTg" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${others.map(p=>`<option value="${p}">${pn(p)}</option>`).join('')}</select>`
-     +`<label class="lbl">السهم للإشاعة:</label><select id="wsPwSt" style="width:100%;padding:10px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:8px">${WS_ST.map((s,i)=>`<option value="${i}">${s.ic} ${s.n}</option>`).join('')}</select>`
-     +`<div class="acts"><button ${f.act<1?'disabled':''} onclick="wsPower('freeze')">❄️ تجميد 10ث</button><button ${f.act<1?'disabled':''} onclick="wsPower('rumor')">📢 إشاعة</button><button class="secondary" ${f.act<1?'disabled':''} onclick="wsPower('spy')">🕵️ تجسس</button></div>`
-     +(spy?`<div class="ws-clue" style="margin-top:8px"><b>🕵️ تقرير التجسس على ${pn(spy.tg)}:</b><br>كاش: ${spy.cash} · أسهم: ${WS_ST.map((s,i)=>s.ic+(spy.sh?.[i]||0)).join(' ')}<br>تسريبه: ${esc(spy.cl)}</div>`:'');
-   }
-  }
- }else{
-  const sorted=Object.values(P).sort((a,b)=>b.score-a.score);
-  h=`<h3 style="color:var(--p)">🦈 أغلق السوق — الترتيب النهائي!</h3>`+podium(sorted)
-   +`<h3>صافي الثروة:</h3>`+sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>💵 ${p.score}</strong></div>`).join('')
-   +(host?'<button onclick="wsLobby()">رجوع للوبي 🔄</button>':'')+'<button class="secondary" onclick="leave()">🚪 خروج</button>';
-  const key=room+'|'+w.t0;if(localStorage.getItem('jb_wsk')!==key){localStorage.setItem('jb_wsk',key);const s=ldS(),win=sorted[0]&&Object.keys(P).find(p=>P[p]===sorted[0])===me,base=20+(win?150:0)+Math.round((P[me]?.score||0)/100),vp=isVip(s);s.kdw=(s.kdw||0)+(win?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'+(vp?' (2x VIP 👑)':'')),1500);svS(s);renderProfile();confetti();setTimeout(countUp,60)}
- }
- B.innerHTML=h;
-}
-function wsFl(i,p){const o=window.__wsP=window.__wsP||{},pr=o[i];o[i]=p;return pr==null||pr===p?'':p>pr?' fl-up':' fl-dn'}
-function wsChart(arr,now,cur){if(!arr||arr.length<2)return `<div class="ws-chart-t"><b>${cur.ic} ${cur.n}</b><span>${now} 💵</span></div><p class="note" style="margin:30px 0">الرسم يظهر بعد أول جولة 📊</p>`;
- const W=300,H=110,mn=Math.min(...arr),mx=Math.max(...arr),sp=Math.max(1,mx-mn),up=arr[arr.length-1]>=arr[0],c=up?'#10b981':'#ef4444',gid='wsg'+(up?'u':'d');
- const X=i=>(i/(arr.length-1)*(W-16)+8).toFixed(1),Y=v=>(H-14-(v-mn)/sp*(H-30)).toFixed(1),pts=arr.map((v,i)=>X(i)+','+Y(v)).join(' ');
- const chg=Math.round((arr[arr.length-1]-arr[0])/arr[0]*100);
- return `<div class="ws-chart-t"><b>${cur.ic} ${cur.n}</b><span style="color:${c}">${now} 💵 ${up?'▲ +':'▼ '}${chg}%</span></div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${[.25,.5,.75].map(f=>`<line x1="8" x2="${W-8}" y1="${(H*f).toFixed(0)}" y2="${(H*f).toFixed(0)}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 4"/>`).join('')}<polygon points="8,${H-6} ${pts} ${W-8},${H-6}" fill="url(#${gid})"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-opacity=".3" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><text x="10" y="12" font-size="9" fill="#94a3b8">${mx}</text><text x="10" y="${H-2}" font-size="9" fill="#94a3b8">${mn}</text><circle class="ws-dot" cx="${X(arr.length-1)}" cy="${Y(arr[arr.length-1])}" r="4.5" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg>`}
-function wsPop(dd){const e=document.createElement('div');e.className='ws-pop '+(dd>0?'g':'r');e.textContent=(dd>0?'📈 +':'📉 ')+dd+' 💵';document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}
-function wsFx(d,w){const pk=w.ph+'|'+w.rd;if(window.__wsPK===pk)return;window.__wsPK=pk;
- if(w.ph==='lobby'||!(w.pf||{})[me]){window.__wsW=null;return}
- const wn=wsWorth(w,me);
- if(w.ph==='settle'&&window.__wsW!=null){const dd=wn-window.__wsW;if(dd!==0){wsPop(dd);fx(dd>0?'win':'alarm',[40]);try{navigator.vibrate&&navigator.vibrate(dd>0?[20,30,20]:[70])}catch(e){}if(dd>0&&dd>=200)confetti()}}
- if(w.ph==='trade')window.__wsW=wn}
-function wsSnap(d){
- const w=d.ws||{};wsFx(d,w);musicSet(w.ph==='trade'?'pitch':'lobby');show('ws');$('skipBtn').classList.add('hidden');
- $('sub').textContent='🦈 حيتان السوق'+(w.rd&&w.ph!=='lobby'?` — جولة ${w.rd}/${w.R||6}`:'');
- const key=JSON.stringify([w.ph,w.rd,w.pr,w.rum,w.news,(w.pf||{})[me],(w.wh||[]).length,w.esc,(w.spy||{})[me],Object.keys(d.players||{}),d.pub,wsSel,wsTab]);
- if(key!==wsKey){wsKey=key;wsRender(d)}wsHost(d);
-}
-setInterval(()=>{if(data&&data.type==='ws')wsHost(data)},500);
-setInterval(()=>{const e=$('wsT');if(!e||!data||data.type!=='ws')return;const w=data.ws;if(!['trade','settle'].includes(w.ph))return;const lim=w.ph==='trade'?WS_T:WS_ST_T,l=Math.max(0,Math.ceil(lim-(now()-(w.t0||0))/1000));e.textContent='⏱️ '+l+' ث';e.style.setProperty('--pct',Math.max(0,Math.min(100,l/lim*100))+'%');e.classList.toggle('urgent',l<=5)},300);
-
 /* ====== ⏳ ساعة الحسم (The Floor) ====== */
 const FL_CATS={
  flags:{n:'🏳️ أعلام الدول',items:[
@@ -3689,8 +3381,214 @@ setInterval(()=>{
 },100);
 
 
+
+/* ====== ⚽ تحديات الكرة ====== */
+const FBT={who:['🕵️','مين اللاعب؟','5 تلميحات بتنكشف تدريجياً، وكل ما جاوبت أبكر نقاطك أعلى',40],link:['🔗','الرابط الخفي','شو الرابط اللي بيجمع هالأسماء؟',30],num:['🔢','أقرب رقم','خمّن الرقم، والأقرب ياخد أعلى نقاط',30],ord:['⏱️','رتّبها','اضغط العناصر بالترتيب الصحيح',35],odd:['🚫','الدخيل','4 بيجمعهم رابط وواحد دخيل، لاقيه',30]},FBREV=9;
+Object.assign(FBT,{tf:['✅','صح أم خطأ','احكم على العبارة بسرعة',15],emo:['😎','خمّن بالإيموجي','إيش يقصد هالإيموجي؟',20],mc:['❓','سؤال سريع','اختر الإجابة الصحيحة',20],fill:['✏️','أكمل','أكمل الناقص',25]});
+Object.assign(FBT,{liar:['🤥','اكشف الكذبة','3 عبارات صحيحة وواحدة كذبة، لاقِ الكذبة',25],scr:['🔤','فك الحروف','رتّب الحروف المبعثرة لتكوّن الكلمة',30],seq:['🧩','كمّل التسلسل','لاقِ العنصر اللي بيكمّل النمط',25]});delete FBT.tf;
+const FBI={كرة:'⚽',أنمي:'🎌',تاريخ:'🏛️',علوم:'🔬',جغرافيا:'🌍'},FBC=Object.keys(FBI);
+const FBQ={
+who:[['لاعبون',['لاعب وسط إيطالي ولد عام 1979','بدأ مسيرته مع بريشيا','لعب لإنتر ثم ميلان ثم يوفنتوس','لقبه «المايسترو» بسبب تمريراته وركلاته الحرة','فاز بكأس العالم 2006 وبدوري الأبطال مرتين مع ميلان'],'أندريا بيرلو',['جينارو غاتوزو','دانييلي دي روسي','كلاوديو ماركيزيو','ريكاردو كاكا']],
+['لاعبون',['لاعب وسط إسباني ولد عام 1980','خريج أكاديمية لاماسيا','فاز بيورو 2008 و2012 وكأس العالم 2010','أنهى مسيرته في نادي السد القطري','درّب السد ثم برشلونة'],'تشافي',['سيسك فابريغاس','تشابي ألونسو','سيرجيو بوسكيتس','دافيد سيلفا']],
+['لاعبون',['مدافع ألماني ولد عام 1983 في ميونخ','قضى معظم مسيرته مع بايرن ميونخ','لعب ظهيراً أيمن وأيسر ثم وسطاً','قاد ألمانيا لكأس العالم 2014','اعتزل دولياً بعد المونديال بعمر 30'],'فيليب لام',['باستيان شفاينشتايغر','مارسيل شميلزر','ماتس هوملز','جيروم بواتينغ']],
+['لاعبون',['إيطالي ولد عام 1967','لُقّب بالذيل الحصاني','لعب لفيورنتينا ويوفنتوس وميلان وإنتر','فاز بالكرة الذهبية 1993','أضاع ركلة ترجيح نهائي كأس العالم 1994'],'روبرتو باجيو',['أليساندرو ديل بييرو','فرانشيسكو توتي','باولو مالديني','كريستيان فييري']],
+['عربي',['مصري ولد عام 1978','لُقّب بأمير القلوب','لعب للأهلي المصري','فاز بدوري أبطال أفريقيا أكثر من مرة','رفع قميصاً تضامنياً مع غزة في أمم أفريقيا 2008'],'محمد أبو تريكة',['أحمد حسن','حسام غالي','عصام الحضري','محمد زيدان']]],
+link:[['أندية',[ 'ديفيد بيكهام • زلاتان إبراهيموفيتش • ليونيل ميسي'],'لعبوا لباريس سان جيرمان',['لعبوا لريال مدريد','لعبوا لإنتر ميلان','لعبوا لمانشستر يونايتد']],
+['كأس العالم',['ماريو زاغالو • فرانز بيكنباور • ديدييه ديشان'],'فازوا بكأس العالم لاعباً ومدرباً',['فازوا بالكرة الذهبية','هدافو كأس العالم','فازوا بدوري الأبطال مع يوفنتوس']],
+['كأس العالم',['جيف هيرست • كيليان مبابي'],'سجلا هاتريك في نهائي كأس العالم',['هدافا البطولة بنفس النسخة','سجلا هدفاً بالدقيقة 90','فازا بالحذاء الذهبي مرتين']],
+['أندية',['ليونيل ميسي • لويس سواريز • نيمار'],'ثلاثي هجوم برشلونة (MSN)',['ثلاثي هجوم ريال مدريد','ثلاثي ليفربول','ثلاثي ميلان الذهبي']],
+['منتخبات',['إيكر كاسياس • تشافي • أندريس إنييستا'],'جيل إسبانيا الذهبي (يورو 2008 ← مونديال 2010 ← يورو 2012)',['جيل فرنسا 1998-2000','جيل ألمانيا 2014','جيل إيطاليا 2006']]],
+num:[['كأس العالم','كم هدفاً سجل بيليه في كؤوس العالم؟',12,''],['كأس العالم','كم هدفاً سجل جوست فونتين بمونديال 1958 (رقم قياسي لنسخة واحدة)؟',13,'هدف'],['أرقام','في أي سنة أقيمت أول بطولة كأس عالم؟',1930,'سنة'],['جوائز','كم كرة ذهبية فاز بها ميسي؟',8,''],['كأس العالم','في أي سنة سجل مارادونا هدف «يد الله»؟',1986,'سنة']],
+ord:[['كأس العالم','رتّب من الأقدم: أبطال كأس العالم',['أوروغواي 1930','إيطاليا 1934','البرازيل 1958','إنجلترا 1966']],['كأس العالم','رتّب من الأقدم: مضيفو المونديال',['المكسيك 1970','إسبانيا 1982','إيطاليا 1990','أمريكا 1994']],['أوروبا','رتّب من الأقدم: أول لقب أوروبي للنادي',['ريال مدريد 1956','ليفربول 1977','برشلونة 1992','تشيلسي 2012']],['لاعبون','رتّب من الأكبر سناً للأصغر',['بيليه 1940','مارادونا 1960','زيدان 1972','ميسي 1987']],['كأس العالم','رتّب من الأقدم: مونديالات القرن الحالي',['كوريا/اليابان 2002','ألمانيا 2006','جنوب أفريقيا 2010','البرازيل 2014']]],
+odd:[['جوائز','فازوا بالكرة الذهبية',['زين الدين زيدان','رونالدو (البرازيلي)','كاكا','لوكا مودريتش'],'ستيفن جيرارد'],['أوروبا','أندية فازت بدوري الأبطال',['بورتو','هامبورغ','ستيوا بوخارست','أستون فيلا'],'أرسنال'],['منتخبات','دول فازت بكأس العالم',['الأرجنتين','فرنسا','إسبانيا','أوروغواي'],'كرواتيا'],['أندية','لعبوا لليفربول',['لويس سواريز','تشابي ألونسو','فيرناندو توريس','خافيير ماسكيرانو'],'كاكا'],['أوروبا','مدربون فازوا بدوري الأبطال',['غوارديولا','أنشيلوتي','مورينيو','زيدان'],'أرسين فينغر']]};
+
+
+Object.values(FBQ).forEach(a=>a.forEach(q=>q[0]='كرة'));
+const _a=(t,...q)=>FBQ[t].push(...q);FBQ.tf=[];FBQ.emo=[];FBQ.mc=[];FBQ.fill=[];
+_a('tf',['كرة','فازت البرازيل بكأس العالم 5 مرات','صح'],['كرة','أقيم مونديال 2022 في قطر في فصل الصيف','خطأ'],['أنمي','غوكو شخصية من أنمي ناروتو','خطأ'],['أنمي','أنمي ون بيس بطله لوفي','صح'],['تاريخ','بُنيت الأهرامات قبل ميلاد المسيح','صح'],['تاريخ','انتهت الحرب العالمية الأولى سنة 1945','خطأ'],['علوم','الصوت ينتقل في الفراغ','خطأ'],['علوم','الماء يتكون من الهيدروجين والأكسجين','صح'],['جغرافيا','نهر النيل أطول نهر في أفريقيا','صح'],['جغرافيا','عاصمة تركيا هي إسطنبول','خطأ']);
+_a('emo',['كرة','🇪🇬⚡🔴','محمد صلاح',['محمد النني','عمر مرموش','أحمد حجازي']],['كرة','🇦🇷🐐🏆','ميسي',['مبابي','نيمار','دي ماريا']],['أنمي','🍥🦊🍜','ناروتو',['لوفي','إيتشيغو','غوكو']],['أنمي','🏴‍☠️👒🍖','ون بيس',['بليتش','ناروتو','فيري تيل']],['تاريخ','🔺🐫☀️','الحضارة المصرية',['اليونان','الرومان','الفرس']],['علوم','🌍🌙🌊','المد والجزر',['الكسوف','الفصول','البراكين']],['جغرافيا','🗼🥐🇫🇷','باريس',['روما','لندن','مدريد']]);
+_a('mc',['كرة','من هداف دوري أبطال أوروبا التاريخي؟','كريستيانو رونالدو',['ميسي','ليفاندوفسكي','راؤول']],['كرة','من فاز بكأس العالم 2010؟','إسبانيا',['هولندا','ألمانيا','الأرجنتين']],['أنمي','ما اسم القوة الذهبية الأولى لغوكو؟','سوبر سايان',['بانكاي','شارينغان','جير ثاني']],['تاريخ','من أول خليفة للمسلمين؟','أبو بكر الصديق',['عمر','علي','عثمان']],['علوم','ما أكبر كوكب في المجموعة الشمسية؟','المشتري',['زحل','الأرض','نبتون']],['جغرافيا','ما عاصمة أستراليا؟','كانبيرا',['سيدني','ملبورن','بيرث']]);
+_a('fill',['كرة','فاز بكأس العالم 2022 منتخب ____','الأرجنتين',['فرنسا','كرواتيا','المغرب']],['أنمي','كاكاشي من قرية ____','الورق',['الرمل','الضباب','السحاب']],['تاريخ','معركة ____ انتصر فيها صلاح الدين على الصليبيين سنة 1187','حطين',['اليرموك','القادسية','بدر']],['علوم','الرمز الكيميائي للذهب هو ____','Au',['Ag','Fe','Go']],['جغرافيا','أعلى قمة جبلية في العالم جبل ____','إيفرست',['كي2','كليمنجارو','مونت بلان']]);
+_a('who',['أنمي',['شاب يرتدي قبعة قش','هدفه أن يصبح ملك القراصنة','جسمه مطاطي بسبب فاكهة الشيطان','يقود طاقم قبعة القش','سفينته اسمها ثاوزند ساني'],'لوفي',['زورو','ناروتو','غوكو']],['أنمي',['ولد يتيم من قرية الورق','يحمل ثعلب التسعة ذيول بداخله','يحلم بأن يصبح هوكاجي','يحب الرامن','صديقه ومنافسه ساسكي'],'ناروتو',['إيتاتشي','كاكاشي','سايتاما']],['تاريخ',['قائد كردي الأصل ولد في تكريت','وحّد مصر والشام','أسس الدولة الأيوبية','انتصر في حطين سنة 1187','حرّر بيت المقدس'],'صلاح الدين الأيوبي',['نور الدين زنكي','بيبرس','قطز']],['علوم',['عالم ألماني الأصل ولد عام 1879','وضع النظرية النسبية','فاز بنوبل للفيزياء 1921','معادلته الشهيرة E=mc²','اسمه ألبرت'],'ألبرت أينشتاين',['نيوتن','تسلا','هوكينج']]);
+_a('link',['أنمي',['ناروتو • ساسكي • ساكورا'],'الفريق السابع',['أكاتسوكي','طاقم قبعة القش','الجنرالات الثلاثة']],['تاريخ',['الهرم الأكبر • حدائق بابل المعلقة • معبد أرتميس'],'عجائب الدنيا السبع القديمة',['حضارات الأمازون','مدن الأندلس','قلاع الصليبيين']],['علوم',['الأكسجين • الهيدروجين • الهيليوم'],'غازات في الجدول الدوري',['معادن ثقيلة','أحماض','فلزات']],['جغرافيا',['النيل • الأمازون • الميسيسيبي'],'أنهار',['صحاري','بحيرات','جبال']]);
+_a('num',['أنمي','كم كرة تنين يجمعها غوكو لاستدعاء شنرون؟',7,''],['أنمي','في أي سنة بدأ عرض أنمي ناروتو؟',2002,'سنة'],['تاريخ','في أي سنة سقطت القسطنطينية على يد محمد الفاتح؟',1453,'سنة'],['تاريخ','في أي سنة بدأت الحرب العالمية الثانية؟',1939,'سنة'],['علوم','كم كوكباً في المجموعة الشمسية؟',8,''],['علوم','كم عظمة في جسم الإنسان البالغ؟',206,'عظمة'],['جغرافيا','كم دولة في جامعة الدول العربية؟',22,'دولة']);
+_a('ord',['أنمي','رتّب من الأقدم عرضاً',['دراغون بول 1986','ناروتو 2002','هجوم العمالقة 2013','ديمون سلاير 2019']],['تاريخ','رتّب من الأقدم',['بناء الأهرامات','فتح مكة','سقوط القسطنطينية','الثورة الفرنسية']],['علوم','رتّب الكواكب من الأقرب للشمس',['عطارد','الأرض','المريخ','المشتري']],['جغرافيا','رتّب الدول من الأكبر مساحة',['روسيا','كندا','الصين','البرازيل']]);
+_a('odd',['أنمي','شخصيات ون بيس',['لوفي','زورو','نامي','سانجي'],'ناروتو'],['تاريخ','الخلفاء الراشدون',['أبو بكر','عمر','عثمان','علي'],'معاوية'],['علوم','كواكب غازية',['المشتري','زحل','أورانوس','نبتون'],'المريخ'],['جغرافيا','عواصم عربية',['الرياض','القاهرة','عمّان','مسقط'],'أنقرة']);
+
+FBQ.liar=[];FBQ.scr=[];FBQ.seq=[];
+const _ap=(t,x)=>x.trim().split('\n').forEach(l=>{const p=l.split('|'),c=z=>z.split(',');let q;
+ if(t==='num')q=[p[0],p[1],+p[2],p[3]||''];else if(t==='scr')q=[p[0],p[1],p[2]];else if(t==='odd')q=[p[0],p[1],c(p[2]),p[3]];
+ else if(t==='ord')q=[p[0],p[1],c(p[2])];else if(t==='link')q=[p[0],[p[1]],p[2],c(p[3])];else if(t==='who')q=[p[0],p[1].split(';'),p[2],c(p[3])];
+ else q=[p[0],p[1],p[2],c(p[3])];FBQ[t].push(q)});
+_ap('who',`كرة|برازيلي ولد 1976;لُقّب بالظاهرة;هداف مونديال 2002 بثمانية أهداف;لعب لإنتر ثم ريال مدريد;عانى من إصابات خطيرة بالركبة|رونالدو نازاريو|روماريو,ريفالدو,روبرتو كارلوس
+أنمي|فتى عبقري يمارس الخيمياء;فقد ذراعه وساقه;يبحث عن حجر الفيلسوف;لقبه خيميائي الفولاذ;أخوه ألفونس داخل درع|إدوارد إلريك|ليفاي أكرمان,إيرين ييغر,سبايك سبيغل
+تاريخ|ولد باسم تيموجين;وحّد القبائل المنغولية;أسس أكبر إمبراطورية برية متصلة;توفي سنة 1227;حفيده هولاكو دمّر بغداد|جنكيز خان|تيمورلنك,قوبلاي خان,أتيلا
+علوم|ولدت في وارسو 1867;اكتشفت البولونيوم والراديوم;أول امرأة تنال جائزة نوبل;فازت بنوبل مرتين في مجالين;ابنتها إيرين نالت نوبل أيضاً|ماري كوري|روزاليند فرانكلين,ليز مايتنر,دوروثي هودجكين
+جغرافيا|رحالة مغربي ولد في طنجة;ولد سنة 1304;رحلته استمرت نحو 30 سنة;زار أكثر من 40 دولة;كتابه اسمه الرحلة|ابن بطوطة|ابن جبير,ماركو بولو,المسعودي`);
+_ap('link',`أنمي|إيتاتشي • ساسكي • مادارا|عشيرة أوتشيها|عشيرة هيوغا,عشيرة ناره,عشيرة أوزوماكي
+علوم|الميتوكوندريا • النواة • الريبوسوم|مكونات داخل الخلية|أجزاء القلب,طبقات الأرض,أعضاء الهضم
+تاريخ|الأمويون • العباسيون • الفاطميون|أسر حكمت العالم الإسلامي|أباطرة روما,حكام أوروبا,سلاطين المماليك
+جغرافيا|فيجي • ساموا • تونغا|دول جزرية في المحيط الهادئ|دول المحيط الهندي,دول الكاريبي,دول المتوسط
+كرة|ويمبلي • برنابيو • ماراكانا|ملاعب استضافت نهائي كأس العالم|ملاعب بنيت بعد 2010,ملاعب إيطالية,ملاعب مغطاة`);
+_ap('num',`كرة|كم هدفاً سُجّل في نهائي مونديال 2022 قبل ركلات الترجيح؟|6|هدف
+كرة|كم مرة فاز ريال مدريد بدوري أبطال أوروبا حتى 2024؟|15|مرة
+كرة|في أي سنة فازت إسبانيا بكأس العالم؟|2010|سنة
+أنمي|في أي سنة بدأ عرض ون بيس؟|1999|سنة
+أنمي|في أي سنة بدأ عرض ديث نوت؟|2006|سنة
+تاريخ|في أي سنة سقطت غرناطة آخر معاقل الأندلس؟|1492|سنة
+تاريخ|في أي سنة سقط جدار برلين؟|1989|سنة
+علوم|كم درجة غليان الماء بالفهرنهايت؟|212|درجة
+علوم|كم كروموسوماً في خلية الإنسان؟|46|كروموسوم
+جغرافيا|كم دولة في قارة أفريقيا؟|54|دولة
+جغرافيا|كم يبلغ ارتفاع إيفرست تقريباً بالمتر؟|8849|متر`);
+_ap('ord',`كرة|رتّب من الأقدم: أبطال كأس العالم|ألمانيا 1990,فرنسا 1998,إيطاليا 2006,إسبانيا 2010
+كرة|رتّب من الأقدم: مضيفو كأس العالم|جنوب أفريقيا 2010,البرازيل 2014,روسيا 2018,قطر 2022
+أنمي|رتّب من الأقدم عرضاً|سلام دانك 1993,ون بيس 1999,ديث نوت 2006,هجوم العمالقة 2013
+تاريخ|رتّب من الأقدم|معركة بدر,فتح الأندلس,معركة حطين,معركة عين جالوت
+تاريخ|رتّب من الأقدم|اختراع الطباعة,اكتشاف أمريكا,الثورة الفرنسية,سقوط جدار برلين
+علوم|رتّب من الأصغر للأكبر حجماً|الذرة,الخلية,النملة,الإنسان
+علوم|رتّب الكواكب من الأكبر قطراً|المشتري,زحل,الأرض,الزهرة
+جغرافيا|رتّب القارات من الأكبر مساحة|آسيا,أفريقيا,أمريكا الشمالية,أمريكا الجنوبية
+جغرافيا|رتّب القمم من الأعلى|إيفرست,كي2,كليمنجارو,مون بلان`);
+_ap('odd',`كرة|فازوا بالحذاء الذهبي بكأس العالم|كلوزه,مولر,هاري كين,مبابي|ميسي
+كرة|أندية إيطالية|يوفنتوس,إنتر,روما,لاتسيو|بنفيكا
+أنمي|أعضاء الأكاتسوكي|إيتاتشي,ديدارا,كيساميه,باين|كاكاشي
+تاريخ|معارك خاضها نابليون|أوسترليتز,واترلو,فاغرام,بورودينو|هاستينغز
+علوم|فيتامينات تذوب بالدهون|A,D,E,K|C
+علوم|فلزات|الحديد,النحاس,الزنك,الرصاص|الكبريت
+جغرافيا|دول بلا ساحل بحري|سويسرا,النمسا,منغوليا,بوليفيا|البرتغال
+جغرافيا|عواصم أفريقية|نيروبي,أديس أبابا,دكار,أكرا|لشبونة`);
+_ap('emo',`كرة|🐐🇵🇹7️⃣|كريستيانو رونالدو|ميسي,بيبي,برونو فرنانديز
+كرة|🇫🇷⭐⭐|فرنسا بطلة العالم مرتين|ألمانيا بطلة 4 مرات,إيطاليا,البرازيل
+كرة|🟥🟨📺|تقنية الفار|التسلل,ركلة الجزاء,الوقت الإضافي
+أنمي|🔥🐉👦|ناتسو (فيري تيل)|غوكو,إيتشيغو,لوفي
+أنمي|📓💀🍎|ديث نوت|هانتر,كود غياس,توكيو غول
+أنمي|⚔️👹🌸🐗|قاتل الشياطين|هجوم العمالقة,ون بيس,بليتش
+تاريخ|🚢🧊💔|غرق تيتانيك 1912|غرق لوسيتانيا,معركة الأرمادا,غرق الفاسا
+تاريخ|🏯🗡️🇯🇵|الساموراي|النينجا,الفايكنغ,الفرسان
+علوم|🍎🌳🤔|نيوتن والجاذبية|أينشتاين والنسبية,داروين والتطور,غاليليو والتلسكوب
+جغرافيا|🌋🏝️🌺|هاواي|أيسلندا,بالي,جزر الكناري
+جغرافيا|🐨🦘🏄|أستراليا|نيوزيلندا,جنوب أفريقيا,البرازيل`);
+_ap('mc',`كرة|من فاز بالكرة الذهبية عام 2018؟|لوكا مودريتش|ميسي,مبابي,كريستيانو رونالدو
+كرة|أي نادٍ حقق الثلاثية الأوروبية عام 2013؟|بايرن ميونخ|برشلونة,إنتر,مانشستر يونايتد
+كرة|من كان حارس فرنسا وقائدها في مونديال 2018؟|هوغو لوريس|مانويل نوير,تيبو كورتوا,بوفون
+أنمي|ما اسم عائلة لايت في ديث نوت؟|ياغامي|هيوغا,أوتشيها,أكرمان
+أنمي|من أول معلم لناروتو في الأكاديمية؟|إيروكا|كاكاشي,جيرايا,ميناتو
+أنمي|أي فيلم من أعمال هاياو ميازاكي؟|المخطوفة (روح بعيدة)|ديث نوت,ون بيس,بليتش
+تاريخ|من بنى مدينة بغداد؟|أبو جعفر المنصور|هارون الرشيد,المأمون,السفاح
+تاريخ|في أي معركة هُزم نابليون نهائياً؟|واترلو|أوسترليتز,لايبزيغ,بورودينو
+علوم|ما أصلب مادة طبيعية؟|الألماس|الجرافيت,الحديد,الكوارتز
+علوم|أي عضو ينتج الإنسولين؟|البنكرياس|الكبد,الكلية,الطحال
+جغرافيا|ما أعمق بحيرة في العالم؟|بايكال|فيكتوريا,سوبيريور,تيتيكاكا
+جغرافيا|أي مضيق يفصل آسيا عن أمريكا الشمالية؟|مضيق بيرينغ|جبل طارق,هرمز,ملقا`);
+_ap('fill',`كرة|فاز بكأس أمم أوروبا 2016 منتخب ____|البرتغال|فرنسا,إسبانيا,ألمانيا
+كرة|يلعب ريال مدريد على ملعب ____|سانتياغو برنابيو|كامب نو,أولد ترافورد,أنفيلد
+أنمي|ليفاي هو أقوى ____ في البشرية|جندي|ساحر,قاتل,طبيب
+أنمي|فاكهة الشيطان عند لوفي فاكهة ____|المطاط (غوم غوم)|النار,الجليد,البرق
+تاريخ|فُتحت القدس في عهد الخليفة ____|عمر بن الخطاب|عثمان,علي,أبو بكر
+تاريخ|مدينة ماتشو بيتشو بنتها حضارة ____|الإنكا|المايا,الأزتك,الفراعنة
+علوم|الغاز الذي تمتصه النباتات بالتمثيل الضوئي ____|ثاني أكسيد الكربون|الأكسجين,النيتروجين,الهيدروجين
+علوم|وحدة قياس القوة هي ____|نيوتن|واط,جول,باسكال
+جغرافيا|أكبر صحراء حارة في العالم ____|الصحراء الكبرى|الربع الخالي,غوبي,كالاهاري
+جغرافيا|عاصمة كندا هي ____|أوتاوا|تورنتو,مونتريال,فانكوفر`);
+_ap('liar',`علوم|اكشف الكذبة عن الفضاء|الزهرة أقرب كوكب للشمس|المشتري أكبر الكواكب,الصوت لا ينتقل في الفراغ,القمر يبعد عن الأرض نحو 384 ألف كم
+علوم|اكشف الكذبة عن جسم الإنسان|القلب أكبر عضو في الجسم|الجلد أكبر عضو,في الجسم 206 عظام,الدماغ يستهلك نحو 20% من الطاقة
+جغرافيا|اكشف الكذبة عن الدول|مصر أكبر دولة عربية مساحة|الجزائر أكبر دولة عربية مساحة,السعودية في آسيا,الأردن يطل على البحر الأحمر
+جغرافيا|اكشف الكذبة عن أستراليا|عاصمتها سيدني|عاصمتها كانبيرا,هي قارة ودولة معاً,فيها حيوان الكنغر
+تاريخ|اكشف الكذبة عن الحرب العالمية الثانية|بدأت عام 1914|انتهت عام 1945,شاركت فيها اليابان,بدأت باجتياح بولندا
+تاريخ|اكشف الكذبة عن صلاح الدين|وُلد في القاهرة|وُلد في تكريت,انتصر في حطين,أسس الدولة الأيوبية
+كرة|اكشف الكذبة عن مونديال 2022|أقيم في السعودية|أقيم في قطر,فازت به الأرجنتين,أقيم في نوفمبر وديسمبر
+كرة|اكشف الكذبة عن ميسي|لعب لريال مدريد|لعب لبرشلونة,لعب لباريس سان جيرمان,لعب لإنتر ميامي
+أنمي|اكشف الكذبة عن ناروتو|ناروتو من قرية الرمل|ناروتو من قرية الورق,حلمه أن يصبح هوكاجي,بداخله ثعلب التسعة ذيول
+أنمي|اكشف الكذبة عن ون بيس|لوفي أكل فاكهة النار|لوفي جسمه مطاط,طاقمه قبعة القش,حلمه ملك القراصنة`);
+_ap('scr',`كرة|أسطورة أرجنتينية رقم 10|ميسي
+كرة|نادٍ إنجليزي أحمر من ميرسيسايد|ليفربول
+كرة|نجم مصري في ليفربول|صلاح
+كرة|بطل كأس العالم 2010|إسبانيا
+أنمي|قرصان جسمه مطاط|لوفي
+أنمي|بطل قرية الورق|ناروتو
+أنمي|سايان بطل كرات التنين|غوكو
+تاريخ|فاتح القسطنطينية|الفاتح
+تاريخ|مدينة الأهرامات|الجيزة
+علوم|عنصر رمزه Au|الذهب
+علوم|أقرب نجم للأرض|الشمس
+علوم|غاز نحتاجه للتنفس|الأكسجين
+جغرافيا|عاصمة اليابان|طوكيو
+جغرافيا|أكبر محيط في العالم|الهادئ`);
+_ap('seq',`كرة|أكمل: جنوب أفريقيا 2010 ← البرازيل 2014 ← روسيا 2018 ← ؟|قطر|ألمانيا,اليابان,المكسيك
+أنمي|أكمل: هاشيراما ← توبيراما ← هيروزن ← ؟|ميناتو|كاكاشي,ناروتو,تسونادي
+تاريخ|أكمل: أبو بكر ← عمر ← عثمان ← ؟|علي|معاوية,الحسن,خالد
+علوم|أكمل: 2 ← 3 ← 5 ← 7 ← ؟|11|9,12,13
+علوم|أكمل: 1 ← 1 ← 2 ← 3 ← 5 ← ؟|8|7,9,10
+علوم|أكمل: عطارد ← الزهرة ← الأرض ← ؟|المريخ|المشتري,القمر,زحل
+علوم|أكمل: هيدروجين ← هيليوم ← ليثيوم ← ؟|بيريليوم|بورون,كربون,نيون
+جغرافيا|أكمل: آسيا ← أفريقيا ← أمريكا الشمالية ← أمريكا الجنوبية ← ؟|القطب الجنوبي (أنتاركتيكا)|أوروبا,أستراليا,غرينلاند`);
+const fbAv=c=>Object.keys(FBT).filter(k=>FBQ[k].some(q=>c==='all'||q[0]===c));
+let fbUsed={},fbBusy=0,fbKey='',fbPK='',fbTap=[],fbQ0=0,fbC=0;
+const fbCl=Q=>Math.min(5,1+Math.floor((now()-Q.t0)/8000));
+function fbPick(t,cat){const L=FBQ[t].map((_,i)=>i);let F=L.filter(i=>cat==='all'||FBQ[t][i][0]===cat);if(!F.length)F=L;const u=fbUsed[t]=fbUsed[t]||[];let G=F.filter(i=>!u.includes(i));if(!G.length){fbUsed[t]=u.filter(i=>!F.includes(i));G=F}const i=G[rnd(G.length)];fbUsed[t].push(i);return i}
+function fbMk(m,rd,prev){const ks=Object.keys(FBT);let ty;if(m.mode==='custom'&&(m.sel||[]).length)ty=m.sel[(rd-1)%m.sel.length];else{const av=fbAv(m.cat||'all');do{ty=av[rnd(av.length)]}while(ty===prev&&av.length>1)}if(!fbAv(m.cat||'all').includes(ty)){const av=fbAv(m.cat||'all');ty=av[rnd(av.length)]}
+ const i=fbPick(ty,m.cat||'all'),b=FBQ[ty][i];let o=null;
+ if(ty==='scr')o=[...b[2]];else if(ty!=='odd'&&ty!=='ord'&&ty!=='num')o=[b[2],...b[3]];else if(ty==='odd')o=[...b[2],b[3]];else if(ty==='ord')o=b[2].map((_,k)=>k);
+ if(o&&ty!=='tf')o=o.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+ return{ty,i,o,t0:now()}}
+function fbScore(m,act){const Q=m.Q,b=FBQ[Q.ty][Q.i],a=Q.a||{},lim=FBT[Q.ty][3]*1000,pts={};act.forEach(p=>pts[p]=0);
+ if(Q.ty==='num'){const L=act.filter(p=>a[p]&&isFinite(a[p].v)).map(p=>({p,d:Math.abs(+a[p].v-b[2])})).sort((x,y)=>x.d-y.d),T=[600,400,250,150,100];let rk=0;L.forEach((x,i)=>{if(i&&x.d!==L[i-1].d)rk=i;pts[x.p]=(T[rk]||60)+(x.d===0?200:0)})}
+ else act.forEach(p=>{const x=a[p];if(!x)return;const sp=Math.max(0,1-(x.t-Q.t0)/lim);
+  if(Q.ty==='scr'){if((x.v||[]).join('')===b[2])pts[p]=600+Math.round(sp*300)}
+ else if(Q.ty==='ord'){const v=x.v||[];let c=0;v.forEach((k,j)=>{if(+k===j)c++});pts[p]=c*120+(c===4?300+Math.round(sp*150):0)}
+  else if(Q.ty==='who'){if(x.v===b[2])pts[p]=1100-200*Math.min(5,1+Math.floor((x.t-Q.t0)/8000))}
+  else if(x.v===(Q.ty==='odd'?b[3]:b[2]))pts[p]=500+Math.round(sp*300)});
+ return pts}
+async function fbHost(d){const m=d.fb;if(d.host!==me||fbBusy||!m||(m.ph!=='Q'&&m.ph!=='rev'))return;fbBusy=1;
+ try{const t=now(),P=d.players||{},act=Object.keys(P).filter(p=>!P[p].off);
+  if(m.ph==='Q'&&m.Q){const a=m.Q.a||{};if(act.every(p=>a[p])||t-m.Q.t0>=FBT[m.Q.ty][3]*1000){const pts=fbScore(m,act),u={'fb/ph':'rev','fb/t0':t,'fb/res':pts};act.forEach(p=>u[`players/${p}/score`]=(P[p].score||0)+pts[p]);await update(R(),u)}}
+  else if(m.ph==='rev'&&t-m.t0>=FBREV*1000)await fbNext(d)}catch(e){console.warn('fb',e)}fbBusy=0}
+const fbNext=d=>{const m=d.fb,t=now();return m.rd>=m.N?update(R(),{'fb/ph':'end','fb/t0':t}):update(R(),{'fb/ph':'Q','fb/rd':m.rd+1,'fb/Q':fbMk(m,m.rd+1,m.Q.ty),'fb/t0':t,'fb/res':null})};
+window.createFB=async()=>{if(!(await ensureAuth()))return;const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')};localStorage.setItem('jb_name',name);const code=await freeCode();room=code;
+ const pub=!!$('pubFB')?.checked;await putRoom(code,{host:me,pub,type:'fb',state:'kd',rd:0,players:{[me]:{name,score:0,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT()}},fb:{ph:'lobby',cat:'all',mode:'rand',N:5}});
+ if(pub)syncPub(code,{pub:1,type:'fb',host:me,players:{[me]:{name,vip:isVip(ldS())}},fb:{ph:'lobby'}});listen(code)};
+window.fbSet=(a,v)=>{if(data?.host===me)update(R(),{['fb/'+a]:v})};
+window.fbMode=k=>{if(data?.host!==me)return;let sel=[...(data.fb.sel||[])];if(k==='rand')sel=[];else sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];update(R(),{'fb/sel':sel.length?sel:null,'fb/mode':sel.length?'custom':'rand'})};
+window.fbLobby=()=>{const u={'fb/ph':'lobby','fb/Q':null,'fb/res':null,'fb/rd':0};Object.keys(data.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.fbGo=()=>{const d=data,ids=Object.keys(d.players);if(ids.length<2)return toast('لازم لاعبين اثنين على الأقل');fbUsed={};const m=d.fb,t=now(),u={'fb/ph':'Q','fb/rd':1,'fb/Q':fbMk(m,1,''),'fb/t0':t,'fb/res':null};ids.forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.fbSkip=()=>{if(data?.host===me&&data.fb.ph==='rev')fbNext(data)};
+window.fbAns=i=>{const m=data?.fb;if(!m||m.ph!=='Q'||(m.Q.a||{})[me])return;fx('tap',[20]);set(R('fb/Q/a/'+me),{v:m.Q.o[i],t:now()})};
+window.fbNum=()=>{const m=data?.fb,v=parseFloat(String($('fbIn').value).replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632));if(!m||m.ph!=='Q'||(m.Q.a||{})[me])return;if(!isFinite(v))return toast('اكتب رقماً');fx('tap',[20]);set(R('fb/Q/a/'+me),{v,t:now()})};
+window.fbTapI=k=>{const m=data?.fb;if(!m||m.ph!=='Q'||(m.Q.a||{})[me]||fbTap.includes(k))return;fx('tap',[15]);fbTap.push(k);if(fbTap.length===m.Q.o.length)set(R('fb/Q/a/'+me),{v:fbTap.map(j=>m.Q.o[j]),t:now()});else fbRender(data)};
+window.fbTapReset=()=>{fbTap=[];fbRender(data)};
+function fbRender(d){const m=d.fb,P=d.players||{},ids=Object.keys(P),host=d.host===me,B=$('fbBody'),pn=p=>esc(P[p]?.name||'؟'),kv=$('fbIn')&&$('fbIn').value,
+ chips=f=>`<div style="text-align:center">${ids.map(p=>`<span class="chip">${SK3(P[p],26)} ${NP(P[p])}${f?f(p):''}</span>`).join('')}</div>`,
+ board=()=>[...ids].sort((a,b)=>(P[b].score||0)-(P[a].score||0)).map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'▫️'} ${SK3(P[p],26)}${NP(P[p])}</span><strong>${P[p].score||0}</strong></div>`).join('');let h='';
+ if(m.ph==='lobby'){const sel=m.sel||[];h=`<div class="room-badge"><div style="font-size:.85rem;color:var(--muted)">كود التحديات 🎯</div><div class="room-code">${room}</div></div><button class="secondary" onclick="copyInvite()">نسخ رابط الدعوة 🔗</button>${host?`<button class="secondary pubsw" onclick="toggleRoomPub()">${PUBH(d.pub)}</button>`:''}<h3>اللاعبون (${ids.length}/8):</h3>${chips()}`
+  +(host?`<h3>اختار أنواع التحديات (أو عشوائي):</h3><div class="games"><div class="game ${m.mode==='rand'?'sel':''}" onclick="fbMode('rand')"><span class="ic">🎲</span><b>عشوائي</b><small>كل جولة تحدي مختلف</small></div>${Object.entries(FBT).filter(([k])=>fbAv(m.cat||'all').includes(k)).map(([k,t])=>`<div class="game ${sel.includes(k)?'sel':''}" onclick="fbMode('${k}')">${sel.includes(k)?`<em class="ord">${sel.indexOf(k)+1}</em>`:''}<span class="ic">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div><h3>الفئة:</h3><div style="margin-bottom:12px">${['all',...FBC].map(c=>`<button class="${(m.cat||'all')===c?'':'secondary'}" style="width:auto;display:inline-block;margin:3px" onclick="fbSet('cat','${c}')">${c==='all'?'🎲 كل الفئات':FBI[c]+' '+c}</button>`).join('')}</div><span hidden><select onchange="fbSet('cat',this.value)" style="width:100%;padding:12px;border-radius:12px;background:var(--card2);color:#fff;border:1px solid var(--line);margin-bottom:12px">${['all',...FBC].map(c=>`<option value="${c}" ${m.cat===c?'selected':''}>${c}</option>`).join('')}</select></span><h3>عدد الجولات:</h3>${[3,5,10,15].map(n=>`<button class="${m.N===n?'':'secondary'}" onclick="fbSet('N',${n})">${n} جولات</button>`).join('')}`
+   :`<div class="box"><span class="t">إعدادات صاحب الغرفة</span>${m.mode==='custom'?(m.sel||[]).map(k=>FBT[k][0]+' '+FBT[k][1]).join(' ← '):'🎲 عشوائي'} · ${m.N} جولات · ${m.cat==='all'?'كل الفئات':esc(m.cat)}</div>`)
+  +`<div class="box">🎯 اختر فئة وأنواع التحديات. كل نوع بطريقة لعب مختلفة. النقاط للأسرع والأدق، والأعلى بالنهاية يفوز.</div><button class="secondary" onclick="leave()">🚪 خروج</button>`+(host?`<button ${ids.length<2?'disabled':''} onclick="fbGo()">${ids.length<2?'لازم لاعبين اثنين على الأقل':'ابدأ التحديات 🎯'}</button>`:'<p class="note">بانتظار صاحب الغرفة...</p>')}
+ else if(m.ph==='Q'&&m.Q){const Q=m.Q,b=FBQ[Q.ty][Q.i],T=FBT[Q.ty],a=Q.a||{},mine=a[me];if(fbQ0!==Q.t0){fbQ0=Q.t0;fbTap=[]}
+  const opts=()=>Q.o.map((o,i)=>`<div class="vote${mine&&mine.v===o?' sel':''}" ${mine?'':`onclick="fbAns(${i})"`}>${esc(o)}</div>`).join('');let body='';
+  if(Q.ty==='who'){const c=fbCl(Q);body=b[1].map((t,i)=>`<div class="box" style="${i<c?'':'opacity:.35'}"><span class="t">تلميح ${i+1}</span>${i<c?esc(t):'🔒 بينكشف قريباً'}</div>`).join('')+`<p class="note">لو جاوبت الحين: ${1100-200*c} نقطة</p>`+opts()}
+  else if(Q.ty==='link')body=`<div class="box"><span class="t">الأسماء</span><b>${esc(b[1][0])}</b></div><p class="note">شو الرابط؟</p>`+opts();
+  else if(Q.ty==='num')body=`<div class="box">${esc(b[1])}</div>`+(mine?`<p class="msg">تخمينك: <b>${mine.v}</b> 🔒</p>`:`<input id="fbIn" type="text" inputmode="numeric" placeholder="اكتب رقمك" dir="ltr"><button onclick="fbNum()">ثبّت تخمينك ✅</button>`);
+  else if(Q.ty==='ord')body=`<div class="box">${esc(b[1])}</div>`+Q.o.map((k,i)=>{const n=fbTap.indexOf(i);return `<div class="vote${n>=0||mine?' sel':''}" ${mine||n>=0?'':`onclick="fbTapI(${i})"`}>${n>=0?`<b>${n+1}.</b> `:''}${esc(b[2][k])}</div>`}).join('')+(mine?'':`<button class="secondary" onclick="fbTapReset()">↩️ إعادة الترتيب</button>`);
+  else if(Q.ty==='scr')body=`<div class="box" style="text-align:center">${esc(b[1])}<br><small>${b[2].length} حروف</small></div><div class="box" style="text-align:center;font-size:1.7rem;min-height:2.4rem">${(mine?mine.v:fbTap.map(j=>Q.o[j])).map(esc).join('')||'…'}</div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px">${Q.o.map((c,i)=>`<button style="width:54px;padding:10px 0;margin:0;font-size:1.4rem" ${mine||fbTap.includes(i)?'disabled':''} onclick="fbTapI(${i})">${esc(c)}</button>`).join('')}</div>`+(mine?'':`<button class="secondary" onclick="fbTapReset()">↩️ مسح</button>`);
+  else if(['liar','seq','emo','mc','fill'].includes(Q.ty))body=`<div class="box" style="text-align:center;font-size:${Q.ty==='emo'?'2.4rem':'1.1rem'}">${esc(b[1])}</div>`+opts();
+  else body=`<div class="box">مين الدخيل بينهم؟ 🕵️</div>`+opts();
+  h=`<div class="timer"><i id="fbBar"></i></div><div class="tnum" id="fbT"></div><div class="box"><span class="t">${T[0]} ${T[1]} · ${esc(b[0])} · جولة ${m.rd}/${m.N}</span>${T[2]}</div>${body}<p class="msg">${mine?'تم تثبيت إجابتك 🔒 — ':''}أجاب ${ids.filter(p=>a[p]).length}/${ids.length}</p>${chips(p=>a[p]?' ✅':' ⏳')}`}
+ else if(m.ph==='rev'&&m.Q){const Q=m.Q,b=FBQ[Q.ty][Q.i],a=Q.a||{},r=m.res||{},ans=Q.ty==='odd'?b[3]:Q.ty==='ord'?b[2].join(' ← '):Q.ty==='num'?b[2]+' '+b[3]:b[2],show=p=>{const x=a[p];return !x?'😴 ما جاوب':Q.ty==='scr'?esc(x.v.join('')):Q.ty==='ord'?x.v.map(k=>b[2][k]).join(' ← '):esc(String(x.v))};
+  h=`<div class="tnum" id="fbT"></div><div class="box"><span class="t">✅ الجواب الصحيح</span><b>${esc(ans)}</b>${Q.ty==='odd'?`<br><small>الرابط: ${esc(b[1])}</small>`:''}${Q.ty==='who'?`<br><small>${esc(b[2])}</small>`:''}</div><h3>نتيجة الجولة</h3>`+[...ids].sort((x,y)=>(r[y]||0)-(r[x]||0)).map(p=>`<div class="score"><span>${SK3(P[p],26)}${NP(P[p])}<br><small style="color:var(--muted)">${show(p)}</small></span><strong style="color:${r[p]?'#10b981':'#f87171'}">+${r[p]||0}</strong></div>`).join('')+`<h3>الترتيب العام</h3>${board()}`+(host?'<button class="secondary" onclick="fbSkip()">التالي ⏭️</button>':'')}
+ else{const sorted=Object.values(P).sort((a,b)=>(b.score||0)-(a.score||0));h=`<h3 style="color:var(--p);text-align:center">🏆 انتهت التحديات</h3>`+podium(sorted)+board()+(host?'<button onclick="fbLobby()">رجوع للوبي 🔄</button>':'')+'<button class="secondary" onclick="leave()">🚪 خروج</button>';B.innerHTML=h;
+  const key=room+'|f'+m.t0;if(localStorage.getItem('jb_fbk')!==key){localStorage.setItem('jb_fbk',key);const s=ldS(),mx=Math.max(0,...sorted.map(p=>p.score||0)),mine=P[me]?.score||0,w=mine>0&&mine===mx,base=20+(w?150:0),vp=isVip(s);s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'+(vp?' (2x VIP 👑)':'')),1500);svS(s);renderProfile();confetti()}return}
+ B.innerHTML=h;if(kv&&$('fbIn'))$('fbIn').value=kv}
+function fbSnap(d){const m=d.fb||{};musicSet(m.ph==='Q'?'cham':'lobby');show('fb');$('skipBtn').classList.add('hidden');$('sub').textContent='🎯 تحديات'+(m.rd&&m.ph!=='lobby'?` — جولة ${Math.min(m.rd,m.N)}/${m.N}`:'');
+ const pk=m.ph+'|'+m.rd;if(pk!==fbPK){fbPK=pk;if(m.ph==='Q')fx('start',[30]);else if(m.ph==='rev')fx((m.res||{})[me]>0?'win':'alarm',[50])}
+ const key=JSON.stringify([m.ph,m.rd,m.Q&&[m.Q.t0,Object.keys(m.Q.a||{}).length],m.res,m.mode,m.sel,m.N,m.cat,Object.keys(d.players||{}),d.pub,Object.values(d.players||{}).map(p=>p.score)]);
+ if(key!==fbKey){fbKey=key;fbRender(d)}fbHost(d)}
+setInterval(()=>{const d=data;if(!d||d.type!=='fb'||!d.fb)return;fbHost(d);const m=d.fb;let l=null,tt=1;
+ if(m.ph==='Q'&&m.Q){tt=FBT[m.Q.ty][3];l=tt-(now()-m.Q.t0)/1000;if(m.Q.ty==='who'){const c=fbCl(m.Q);if(c!==fbC){fbC=c;fbRender(d)}}}else if(m.ph==='rev'){tt=FBREV;l=tt-(now()-m.t0)/1000}
+ const e=$('fbT');if(e&&l!==null){e.textContent='⏱️ '+Math.max(0,Math.ceil(l))+' ث';const b=$('fbBar');if(b){b.style.width=Math.max(0,Math.min(100,l/tt*100))+'%';b.style.background=l<=8?'#ef4444':''}}},500);
+
 /* حماية الإنشاء/الدخول: قفل ضغط مزدوج + مهلة + رسالة خطأ واضحة بدل الصمت */
-['createRoom','joinRoom','createKD','createMH','createWS','createFL'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;let busy=0;
+['createRoom','joinRoom','createKD','createMH','createFL','createFB'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;let busy=0;
  window[n]=async function(...a){if(busy&&Date.now()-busy<25000)return;busy=Date.now();
   try{return await Promise.race([f.apply(this,a),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),22000))])}
   catch(e){console.error(n,e);if(!data)room=null;toast(netErr(e))}
