@@ -1348,6 +1348,12 @@ body:has(#zg) #toast,body:has(#zg) .fl{z-index:9100}
 .zg-et{position:absolute;top:max(18px,env(safe-area-inset-top));left:10px;right:10px;text-align:center;pointer-events:none}.zg-et h2{margin:0;font-size:clamp(40px,12vw,72px);line-height:1.1;color:#ffd23f;-webkit-text-stroke:9px #2a0f08;paint-order:stroke fill}.zg-et p{margin:4px 0 0;font-size:17px;text-shadow:0 1px 4px #2a0f08,0 0 8px #2a0f08}
 .zg-tb{width:min(560px,100%);display:grid;gap:5px}.zg-tb>div{display:grid;grid-template-columns:26px 40px 1fr auto;gap:9px;align-items:center;background:#ffffff14;border-radius:12px;padding:5px 11px 5px 9px;border-inline-start:5px solid var(--c)}.zg-tb .me{background:#ffd76a33;outline:2px solid #ffd76a}.zg-tb img{width:38px;height:38px;border-radius:50%;border:2px solid var(--c);background:#fff6dd}.zg-tb b{display:block;line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15.5px}.zg-tb small{display:block;font-size:12.5px;line-height:1.4;color:#f1d7bb}.zg-tb u{text-decoration:none;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.zg-tb s{text-decoration:none;font-weight:800;color:#ffd76a;text-align:center;font-size:17px}
 .zg-aw{width:min(560px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zg-aw div{background:#ffffff14;border-radius:12px;padding:8px 11px;line-height:1.45}.zg-aw small{display:block;font-size:12.5px;color:#ffd76a}.zg-aw b{font-size:15px}.zg-aw em{font-style:normal;font-size:12.5px;color:#f1d7bb;display:block}
+#hubSw.lo{margin-top:110px}
+#endRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}#endRow.hidden{display:none}#endRow button{margin:0;width:100%}#endRow p{grid-column:1/-1;margin:0;text-align:center}
+#endChip{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translate(-50%,-90px);z-index:100000;max-width:88vw;padding:11px 18px;border-radius:14px;background:#17324d;color:#fff;border:2px solid #ffd23f;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;transition:transform .25s,opacity .25s}#endChip.on{transform:translate(-50%,0);opacity:1}
+.n-end{display:flex;gap:2.2cqw;justify-content:center;flex-wrap:wrap}.n-st .n-end button{white-space:nowrap;padding-inline:4cqw}.n-st .n-em{font-size:3.7cqw}
+.kx-end{margin-top:3cqw;gap:2.4cqw}.kx-end span{flex-basis:100%;font-size:3.6cqw}.kx-stage .kx-end .kx-btn{min-width:30cqw;padding:2.6cqw 4cqw}
+.zg-nt{margin:0;font-size:14.5px}#zg .zg-bt .zg-g,#zg .zg-bt .zg-w{white-space:nowrap}
 .zg-bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:sticky;bottom:0}
 @media(max-height:480px){.zg-mp{width:74px;height:74px}.zg-tl{top:112px;grid-auto-flow:column}.zg-fd{top:118px}#zg .zg-b{width:78px;height:78px}.zg-ac{grid-auto-flow:column}.zg-ms{top:18%;font-size:36px}.zg-en{max-height:58%}}
 @media(min-aspect-ratio:13/10){.zg-en{left:auto;right:0;top:0;width:min(46%,460px);max-height:none;align-content:start;padding-top:18px;background:linear-gradient(90deg,#2a0f0800,#2a0f08e6 40px)}.zg-et{right:min(46%,460px)}.zg-et h2{font-size:clamp(32px,5vw,64px)}@keyframes zge{from{transform:translateX(100%)}}}
@@ -1552,10 +1558,10 @@ body.inroom[data-v3-game=zf]{--arena:#ff9a4d;--arena-rgb:255,154,77;--v3stage:#5
   <div id="screen-reveal" class="card hidden"><div id="rvBody"></div></div>
 
   <div id="screen-results" class="card hidden">
-    <h3 style="color:var(--p)">النتيجة </h3><div id="resList"></div>
+    <h3 style="color:var(--p)">النتيجة </h3><div id="endRow" class="hidden"><button id="btnAgain" onclick="endGo('again')">إعادة اللعب</button><button id="btnBack" class="secondary" onclick="endGo('lobby')">رجوع للوبي</button><p id="endNote" class="note">المضيف هو اللي بيبدأ، وكبستك بتوصله كطلب</p></div><div id="resList"></div>
     <h3>ترتيب النقاط:</h3><div id="board" style="margin-bottom:16px"></div>
     <button id="btnNext" class="hidden" onclick="nextRound()">الجولة التالية </button>
-    <button id="btnLobby" class="secondary hidden" onclick="backToLobby()">إعادة اللعب مع المجموعة </button>
+    <button id="btnLobby" class="secondary hidden" onclick="endGo('lobby')">رجوع للوبي</button>
   </div>
   <div id="screen-kd" class="card hidden"><div id="kdBody"></div></div>
   <div id="screen-mh" class="card hidden"><div id="mhBody"></div></div>
@@ -1946,9 +1952,9 @@ function finale(){
  const {d,me}=V,k=d.kd,P=d.players;if(k.ph!=='end'){if(endKey){endKey='';pop('')}return}
  const ky=k.t1+'|'+V.host+'|'+Object.keys(P).length;if(ky===endKey)return;const first=!endKey;endKey=ky;
  const s=Object.keys(P).sort((a,b)=>(P[b].score||0)-(P[a].score||0)),top=P[s[0]]?.score||0,w=s.filter(i=>(P[i].score||0)===top),rk=i=>s.findIndex(x=>P[x].score===P[s[i]].score);
- const show=()=>{if(V.d.kd.ph!=='end')return;pops={a:()=>{endKey='';V.again()},x:()=>V.exit()};
- pop(`<div class="kx-final">${scroll(61)}<h2>${w.includes(me)?(w.length>1?'تعادل على القمة!':'البحر إلك يا قبطان!'):`الفوز لـ ${w.map(i=>esc(P[i].name)).join(' و')}`}</h2><div class="kx-pod">${[1,0,2].filter(i=>s[i]).map(i=>`<div style="--c:${COL[ci(k,s[i])]};--h:${[30,21,14][rk(i)]}cqw;--d:${.6-i*.2}s">${face(P[s[i]],70)}<b>${GNP(P[s[i]])}</b><i>${P[s[i]].score||0}</i>${rk(i)===0?`<span class="kx-ch yay">${inl(soldier(ci(k,s[i])))}</span>`:''}</div>`).join('')}</div><div class="kx-row">${V.host?`<button class="kx-btn" data-x="a">${btnBg()}مباراة جديدة</button>`:'<span>بانتظار المضيف لمباراة جديدة</span>'}<button class="kx-btn" data-x="x">${btnBg('#c4101a','#7d0a10')}خروج</button></div></div>`);V.fx(w.includes(me)?'win':'lose',[60,40,120])};
- setTimeout(show,first?1400:0);if(first&&scene)scene.party(ci(k,s[0]));
+ const show=re=>{if(V.d.kd.ph!=='end')return;const go=f=>()=>{if(V.host)endKey='';else show(1);f()};pops={a:go(()=>V.again()),l:go(()=>V.lobby()),x:()=>V.exit()};
+ pop(`<div class="kx-final">${scroll(61)}<h2>${w.includes(me)?(w.length>1?'تعادل على القمة!':'البحر إلك يا قبطان!'):`الفوز لـ ${w.map(i=>esc(P[i].name)).join(' و')}`}</h2><div class="kx-pod">${[1,0,2].filter(i=>s[i]).map(i=>`<div style="--c:${COL[ci(k,s[i])]};--h:${[30,21,14][rk(i)]}cqw;--d:${.6-i*.2}s">${face(P[s[i]],70)}<b>${GNP(P[s[i]])}</b><i>${P[s[i]].score||0}</i>${rk(i)===0?`<span class="kx-ch yay">${inl(soldier(ci(k,s[i])))}</span>`:''}</div>`).join('')}</div><div class="kx-row kx-end"><button class="kx-btn" data-x="a">${btnBg()}إعادة اللعب</button><button class="kx-btn" data-x="l">${btnBg('#1f62bd','#123c78')}رجوع للوبي</button>${V.host?'':'<span>المضيف هو اللي بيبدأ، وكبستك بتوصله كطلب</span>'}<button class="kx-btn" data-x="x">${btnBg('#c4101a','#7d0a10')}خروج</button></div></div>`);if(re!==1)V.fx(w.includes(me)?'win':'lose',[60,40,120])};
+ setTimeout(()=>show(),first?1400:0);if(first&&scene)scene.party(ci(k,s[0]));
 }
 function clock(){
  if(!root?.classList.contains('on')||!V)return;const k=V.d.kd,n=V.now();
@@ -2566,7 +2572,7 @@ function click(e){const b=e.target.closest('button');if(!b){$('.n-emo').classLis
  if(d.e){V.react(d.e);$('.n-emo').classList.remove('on')}
  else if(d.k==='emo')$('.n-emo').classList.toggle('on');else if(d.k==='mute'){V.mute();$('[data-k=mute] .w').style.display=V.muted()?'none':''}
  else if(d.k==='exit')pop(`<p>بدك تطلع من اللعبة؟</p><button class="go2" data-x="n">ضل ألعب</button><button class="g3" data-x="y">اطلع</button>`,{y:()=>V.exit()});
- else if(d.k==='give')V.ans('-');else if(d.k==='skip')V.skip();else if(d.k==='again')V.again();else if(d.k==='leave')V.exit();
+ else if(d.k==='give')V.ans('-');else if(d.k==='skip')V.skip();else if(d.k==='again')V.again();else if(d.k==='lobby')V.lobby();else if(d.k==='leave')V.exit();
  else if(d.o!=null)V.ans(V.d.fb.Q.o[+d.o]);else if(d.n)keyp(d.n);
  else if(d.t!=null){const i=+d.t;V.fx('tap');if(tapped.includes(i))tapped=tapped.slice(0,tapped.indexOf(i));else tapped.push(i);if(tapped.length===4)V.ans(tapped.map(j=>V.d.fb.Q.o[j]));key='';draw()}
  else if(d.m!=null){const t=V.now();pairs.push({v:+d.m,ms:Math.min(20000,Math.max(150,Math.round(t-pairT)))});pairT=t;V.fx('tap');b.classList.add('on');if(pairs.length===V.d.fb.Q.o.length){V.ans(pairs.map(p=>p.v),pairs.map(p=>p.ms))}setTimeout(()=>{key='';draw()},180)}}
@@ -2615,7 +2621,7 @@ function draw(){
   h=`<div class="n-hd">ترتيب النقاط<small>${m.rd<m.N?`باقي ${m.N-m.rd} ${m.N-m.rd>2?'جولات':'جولة'}`:'آخر جولة خلصت'}</small></div><div class="n-bd" style="--n:${ids.length}">${ids.map(p=>`<div class="n-rw r${o1.indexOf(p)} ${p===me?'me':''}" data-p="${esc(p)}" style="--i:${o1.indexOf(p)}"><b>${o1.indexOf(p)+1}</b>${av(P[p],50)}<span>${GNP(P[p])}</span><em></em><u>${pre(p)}</u></div>`).join('')}</div>${V.host?'<button class="g3" data-k="skip">الجولة التالية</button>':''}`;
   clearTimeout(bdT);bdT=setTimeout(()=>{if(V?.d.fb.ph!=='board')return;V.fx('vote');root.querySelectorAll('.n-rw').forEach(e=>{const p=e.dataset.p,i=o2.indexOf(p),j=o1.indexOf(p);e.style.setProperty('--i',i);e.className='n-rw r'+i+(p===me?' me':'');e.querySelector('b').textContent=i+1;const q=e.querySelector('em');q.textContent=j>i?'▲'+(j-i):j<i?'▼'+(i-j):'';q.className=j>i?'up':'dn';count(e.querySelector('u'),pre(p),P[p]?.score||0)})},900)}
  else if(m.ph==='end'){const ids=Object.keys(P).filter(p=>P[p].name).sort((a,b)=>(P[b].score||0)-(P[a].score||0)),cl=[['#ffc93c','#b86a00',34],['#e3eaf2','#7e8fa3',24],['#f0a070','#8f4418',16]];
-  h=`<div class="n-hd">${ids[0]===me?'أنت رقم 1!':'رقم 1: '+esc(P[ids[0]]?.name||'')}</div><div class="n-pd">${[1,0,2].filter(i=>ids[i]).map(i=>`<div class="p${i}" style="--c:${cl[i][0]};--e:${cl[i][1]};--h:${cl[i][2]}cqw;--d:${[1,.5,.1][i]}s">${i?'':CROWN}${av(P[ids[i]],90)}<span>${GNP(P[ids[i]])}</span><u>${P[ids[i]].score||0}</u><i>${i+1}</i></div>`).join('')}</div><div class="n-rest">${ids.slice(3).map((p,i)=>`<div><b>${i+4}</b>${av(P[p],40)}<span>${GNP(P[p])}</span><u>${P[p].score||0}</u></div>`).join('')}</div>${V.host?'<button class="go2" data-k="again">مباراة جديدة</button>':'<div class="n-msg">بانتظار المضيف لمباراة جديدة</div>'}<button class="g3" data-k="leave">خروج</button>`}
+  h=`<div class="n-hd">${ids[0]===me?'أنت رقم 1!':'رقم 1: '+esc(P[ids[0]]?.name||'')}</div><div class="n-pd">${[1,0,2].filter(i=>ids[i]).map(i=>`<div class="p${i}" style="--c:${cl[i][0]};--e:${cl[i][1]};--h:${cl[i][2]}cqw;--d:${[1,.5,.1][i]}s">${i?'':CROWN}${av(P[ids[i]],90)}<span>${GNP(P[ids[i]])}</span><u>${P[ids[i]].score||0}</u><i>${i+1}</i></div>`).join('')}</div><div class="n-rest">${ids.slice(3).map((p,i)=>`<div><b>${i+4}</b>${av(P[p],40)}<span>${GNP(P[p])}</span><u>${P[p].score||0}</u></div>`).join('')}</div><div class="n-end"><button class="go2" data-k="again">إعادة اللعب</button><button class="g3" data-k="lobby">رجوع للوبي</button><button class="g3" data-k="leave">خروج</button></div>${V.host?'':'<div class="n-msg n-em">المضيف هو اللي بيبدأ، وكبستك بتوصله كطلب</div>'}`}
  C.innerHTML=h;paintB();C.classList.toggle('in',false);if(fresh){void C.offsetWidth;C.classList.add('in');
   if(m.ph==='Q')V.fx(intro?'drum':'start',intro?[40]:[60,40,60]);else if(m.ph==='rev'){const g=(m.res?.[me]||0)>0;V.fx(g?'win':'lose',[50]);if(g&&scene)scene.party(24)}else if(m.ph==='end'&&finK!==m.t0){finK=m.t0;V.fx('win',[60,40,120]);if(scene)scene.finale()}}
  if(scene)scene.sync()}
@@ -2707,7 +2713,7 @@ function build(){if(root)return;root=document.createElement('div');root.id='fv';
 function kb(){if(!root?.classList.contains('on'))return;const w=window.visualViewport,f=document.activeElement===$('#fvIn'),h=w?w.height:innerHeight;if(!f)full=Math.max(innerHeight,h);const on=f&&(full||innerHeight)-h>120,u=$('.n-ui');root.classList.toggle('kb',on);root.style.transform=on&&w.offsetTop?`translateY(${w.offsetTop}px)`:'';u.style.height=on?h+'px':'';u.style.bottom=on?'auto':''}
 let pops={};function pop(h,a){const p=$('.n-pop');p.innerHTML=h?`<div>${h}</div>`:'';p.classList.toggle('on',!!h);pops=a||{}}
 function click(e){const b=e.target.closest('button');if(!b||b.disabled||!V)return;const d=b.dataset;
- if(d.x){const f=pops[d.x];pop('');f&&f()}else if(d.c)V.pick(d.c);else if(d.k==='mute'){V.mute();$('[data-k=mute] .w').style.display=V.muted()?'none':''}else if(d.k==='skip'){V.skip();$('#fvIn').value=''}else if(d.k==='again')V.again();else if(d.k==='leave')V.exit();
+ if(d.x){const f=pops[d.x];pop('');f&&f()}else if(d.c)V.pick(d.c);else if(d.k==='mute'){V.mute();$('[data-k=mute] .w').style.display=V.muted()?'none':''}else if(d.k==='skip'){V.skip();$('#fvIn').value=''}else if(d.k==='again')V.again();else if(d.k==='lobby')V.lobby();else if(d.k==='leave')V.exit();
  else if(d.k==='exit')pop('<p>بدك تطلع من اللعبة؟</p><button class="go2" data-x="n">ضل ألعب</button><button class="g3" data-x="y">اطلع</button>',{y:()=>V.exit()})}
 function send(){const i=$('#fvIn'),t=i.value.trim();if(!t||!V)return;if(V.now()<V.d.fl.t0||V.active!==V.me)return;if(V.send(t)==='ok'){i.value='';const h=$('.n-hint');h.className='n-hint';h.textContent='✓ صح! انبعت جوابك';return}V.fx('alarm',[30]);const f=$('.n-in');f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');const h=$('.n-hint');h.className='n-hint no';h.textContent=`مش «${t.slice(0,16)}»`;i.select()}
 /* ---------- صور ويكيبيديا: رابط الصورة من الـAPI، وتحميل مسبق ---------- */
@@ -2742,7 +2748,7 @@ function draw(){if(!V)return;const {d,me}=V,f=d.fl,C=$('.n-c'),n=V.now(),cd=f.ph
  else if(f.ph==='duel')h=board()+(cd?`<div class="f-cw"><div class="f-cd">${cd}</div><div class="n-msg" style="font-size:5cqw">${V.active===me?'أنت بتبدأ!':'البداية: '+nm(V.active)}</div></div>`:fl?flash(f.rv):card())+(part||cd?'':`<div class="n-msg">الدور على ${nm(V.active)}</div>`);
  else if(f.ph==='dres'){const l=f.ls||{},x=B[l.c]?.items[l.i];h=`${f.ord.length>2?board():''}<div class="f-out">${av(l.p,140)}<h2>${l.why==='left'?'طلع من اللعبة':'خلص الوقت!'}</h2><div><b>${nm(l.p)}</b> برّا المواجهة</div>${x&&l.why!=='left'?`<div class="f-last">${pic(x[0])}<b>${esc(x[1][0])}</b>${src(x[0])}</div>`:''}</div>`}
  else if(f.ph==='end'){const L=V.rank(),w=[['#ffc93c','#b86a00',30],['#e3eaf2','#7e8fa3',21],['#f0a070','#8f4418',14]],st=(p,br)=>{const o=f.ok?.[p];return o?`${o.n} جواب${o.b<99?`${br?'<br>':' · '}أسرعها ${o.b}ث`:''}`:'0 جواب'};
-  h=`<div class="n-hd">${f.wt?`الفوز للفريق ${f.wt==='A'?'الأحمر':'الأزرق'}`:L[0]===me?'أنت بطل الحسم!':'البطل: '+nm(L[0])}</div><div class="n-pd">${[1,0,2].filter(i=>L[i]).map(i=>`<div class="p${i}" style="--c:${w[i][0]};--e:${w[i][1]};--h:${w[i][2]}cqw;--d:${[1,.5,.1][i]}s">${i?'':CR}${av(L[i],100)}<span>${nm(L[i])}</span><small style="font-size:3cqw;font-weight:400">${st(L[i],1)}</small><i>${i+1}</i></div>`).join('')}</div><div class="n-rest">${L.slice(3).map((p,i)=>`<div><b>${i+4}</b>${av(p,40)}<span>${nm(p)}</span><small>${st(p)}</small></div>`).join('')}</div>${V.host?'<button class="go2" data-k="again">مباراة جديدة</button>':'<div class="n-msg">بانتظار المضيف لمباراة جديدة</div>'}<button class="g3" data-k="leave">خروج</button>`}
+  h=`<div class="n-hd">${f.wt?`الفوز للفريق ${f.wt==='A'?'الأحمر':'الأزرق'}`:L[0]===me?'أنت بطل الحسم!':'البطل: '+nm(L[0])}</div><div class="n-pd">${[1,0,2].filter(i=>L[i]).map(i=>`<div class="p${i}" style="--c:${w[i][0]};--e:${w[i][1]};--h:${w[i][2]}cqw;--d:${[1,.5,.1][i]}s">${i?'':CR}${av(L[i],100)}<span>${nm(L[i])}</span><small style="font-size:3cqw;font-weight:400">${st(L[i],1)}</small><i>${i+1}</i></div>`).join('')}</div><div class="n-rest">${L.slice(3).map((p,i)=>`<div><b>${i+4}</b>${av(p,40)}<span>${nm(p)}</span><small>${st(p)}</small></div>`).join('')}</div><div class="n-end"><button class="go2" data-k="again">إعادة اللعب</button><button class="g3" data-k="lobby">رجوع للوبي</button><button class="g3" data-k="leave">خروج</button></div>${V.host?'':'<div class="n-msg n-em">المضيف هو اللي بيبدأ، وكبستك بتوصله كطلب</div>'}`}
  C.innerHTML=h;fills();if(f.ph==='cat')load(f.cats.map(q=>B[q].c));if(fresh){C.classList.remove('in');void C.offsetWidth;C.classList.add('in');if(f.ph==='dres'){V.fx('lose',[80,40,120]);scene&&scene.boom()}else if(f.ph==='end'){V.fx('win',[60,40,120]);scene&&scene.finale()}else if(f.ph==='cat')V.fx('start',f.pk===me?[60]:0)}else C.classList.remove('in');
  if(cd&&cdK!==f.rn+'|'+cd){cdK=f.rn+'|'+cd;V.fx('tick',[20])}
  if(f.rv&&rvK!==f.rv.t+''){rvK=f.rv.t+'';if(V.now()-f.rv.t<2500){if(f.rv.p!==me)V.fx(f.rv.k==='ok'?'vote':'tap');if(scene&&f.rv.k==='ok')scene.wave(col(f.rv.p))}}
@@ -3798,7 +3804,7 @@ function shell(){el?.remove();el=document.createElement('div');el.id='zg';el.inn
 <div class="zg-fd"></div><div class="zg-tl"><button data-z="mute" aria-label="الصوت">${IC.snd}</button><button data-z="exit" aria-label="خروج">${IC.out}</button></div>
 <div class="zg-ar"><p></p><div>${IC.k.map(i=>`<span>${i}<b>0</b></span>`).join('')}</div></div><div class="zg-ac"><button class="zg-b zg-sp" data-z="sp" hidden></button><button class="zg-b zg-sk" data-z="sk"></button></div></div>
 <div class="zg-ms" role="status"></div><div class="zg-ld"><h2>زحف</h2><p>اسحب إصبعك لتمشي. جمّع جنود، واكسر الأضعف منك. أكبر جيش بالآخر بيفوز.</p><i></i></div>`;document.body.append(el);
- el.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const k=b.dataset.z;ctx();if(k==='sk')act(0);else if(k==='sp')act(1);else if(k==='mute'){C.toggleMute?.();icons()}else if(k==='exit'){if(st?.over||confirm('بدك تطلع من المعركة؟'))C.exit()}else if(k==='again')C.again?.();else if(k==='share')C.share?.(st.txt)});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const k=b.dataset.z;ctx();if(k==='sk')act(0);else if(k==='sp')act(1);else if(k==='mute'){C.toggleMute?.();icons()}else if(k==='exit'){if(st?.over||confirm('بدك تطلع من المعركة؟'))C.exit()}else if(k==='again')C.again?.();else if(k==='lobby')C.lobby?.();else if(k==='share')C.share?.(st.txt)});
  const g=$('.z3');el.addEventListener('contextmenu',e=>e.preventDefault());
  g.addEventListener('pointerdown',e=>{ctx();if(!st?.go||st.over)return;joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};try{g.setPointerCapture(e.pointerId)}catch(_){}jdraw()});
  g.addEventListener('pointermove',e=>{if(!joy||e.pointerId!==joy.id)return;let a=e.clientX-joy.x,b=e.clientY-joy.y;const d=Math.hypot(a,b);if(d>50){joy.x+=a/d*(d-50);joy.y+=b/d*(d-50);a=a/d*50;b=b/d*50}joy.dx=a/50;joy.dy=b/50;jdraw()});
@@ -3861,7 +3867,7 @@ function finish(rank){if(!st||st.over)return;if(!R){st.fin=rank;return}st.over=1
  const aw=AW.map(([p,t,u])=>{const b=[...rank].sort((a,c)=>c.s[p.slice(3)]-a.s[p.slice(3)])[0],v=b.s[p.slice(3)];return v?`<div><small>${t}</small><b>${esc(C.L[b.i].n)}</b><em>${u}: ${v}</em></div>`:''}).join('');
  const row=(r,i)=>`<div class="${r.i===me?'me':''}" style="--c:${COL[r.l<0?r.i:r.l]}"><s>${i+1}</s>${C.L[r.i].av?(C.L[r.i].fr?`<span class="ox-fr zg-fr ${esc(C.L[r.i].fr)}"><img src="${esc(C.L[r.i].av)}" alt=""></span>`:`<img src="${esc(C.L[r.i].av)}" alt="">`):'<span></span>'}<span><b>${GNP({name:C.L[r.i].n,np:C.L[r.i].np})}</b><small>${r.l<0?`كسر ${r.s.broke}، تحرّر ${r.s.did}`:`مع ${esc(C.L[r.l].n)}`}</small></span><u>${r.p}</u></div>`;
  const show=rank.map((r,i)=>[r,i]).filter(([r,i])=>i<5||!C.L[r.i].bot);st.txt=`زحف | ${T}\nأكبر جيش ${mr?.s.max||0}، كسرت ${mr?.s.broke||0}، تحرّرت ${mr?.s.did||0}`;
- const h=document.createElement('div');h.innerHTML=`<div class="zg-et"><h2>${esc(T)}</h2><p>${esc(U)}</p></div><div class="zg-en"><div class="zg-bt">${C.again?`<button class="zg-g" data-z="again">${C.solo?'معركة ثانية':'رجوع للغرفة'}</button>`:''}<button class="zg-w" data-z="share">شارك النتيجة</button><button class="zg-w" data-z="exit">خروج</button></div><div class="zg-tb">${show.map(a=>row(...a)).join('')}</div><div class="zg-aw">${aw}</div></div>`;while(h.firstChild)el.append(h.firstChild);
+ const h=document.createElement('div');h.innerHTML=`<div class="zg-et"><h2>${esc(T)}</h2><p>${esc(U)}</p></div><div class="zg-en"><div class="zg-bt"><button class="zg-g" data-z="again">إعادة اللعب</button><button class="zg-w" data-z="lobby">رجوع للوبي</button><button class="zg-w" data-z="share">شارك النتيجة</button><button class="zg-w" data-z="exit">خروج</button></div>${C.host&&!C.host()?'<p class="zg-nt">المضيف هو اللي بيبدأ، وكبستك بتوصله كطلب</p>':''}<div class="zg-tb">${show.map(a=>row(...a)).join('')}</div><div class="zg-aw">${aw}</div></div>`;while(h.firstChild)el.append(h.firstChild);
  if(w===me||w===k){horn(1);horn(1.5,.35);horn(2,.7)}else horn(.7);drum(90,.9);for(let i=0;i<6;i++)setTimeout(()=>{if(R&&st===f._s)R.hit('fort',{a:w,x:Z.ld[w].x+(Math.random()-.5)*120,y:Z.ld[w].y+(Math.random()-.5)*120})},600+i*500);f._s=st}
 function close(){cancelAnimationFrame(raf);raf=0;st=null;joy=null;keys={};R=null;X.unmount();el?.remove();el=null;C=null}
 return{open,close,net,input,setLive,bot,finish,IC,get on(){return !!el},get live(){return !!C?.live},get key(){return C?.key},get age(){return st?.ap?performance.now()-st.ap:0},get st(){return st},frame,get R(){return R}}})();
@@ -3889,6 +3895,8 @@ const AUTHMSG='تعذّر تسجيل الدخول المجهول. تأكد من 
  if(!window.__uid){window.__authFail=1;setTimeout(()=>toast(AUTHMSG),600)}}
 /* كود غرفة غير مكرر */
 /* ===== أدوات الغرف (إصلاحات: غرف وهمية، لاعبون أشباح، قراءة مع إعادة محاولة، حجز كود ذرّي) ===== */
+/* زحف وغرفة كل الألعاب بينحفظوا كغرفة جمعة عادية مفتوحة (type فاضي وstate='lobby')، ونوعها الحقيقي بـ vt. قواعد Firebase بتسمح للضيف يدخل هيك غرف. */
+const vtN=d=>{if(d&&d.vt){d.type=d.vt;d.state='kd'}return d};
 const roomOk=v=>!!(v&&v.host&&Object.values(v.players||{}).some(p=>p&&p.name));
 const isLive=p=>!!(p&&p.name&&!p.off);
 const liveN=pl=>Object.values(pl||{}).filter(isLive).length;
@@ -4404,7 +4412,7 @@ const joinApply=(d,uid,profile)=>{
   const tp=d.type,T=tp==='kd'||tp==='mh'||tp==='fl'||tp==='fb'||tp==='zf';
   if(tp==='kd'&&!d.kd)return null;
   const hub=!!d.hub||tp==='hub',lim=hub?8:tp==='kd'?kdLimit(d.kd.map):tp==='fl'?16:8;
-  const lobby=hub&&(T||tp==='hub')||(T?(d[tp]&&d[tp].ph)==='lobby':['lobby',...(hub?['results']:[])].includes(d.state));
+  const lobby=tp==='zf'||hub&&(T||tp==='hub')||(T?(d[tp]&&d[tp].ph)==='lobby':['lobby',...(hub?['results']:[])].includes(d.state));
   const players={...(d.players||{})},mine=players[uid];
   if(!mine||!mine.name){
     if(!lobby)return{err:'started'};
@@ -4427,16 +4435,16 @@ window.joinRoom=async()=>{if(joiningRoom)return;joiningRoom=true;
   const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}
   const rr=ref(db,`rooms/${code}`),s=await readRoomRetry(rr,roomOk);
   if(!s.exists()||!roomOk(s.val()))return toast('الغرفة غير موجودة أو أُغلقت. تأكد من الكود ومن بقاء المضيف في الغرفة.');
-  const v=s.val(),tp=v.type,KT=tp==='kd'||!!v.hub,mine=(v.players||{})[me];
+  const v=vtN(s.val()),tp=v.type,KT=tp==='kd'||!!v.hub,mine=(v.players||{})[me];
   const profile={...(KT?{kv:3}:{}),name,av:AV,sk:EQ().sk||'',fr:EQ().fr||'',np:EQ().np||'',bdg:EQ().bdg||'',ti:EQ().ti||'',hs:EQ().hs||'',ax:EQ().ax||'',vip:isVip(ldS()),x:XT(),score:mine?.score||0};
   const msg=r=>toast(r==='full'?'الغرفة ممتلئة!':(tp?'المباراة بدأت!':'المباراة بدأت، انتظر الجولة الجاية!'));
   const pre=joinApply(v,me,profile);if(!pre)return toast('بيانات الغرفة غير مكتملة، اطلب من المضيف إعادة إنشائها');if(pre.err)return msg(pre.err);
   localStorage.setItem('jb_name',name);
   const own=ref(db,`rooms/${code}/players/${me}`),patch={...profile,off:null};if(mine?.name)delete patch.score;
-  try{await update(own,patch)}catch(e){if(isPerm(e)){const fresh=await getR(rr);if(!fresh.exists())return toast('أُغلقت الغرفة قبل الانضمام');const check=joinApply(fresh.val(),me,profile);if(check?.err)return msg(check.err)}throw e}
+  try{await update(own,patch)}catch(e){if(isPerm(e)){const fresh=await getR(rr);if(!fresh.exists())return toast('أُغلقت الغرفة قبل الانضمام');const check=joinApply(vtN(fresh.val()),me,profile);if(check?.err)return msg(check.err)}throw e}
   const confirmed=await getR(rr);if(!confirmed.exists()||!confirmed.val()?.players?.[me]?.name)return toast('لم يتم تأكيد انضمامك، حاول مرة أخرى');
   room=code;listen(code);
- }catch(e){console.warn('OXA room join',e);toast(netErr(e))}finally{joiningRoom=false}
+ }catch(e){console.warn('OXA room join',e);toast(isPerm(e)?'ما زبط الدخول. يا إما المباراة شغّالة، يا إما صاحب الغرفة فاتح نسخة قديمة: خلّيه يحدّث الصفحة ويعمل غرفة جديدة':netErr(e))}finally{joiningRoom=false}
 };
 window.copyInvite=async()=>{if(!room)return;const link=`${location.origin}${location.pathname}?room=${room}`;try{if(navigator.share){await navigator.share({title:'أوكسا جيمز',url:link});return}if(navigator.clipboard){await navigator.clipboard.writeText(link);toast('تم نسخ رابط الغرفة');return}}catch(e){if(e.name==='AbortError')return}prompt('انسخ رابط الدعوة:',link)};
 const R=p=>ref(db,`rooms/${room}${p?'/'+p:''}`);
@@ -4456,14 +4464,14 @@ function newPrompt(g){const _x=NEWP(g);if(_x)return _x;
   if(g==='pitch'){const[k,x]=pool[i];return{title:k==='p'?' سوّق هالمنتج الكارثي!':' اعتذر بأحلى عذر!',text:x}}
   return{title:' الموقف:',text:pool[i]}}
 const rnd=n=>Math.floor(Math.random()*n);
-async function begin(rd,skp){
+async function begin(rd,skp,re){
   const D=data;let g=D.mode;
-  if(D.state==='lobby'){lock='';used={}}
+  if(D.state==='lobby'||re)lock='';
   const cat=D.cat||'all',inCat=Object.keys(GAMES).filter(k=>(cat==='all'||GAMES[k].cat===cat||GAMES[k].cat==='both'));let pool=D.pool;
   if(g==='custom'){pool=(D.sel||[]).filter(k=>GAMES[k]);if(!pool.length)pool=[...inCat];g=pool[(rd-1)%pool.length]}
   else if(g==='rand'){const ks=inCat.filter(k=>D.state==='lobby'||k!==D.game),a=ks.length?ks:inCat;g=a[rnd(a.length)]}
   const G=GAMES[g],u={rd,pool:pool||null,game:g,sc:skp?(D.sc||0)+1:0,answers:null,votes:null,skip:null,target:null,prompt:null,cold:null,cham:null,ord:Object.keys(D.players).filter(k=>D.players[k]?.name),gv:null,rx:null,tq:null,ti:null,sr:null,stgAt:null,sAt:null};
-  if(D.state==='lobby')Object.keys(D.players).forEach(p=>u[`players/${p}/score`]=0);
+  if(D.state==='lobby'||re)Object.keys(D.players).forEach(p=>u[`players/${p}/score`]=0);
   {const ks=Object.keys(D.players);u.gs=NX(g)||g==='pct'?0:null;u.gc=null;u.scn=g==='news'?u.ord.map(()=>{used.scn=used.scn||[];if(used.scn.length>=SCN.length)used.scn=[];let i;do{i=rnd(SCN.length)}while(used.scn.includes(i));used.scn.push(i);return SCN[i]}):null;u.pg=g==='pct'?ks[(rd-1)%ks.length]:null}
   if(g==='cold'){u.state='cold';u.cold={i:newPrompt('cold').i,t0:now()}}
   else if(g==='cham'){const t=CH[rnd(CH.length)];u.state='cham';u.cham={topic:t.n,words:t.w.map(w=>w.replace('_',' ')),s:rnd(t.w.length)};const on=u.ord.filter(p=>!D.players[p].off),o=[...(on.length>2?on:u.ord)];for(let i=o.length-1;i>0;i--){const j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}Object.assign(u.cham,{c:o[rnd(o.length)],o,t:0,ph:'say',tt:now()+(CH_TURN+3)*1000})}
@@ -4634,8 +4642,9 @@ function syncPub(code,d){
  const cnt=liveN(d.players),mx=hub?8:isKd?kdLimit(d.kd?.map):isFl?16:8;
  if(!d.pub||!inLobby||cnt>=mx){set(pr,null).catch(()=>{});return}
  onDisconnect(pr).remove().catch(()=>{});
- set(pr,{code,type:hub?'jb':isKd?'kd':isMh?'mh':isFl?'fl':isFb?'fb':tp==='zf'?'zf':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:hub?'كل الألعاب · '+(tp==='hub'?'بيختاروا لعبة':'هسا '+HUBG[hubNow(d)][0]):isKd?(KM.world?.n||''):isMh?'تحدي المليون والجاسوس':isFl?'سباق مع الوقت · خمّن الصورة':isFb?'كرة قدم · 8 ألعاب':tp==='zf'?'حرب جيوش · أكبر جيش بيفوز':'مجموعة ألعاب جماعية',cnt,mx,ts:now()}).catch(()=>{});
+ set(pr,{code,type:hub?'jb':isKd?'kd':isMh?'mh':isFl?'fl':isFb?'fb':'jb',hostName:d.players?.[d.host]?.name||'مضيف',vip:!!d.players?.[d.host]?.vip,sub:hub?'كل الألعاب · '+(tp==='hub'?'بيختاروا لعبة':'هسا '+HUBG[hubNow(d)][0]):isKd?(KM.world?.n||''):isMh?'تحدي المليون والجاسوس':isFl?'سباق مع الوقت · خمّن الصورة':isFb?'كرة قدم · 8 ألعاب':tp==='zf'?'زحف · أكبر جيش بيفوز':'مجموعة ألعاب جماعية',cnt,mx,ts:now()}).catch(()=>{});
 }
+const pubK=r=>r.type!=='jb'?r.type:String(r.sub||'').startsWith('زحف')?'zf':String(r.sub||'').startsWith('كل الألعاب')?'hub':'jb';
 window.PUBH=p=>`<span class="swk ${p?'on':''}"><i></i></span><span>${p?'🌐 غرفة عامة — الكل بيشوفها':'🔒 غرفة خاصة — بالكود فقط'}<small>اضغط مرة وحدة للتبديل</small></span>`;
 window.toggleRoomPub=async()=>{if(!data||data.host!==me||window.__pb)return;window.__pb=1;const v=!data.pub;
  try{data.pub=v;document.querySelectorAll('.pubsw').forEach(b=>{b.innerHTML=PUBH(v)});await update(R(),{pub:v});syncPub(room,data);toast(v?'🌐 صارت الغرفة عامة':'🔒 صارت الغرفة خاصة');fx('tap',[30])}
@@ -4650,16 +4659,16 @@ onValue(ref(db,'publicRooms'),sn=>{
  const el=$('pubList');if(!el)return;
  const v=sn.val()||{},list=Object.values(v).filter(r=>r&&r.cnt<r.mx&&(!r.ts||now()-r.ts<7200000)).sort((a,b)=>(b.vip?1:0)-(a.vip?1:0)||(b.ts||0)-(a.ts||0));
  if(!list.length){el.innerHTML='<p class="note">ما في غرف عامة مفتوحة حالياً — أنشئ أول غرفة عامة! 🌐</p>';return}
- el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='fl'?'⏳ ساعة الحسم':r.type==='fb'?'⚽ رقم 1':r.type==='zf'?'🚩 زحف':String(r.sub||'').startsWith('كل الألعاب')?'🎮 غرفة كل الألعاب':'🎲 ألعاب الجمعة'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
+ el.innerHTML=list.map(r=>`<div class="pub-item"><div><b>${r.type==='kd'?'⚔️ مملكة المعلومات':r.type==='mh'?'💰 رهينة المليون':r.type==='fl'?'⏳ ساعة الحسم':r.type==='fb'?'⚽ رقم 1':pubK(r)==='zf'?'🚩 زحف':String(r.sub||'').startsWith('كل الألعاب')?'🎮 غرفة كل الألعاب':'🎲 ألعاب الجمعة'} · ${esc(r.hostName)}${r.vip?' <em class="vip-tag">VIP</em>':''}</b><small>${esc(r.sub||'')} · 👥 ${r.cnt}/${r.mx} · كود ${esc(r.code)}</small></div><button onclick="joinPub('${esc(r.code)}')">انضمام 🚀</button></div>`).join('');
 },()=>{const el=$('pubList');if(el)el.innerHTML='<p class="note">فعّل قواعد publicRooms في Firebase لعرض الغرف العامة 🌐</p>'});
 
 function listen(code){localStorage.setItem('jb_room',code);room=code;
   if(window.__unsubRoom){try{window.__unsubRoom()}catch(e){}window.__unsubRoom=null}
   window.__unsubRoom=onValue(R(),snap=>{
-    if(window.__leaving)return;const d=snap.val();
+    if(window.__leaving)return;const d=vtN(snap.val());
     if(!d){if(data){data=null;toast('الغرفة انغلقت');leave()}return}
     const mine=(d.players||{})[me];if(!mine||!mine.name){toast('تم إخراجك من الغرفة');leave();return}data=d;if(d.type==='zf'&&zfFast(d))return;hubTurn(d);if(d.type!=='hub')OXAEngine.syncRoom(code,d);
-    if(d.host===me){const gh=Object.keys(d.players||{}).filter(k=>!(d.players[k]&&d.players[k].name));if(gh.length&&!window.__ghc){window.__ghc=1;update(R(),Object.fromEntries(gh.map(k=>['players/'+k,null]))).catch(()=>{}).then(()=>setTimeout(()=>{window.__ghc=0},2500))}}try{forfeitCheck(d)}catch(e){}if(d.host===me)syncPub(code,d);Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
+    if(d.host===me){const gh=Object.keys(d.players||{}).filter(k=>!(d.players[k]&&d.players[k].name));if(gh.length&&!window.__ghc){window.__ghc=1;update(R(),Object.fromEntries(gh.map(k=>['players/'+k,null]))).catch(()=>{}).then(()=>setTimeout(()=>{window.__ghc=0},2500))}}try{forfeitCheck(d)}catch(e){}if(d.host===me){syncPub(code,d);endAsks(d)}Object.entries(d.react||{}).forEach(([p,r])=>{if(r.t!==seenR[p]){seenR[p]=r.t;if(d.players[p]&&r.t>now()-4000)floatR(r.e,d.players[p].name)}});
     if(d.type==='hub'){hubSnap(d);return}if(d.type==='kd'){kdSnap(d);return}if(d.type==='mh'){toast('هاي اللعبة انحذفت من الموقع');leave();return}if(d.type==='fl'){flSnap(d);return}if(d.type==='fb'){fbSnap(d);return}if(d.type==='zf'){zfSnap(d);return}
     const P=d.players||{},ids=Object.keys(P),A=d.answers||{},V=d.votes||{},S=d.skip||{},st=d.state,N=d.n||5;
     const sk=Object.keys(S).filter(k=>P[k]).length;
@@ -4710,7 +4719,7 @@ function listen(code){localStorage.setItem('jb_room',code);room=code;
       if(fin)h=`<div class="res top"><div class="h"><span>${SK3(sorted[0],44)} انتهت الجولات! الفائز: ${esc(sorted[0].name)} </span></div></div>`+h;
       $('resList').innerHTML=(fin?podium(sorted):'')+h;setTimeout(countUp,60);
       $('board').innerHTML=sorted.map((p,i)=>`<div class="score"><span>${['🥇','🥈','🥉'][i]||'👤'} ${SK3(p,30)}${NP(p)}</span><strong>${p.score} نقطة</strong></div>`).join('');
-      $('btnNext').classList.toggle('hidden',d.host!==me||fin);$('btnLobby').classList.toggle('hidden',d.host!==me)}
+      $('btnNext').classList.toggle('hidden',d.host!==me||fin);$('btnLobby').classList.toggle('hidden',d.host!==me||fin);$('endRow').classList.toggle('hidden',!fin);$('endNote').classList.toggle('hidden',d.host===me)}
   },err=>{console.warn('room listen',err);if(!window.__leaving)toast('تعذّر قراءة الغرفة، تأكد من الاتصال 📶')})}
 /* ====== GIF ====== */
 window.searchGifs = async ()=>{
@@ -5070,14 +5079,20 @@ window.createKD=async()=>{if(!(await ensureAuth()))return;const name=$('playerNa
 window.kdSet=async(a,v)=>{if(data?.host!==me||data.kd.ph!=='lobby'||!['R','cat'].includes(a))return;await update(R(),{['kd/'+a]:v})};
 window.kdLobby=()=>{const d=kdD();if(!d)return;if(kdLoc)return kdPractice(Object.keys(d.players).length-1);if(d.host!==me)return;const k=d.kd,u={kd:{map:'world',R:k.R===3?3:4,cat:k.cat||'all',ph:'lobby',seat:arrOf(k.seat).length?k.seat:null}};Object.keys(d.players).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
 const KDH2='كل لاعب يبدأ بسفينة (قاعدة) قيمتها 1000 وعليها 3 نجوم، وكل أرض بـ200.<br><b>التوسّع:</b> سؤال رقمي للكل، والأقرب يختار أراضي أكثر. مع لاعبين: 4 ثم 3. مع ثلاثة: 3 ثم 2 ثم 1.<br><b>المعارك:</b> كل واحد بدوره يهاجم أرض موصولة بأراضيه بسؤال خيارات. إذا الاثنين جاوبوا صح، يحسمها سؤال رقمي. الأرض المحتلّة بتصير قيمتها 400، والدفاع الناجح +100.<br><b>حصار السفينة:</b> كل هجوم ناجح يسقط نجمة ويكمل السؤال التالي. إذا سقطت الثلاث، كل أراضي صاحبها بتروح للمهاجم.<br><b>السيف</b> يضرب أي أرض، و<b>الحصن</b> يصد هجوم ناجح واحد.<br><b>المساعدات:</b> المدفع يحذف إجابتين، الطاقم يعطيك رأيه، المنظار يحصر الرقم، والببغاء يقول رقم قريب.';
+/* ذاكرة الأسئلة: كل سؤال شفته بينحفظ على جهازك، فالمباراة الجاية بتبدأ بأسئلة ما طلعت قبل */
+let KDH=null,KDX=null;const kdHist=()=>{if(!KDH){try{KDH=JSON.parse(localStorage.getItem('jb_kd_seen')||'[]')}catch(e){}if(!Array.isArray(KDH))KDH=[]}return KDH};
+const kdMark=qi=>{const H=kdHist();if(H[H.length-1]===qi)return;KDH=H.filter(i=>i!==qi);KDH.push(qi);try{localStorage.setItem('jb_kd_seen',JSON.stringify(KDH))}catch(e){}};
+const kdTag=()=>KDX||(KDX=KINGDOM_BANK.map(q=>window.__kdRet?.has(q.question)?0:/^(?:كم|ما) (ناتج \d|يساوي \d+%)/.test(q.question)?-1:/^ما عاصمة/.test(q.question)?.35:/الذي رمزه/.test(q.question)?.2:1));
 function kdQ(d,pu,ty,ps,extras={},restart=false,wait=1300){
- const k=d.kd,type=ty==='mcq'?'mcq':'numeric',typed=KINGDOM_BANK.map((q,i)=>q.type===type&&(type==='mcq'||(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<1e9))?i:-1).filter(i=>i>=0);
- let pool=!k.cat||k.cat==='all'?typed:typed.filter(i=>KINGDOM_BANK[i].category===k.cat);if(!pool.length)pool=typed;
+ const k=d.kd,W=kdTag(),all=!k.cat||k.cat==='all',type=ty==='mcq'?'mcq':'numeric',typed=KINGDOM_BANK.map((q,i)=>q.type===type&&W[i]&&(type==='mcq'||(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<1e9))?i:-1).filter(i=>i>=0);
+ let pool=all?typed.filter(i=>W[i]>0):typed.filter(i=>KINGDOM_BANK[i].category===k.cat);if(!pool.length)pool=typed;
  const past=restart?[]:[...(k.Q?.seen||k.seen||[])];if(!restart&&k.Q?.qi!=null&&!past.includes(k.Q.qi))past.push(k.Q.qi);
- const seen=new Set(past);let fresh=pool.filter(i=>!seen.has(i));
- if(!fresh.length){for(const i of pool)seen.delete(i);fresh=pool.length>1&&k.Q?pool.filter(i=>i!==k.Q.qi):pool}
- if(!k.cat||k.cat==='all'){const cats=[...new Set(fresh.map(i=>KINGDOM_BANK[i].category))],cat=cats[rnd(cats.length)];fresh=fresh.filter(i=>KINGDOM_BANK[i].category===cat)}
- const qi=fresh[rnd(fresh.length)];seen.add(qi);
+ const last=past.length?past[past.length-1]:-1,seen=new Set(past),H=new Map(kdHist().map((q,n)=>[q,n]));let fresh=pool.filter(i=>!seen.has(i)&&!H.has(i));
+ /* خلصت الأسئلة الجديدة: بنرجع للأقدم فالأقدم */
+ if(!fresh.length){let L=pool.filter(i=>!seen.has(i));if(!L.length){for(const i of pool)seen.delete(i);L=pool.length>1?pool.filter(i=>i!==last):pool}L.sort((x,y)=>(H.get(x)??-1)-(H.get(y)??-1));fresh=L.slice(0,Math.ceil(L.length/4))}
+ if(all&&last>=0){const o=fresh.filter(i=>KINGDOM_BANK[i].category!==KINGDOM_BANK[last]?.category);if(o.length)fresh=o}
+ let r=Math.random()*fresh.reduce((s,i)=>s+Math.abs(W[i]),0),qi=fresh[fresh.length-1];for(const i of fresh){r-=Math.abs(W[i]);if(r<0){qi=i;break}}
+ seen.delete(qi);seen.add(qi);
  return {pu,ty,qi,ps,t0:now()+wait,seen:[...seen],...extras};
 }
 function kdStart(d){
@@ -5089,10 +5104,11 @@ function kdStart(d){
  ids.forEach((p,i)=>{own[pick[i]]=p;cap[pick[i]]=1;tw[pick[i]]=3});
  return {ps:ids,seat:arrOf(k.seat).length?k.seat:null,expRound:1,match:now(),map:'world',R:k.R===3?3:4,cat:k.cat||'all',ph:'Q',col,own,cap,tw,sw,sh,pw,Q:kdQ(d,'exp','num',ids,{},true,3200)};
 }
-window.kdGo=async()=>{const d=data;if(!d||d.host!==me||d.kd?.ph!=='lobby')return;const ids=kdSeats(d);if(ids.length<2)return toast('اللعبة بدها لاعبين على الأقل');
+const canGo=ph=>ph==='lobby'||ph==='end';
+window.kdGo=async()=>{const d=data;if(!d||d.host!==me||!canGo(d.kd?.ph))return;const ids=kdSeats(d);if(ids.length<2)return toast('اللعبة بدها لاعبين على الأقل');
  if(ids.some(i=>!(d.players[i].kv>=3)))return toast('في لاعب فاتح نسخة قديمة. خلّوه يحدّث الصفحة');
  const kd=kdStart(d);
- const res=await runTransaction(R(),live=>{if(live===null)return d;if(live.host!==me||live.kd.ph!=='lobby'||ids.some(id=>!live.players[id]))return;live.kd=kd;live.state='kd';for(const id of ids)live.players[id].score=1000;return live},{applyLocally:false});
+ const res=await runTransaction(R(),live=>{if(live===null)return d;if(live.host!==me||!canGo(live.kd?.ph)||ids.some(id=>!live.players[id]))return;live.kd=kd;if(!live.vt)live.state='kd';for(const id of ids)live.players[id].score=1000;return live},{applyLocally:false});
  if(!res.committed)toast('تغيّرت الغرفة. ابدأ المباراة مجدداً')};
 /* الإجابة والمساعدات */
 async function kdPut(id,v){const d=kdD(),k=d?.kd,Q=k?.Q;if(k?.ph!=='Q'||!Q||!Q.ps.includes(id)||Q.a?.[id]||!Number.isFinite(v))return;const t=now();if(t<Q.t0-400||t-Q.t0>=Q_T*1000)return;const a={v,t:Math.max(t,Q.t0)};return kdLoc?kdUp({['kd/Q/a/'+id]:a}):setOwn('kd/Q/a',a)}
@@ -5192,10 +5208,10 @@ function kdBots(d){const k=d.kd,t=now(),B=kdLoc.b,wait=(key,ms)=>{B[key]??=t+ms;
  else if(k.ph==='turn'){const p=k.tu[k.ti];if(p!==me&&wait('t'+k.t0,2300)){const T=kdTargets(k,p,'attack');if(!T.length)return kdSkipFor();const best=T.filter(i=>!k.cap?.[i]);kdDo(p,best.length&&Math.random()<.8?best[rnd(best.length)]:T[rnd(T.length)],'attack')}}
 }
 /* العرض */
-function kdView(d){const k=d.kd,mode=kdShieldMode?'shield':kdSword?'sword':'attack';
+function kdView(d){const k=d.kd;if(k.Q?.qi!=null)kdMark(k.Q.qi);const mode=kdShieldMode?'shield':kdSword?'sword':'attack';
  return {d:kdOnly(d),me,now,local:!!kdLoc,host:d.host===me,QT:Q_T,PT:PICK_T,mode,targets:k.ph==='pick'?kdAvail2(k):k.ph==='turn'?kdTargets(k,k.tu[k.ti],k.tu[k.ti]===me?mode:'attack'):[],
   item:k.Q?KINGDOM_BANK[k.Q.qi]:null,av:GAV,fx,ans:kdAns,act:kdAct,boost:kdBoost,sword:kdToggleSword,shield:kdToggleShield,skip:kdSkip,help:t=>kdHelp(k.Q,t),rank:kdRank,sec:id=>((k.Q.a[id].t-k.Q.t0)/1000).toFixed(2),
-  react:e=>kdLoc?floatR(e,d.players[me].name):react(e),mute:toggleMute,muted:()=>mute,again:kdLobby,exit:()=>{if(kdLoc){kdLoc=null;KX.hide();musicSet('lobby')}else if(!room)KX.hide();else leave()}}}
+  react:e=>kdLoc?floatR(e,d.players[me].name):react(e),mute:toggleMute,muted:()=>mute,again:()=>endGo('again'),lobby:()=>endGo('lobby'),exit:()=>{if(kdLoc){kdLoc=null;KX.hide();musicSet('lobby')}else if(!room)KX.hide();else leave()}}}
 const kdAvail2=k=>k.po?.[k.pi]?kdAvail(k,k.po[k.pi]):[];
 function kdCoins(d){const k=d.kd;if(kdLoc)return;d=kdOnly(d);if(!d.players[me])return;const key=room+'|'+k.t1;if(localStorage.getItem('jb_kdk')===key)return;localStorage.setItem('jb_kdk',key);const P=d.players,top=Math.max(...Object.values(P).map(p=>p.score||0)),w=(P[me]?.score||0)===top,s=ldS(),t=KW.filter((_,i)=>k.own?.[i]===me).length*10,base=20+(w?150:0)+t,vp=isVip(s);s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;s.kdt=(s.kdt||0)+t;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'),2600);svS(s);renderProfile()}
 function kdLobbyHtml(d){const k=d.kd,P=d.players||{},ids=kdSeats(d),host=d.host===me,b=KX.btnBg,slot=i=>{const p=P[ids[i]];return `<div class="slot" style="--c:${KC[i]}">${p?`<div class="kx-av">${GAV(p,64)}</div><b>${GNP(p)}</b><small>${ids[i]===d.host?'المضيف':p.off?'غير متصل':'جاهز'}</small>`:`<div class="kx-av"></div><b>فاضي</b><small>${i===2?'اختياري':'بانتظار لاعب'}</small>`}</div>`};
@@ -5511,7 +5527,7 @@ function flStart(d){const f=d.fl,md=f.md||'duel',ids=flShuf(flIds(d)),T=flTime(f
  if(md==='team'){tm={};const A=[],B=[];ids.forEach(p=>{const t=f.tm?.[p];(t==='A'?A:t==='B'?B:A.length<=B.length?A:B).push(p)});while(Math.abs(A.length-B.length)>1)(A.length>B.length?B:A).push((A.length>B.length?A:B).pop());A.forEach(p=>tm[p]='A');B.forEach(p=>tm[p]='B');ord=[];for(let i=0;i<Math.max(A.length,B.length);i++){if(A[i])ord.push(A[i]);if(B[i])ord.push(B[i])}}
  const pl=md==='duel'?ord.slice(0,2):ord,ts={};ord.forEach(p=>ts[p]=T);
  return {ph:'cat',md,T,ord,tm,pl,ai:0,ts,el:{},out:[],ok:{},pk:md==='duel'?pl[1]:ord[0],cats:flCats(),done:[],rn:1,t0:now()+800,mt:now()}}
-window.flGo=()=>{const d=data;if(!d||d.host!==me||d.fl?.ph!=='lobby')return;const n=flIds(d).length,md=d.fl.md||'duel';if(n<2)return toast('لازم لاعبين على الأقل');if(md==='ffa'&&n>6)return toast('الفردي لحد 6 لاعبين. اختار البطولة أو الفرق');if(md==='team'&&n<4)return toast('الفرق بدها 4 لاعبين على الأقل');const u={fl:flStart(d)};flIds(d).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.flGo=()=>{const d=data;if(!d||d.host!==me||!canGo(d.fl?.ph))return;const n=flIds(d).length,md=d.fl.md||'duel';if(n<2)return toast('لازم لاعبين على الأقل');if(md==='ffa'&&n>6)return toast('الفردي لحد 6 لاعبين. اختار البطولة أو الفرق');if(md==='team'&&n<4)return toast('الفرق بدها 4 لاعبين على الأقل');const u={fl:flStart(d)};flIds(d).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
 /* الفئة: بيختارها لاعب واحد بدوره */
 async function flDoCat(c,z={}){const f=flD()?.fl;if(f?.ph!=='cat')return;if(!FLB[c])c=f.cats[rnd(f.cats.length)];const deck=flDeck(c),it=deck[0];return flUp({...z,'fl/ph':'duel','fl/cat':c,'fl/done':[...(f.done||[]),c],'fl/it':it,'fl/deck':deck,'fl/ai':0,'fl/n':1,'fl/rv':null,'fl/t0':now()+FL_CD})}
 window.flPickCat=c=>{const f=flD()?.fl;if(f?.ph!=='cat'||f.pk!==me||now()<f.t0-900)return;const s='c'+f.mt+f.rn;if(flBusyS(s))return;fx('start',[40]);return isGuest()?mvSend({g:'fl',k:flSig(f),c},()=>flDoCat(c)).catch(()=>{flSending=''}):flDoCat(c)};
@@ -5551,7 +5567,7 @@ window.flPractice=n=>{if(room)return toast('أنت داخل غرفة أصلاً'
  const d={type:'fl',host:me,players:{[me]:fbProfile($('playerName')?.value.trim()||'أنت')},fl:{md:n>1?'ffa':'duel',T:60}};FLBOT.slice(0,n).forEach(([id,name,a])=>{if(a===(AV[7]||0))a=13;d.players[id]={name,score:0,av:[0,0,0,0,0,0,0,a]}});d.fl=flStart(d);flLoc={d,b:{}};flRender(d)};
 function flBots(){const d=flLoc.d,f=d.fl,t=now(),b=flLoc.b;if(f.ph==='cat'&&f.pk!==me&&t-f.t0>1800)flDoCat(f.cats[rnd(4)]);else if(f.ph==='duel'){const p=flActive(f);if(p===me||t<f.t0)return;const k=f.mt+'|'+f.rn+'|'+f.n;b[k]??={t:f.t0+1700+Math.random()*4200,ok:Math.random()<.84};if(t>=b[k].t)flMove(p,b[k].ok?'ok':'skip')}}
 /* العرض */
-function flView(d){const f=d.fl;return {d,me,now,host:d.host===me,T:flTime(f),left:p=>flLeft(f,p,now()),active:flActive(f),item:f.cat?flItem(f):null,bank:FLB,rank:()=>flRank(d),av:GAV,fx,send:flSendAns,skip:flSkip,pick:flPickCat,again:flLobby,
+function flView(d){const f=d.fl;return {d,me,now,host:d.host===me,T:flTime(f),left:p=>flLeft(f,p,now()),active:flActive(f),item:f.cat?flItem(f):null,bank:FLB,rank:()=>flRank(d),av:GAV,fx,send:flSendAns,skip:flSkip,pick:flPickCat,again:()=>endGo('again'),lobby:()=>endGo('lobby'),
  react:e=>flLoc?floatR(e,d.players[me].name):react(e),mute:toggleMute,muted:()=>mute,exit:()=>{if(flLoc){flLoc=null;window.FLV.hide();musicSet('lobby')}else if(!room)window.FLV.hide();else leave()}}}
 function flCoins(d){if(flLoc)return;const f=d.fl,key=room+'|'+f.t0;if(localStorage.getItem('jb_flk')===key)return;localStorage.setItem('jb_flk',key);const s=ldS(),w=f.md==='team'?f.tm?.[me]===f.wt:flRank(d)[0]===me,base=20+(w?150:0)+(f.ok?.[me]?.n||0)*3,vp=isVip(s);s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('+'+(vp?base*2:base)+' عملة'),3000);svS(s);renderProfile()}
 function flLobbyHtml(d){const f=d.fl,P=d.players,ids=flIds(d),host=d.host===me,md=f.md||'duel',T=flTime(f),MD=[['duel','بطولة 1 ضد 1','الفايز بيضل، والخسران بيطلع'],['ffa','فردي','2–6 لاعبين، الدور بيلف على الكل'],['team','فرق','4 لاعبين أو أكثر، أحمر ضد أزرق']];
@@ -5616,7 +5632,7 @@ window.createFB=async()=>{if(!(await ensureAuth()))return;const name=$('playerNa
 window.fbSet=(a,v)=>{if(data?.host===me&&data.fb.ph==='lobby'&&a==='N')update(R(),{'fb/N':v})};
 window.fbMode=k=>{if(data?.host!==me||data.fb.ph!=='lobby')return;const s=(data.fb.sel||[]).filter(x=>N1T.includes(x));update(R(),{'fb/sel':k==='all'?null:(s.includes(k)?s.filter(x=>x!==k):[...s,k])})};
 window.fbLobby=()=>{const d=fbD();if(!d)return;if(fbLoc)return fbPractice(fbIds(d).length-1);if(d.host!==me)return;const u={'fb/ph':'lobby','fb/Q':null,'fb/res':null,'fb/rd':0};fbIds(d).forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
-window.fbGo=()=>{const d=data;if(!d||d.host!==me||d.fb?.ph!=='lobby')return;const ids=fbIds(d);if(ids.length<2)return toast('لازم لاعبين اثنين على الأقل');fbUsed={};const u={'fb/ph':'Q','fb/rd':1,'fb/N':[5,8,10,15].includes(d.fb.N)?d.fb.N:8,'fb/Q':fbMk(d.fb,1,'',ids),'fb/t0':now(),'fb/res':null};ids.forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
+window.fbGo=()=>{const d=data;if(!d||d.host!==me||!canGo(d.fb?.ph))return;const ids=fbIds(d);if(ids.length<2)return toast('لازم لاعبين اثنين على الأقل');fbUsed={};const u={'fb/ph':'Q','fb/rd':1,'fb/N':[5,8,10,15].includes(d.fb.N)?d.fb.N:8,'fb/Q':fbMk(d.fb,1,'',ids),'fb/t0':now(),'fb/res':null};ids.forEach(p=>u[`players/${p}/score`]=0);update(R(),u)};
 window.fbSkip=()=>{const d=fbD();if(d?.host===me&&['rev','board'].includes(d.fb.ph))fbNext(d)};
 /* تدريب ضد الكمبيوتر */
 const FBBOT=[['b1','نجم',13],['b2','سارة',2],['b3','ليث',29],['b4','رنا',34],['b5','زيد',19]];
@@ -5626,7 +5642,7 @@ window.fbPractice=n=>{if(room)return toast('أنت داخل غرفة أصلاً'
 function fbBots(){const d=fbLoc.d,m=d.fb,Q=m.Q,t=now();if(m.ph!=='Q'||t<Q.t0)return;for(const p of Q.participants){if(p===me||Q.a?.[p])continue;const T=fbTime(Q);fbLoc.b[Q.qid+p]??=Q.t0+(Q.ty==='path'?.25+Math.random()*.55:.18+Math.random()*.5)*T*1000;if(t<fbLoc.b[Q.qid+p])continue;const ok=Math.random()<.6,b=fbItem(Q);
   fbPut(p,Q.ty==='num'?Math.max(0,Math.round(b[1]*(1+(Math.random()-.5)*(b[1]>1800?.02:.5)))):Q.ty==='ord'?(ok?[0,1,2,3]:fbMix([0,1,2,3])):Q.ty==='more'?Q.o.map(([c,x,y])=>{const L=N1.more[c][2],g=L[x][1]>L[y][1]?0:1;return Math.random()<.68?g:1-g}):ok?fbRight(Q):['path','xi','who'].includes(Q.ty)?'-':Q.o[rnd(Q.o.length)],Q.ty==='more'?Q.o.map(()=>1500+rnd(5000)):undefined);return}}
 /* العرض */
-function fbView(d){const m=d.fb,Q=m.Q;return {d,me,now,host:d.host===me,T:Q?fbTime(Q):0,item:Q?fbItem(Q):null,right:Q?fbRight(Q):null,play:!!Q?.participants?.includes(me),worth:()=>fbWorth(Q,now()),moreOk:p=>fbMoreOk(Q,Q.a[p]).filter(Boolean).length,av:GAV,fx,ans:fbAns,skip:fbSkip,again:fbLobby,
+function fbView(d){const m=d.fb,Q=m.Q;return {d,me,now,host:d.host===me,T:Q?fbTime(Q):0,item:Q?fbItem(Q):null,right:Q?fbRight(Q):null,play:!!Q?.participants?.includes(me),worth:()=>fbWorth(Q,now()),moreOk:p=>fbMoreOk(Q,Q.a[p]).filter(Boolean).length,av:GAV,fx,ans:fbAns,skip:fbSkip,again:()=>endGo('again'),lobby:()=>endGo('lobby'),
  react:e=>fbLoc?floatR(e,d.players[me].name):react(e),mute:toggleMute,muted:()=>mute,exit:()=>{if(fbLoc){fbLoc=null;N1V.hide();musicSet('lobby')}else if(!room)N1V.hide();else leave()}}}
 function fbCoins(d){if(fbLoc)return;const m=d.fb,key=room+'|f'+m.t0;if(localStorage.getItem('jb_fbk')===key)return;localStorage.setItem('jb_fbk',key);const P=d.players,s=ldS(),mx=Math.max(0,...Object.values(P).map(p=>p.score||0)),mine=P[me]?.score||0,w=mine>0&&mine===mx,base=20+(w?150:0),vp=isVip(s);s.kdw=(s.kdw||0)+(w?1:0);s.kdn=(s.kdn||0)+1;if(vp)s.bonus=(s.bonus||0)+base;setTimeout(()=>toast('🪙 +'+(vp?base*2:base)+' عملة'),3000);svS(s);renderProfile()}
 function fbLobbyHtml(d){const m=d.fb,P=d.players,ids=fbIds(d),host=d.host===me,sel=(m.sel||[]).filter(k=>N1T.includes(k)),N=[5,8,10,15].includes(m.N)?m.N:8;
@@ -5648,7 +5664,7 @@ const zfCards=(sel,fn)=>`<div class="gm">${ZSIM.GEN.map((g,i)=>`<button type="bu
 const ZFRULES='<ol class="zf4"><li><b>امشِ وجمّع</b>اسحب إصبعك، واللي بتمر جنبه من الجنود بينضم إلك.</li><li><b>اكسر الأضعف</b>اهجم على جيش أصغر من جيشك. لما تكسر قائده بيصير هو وجنوده معك.</li><li><b>انكسرت؟ ما بتطلع</b>بتلعب مع اللي كسرك 25 ثانية، وبعدها اكبس «تحرّر» وارجع قائد ومعك نص الجنود اللي حواليك.</li><li><b>مين بيفوز؟</b>صاحب أكبر جيش لما يخلص الوقت.</li></ol><p class="zf4n">الحصون بتبعت جنود للي بيحتلها.</p>';
 MS.zahf={v:.4,d:()=>ZSIM.S?.hour?.155:.2,f:(i,t,d)=>{const p='D-TTD-T-D-TTD-TT'[i%16];if(p==='D'){mn(88,t,.26,'sine',.3,{sl:40})}else if(p==='T')mn(310,t,.05,'triangle',.09,{sl:180});if(!(i&31))mn(MF(38),t,d*30,'sawtooth',.045,{a:.8,lp:420});const m=[62,63,66,67,69,67,66,63,62,0,66,63,62,0,58,60][(i>>1)&15];if(!(i&1)&&((i>>5)&1)&&m)mn(MF(m),t,d*1.8,'triangle',.05,{a:.03,lp:1500})}};
 window.createZF=async()=>{if(!(await ensureAuth()))return;const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً 👤')}localStorage.setItem('jb_name',name);const code=await freeCode(),pub=!!$('pubZF')?.checked;
- await putRoom(code,{host:me,pub,type:'zf',state:'kd',rd:0,players:{[me]:fbProfile(name)},zf:{ph:'lobby',D:180,g:{[me]:zfPick}}});listen(code)};
+ await putRoom(code,{host:me,pub,vt:'zf',state:'lobby',rd:0,players:{[me]:fbProfile(name)},zf:{ph:'lobby',D:180,g:{[me]:zfPick}}});listen(code)};
 window.zfGen=i=>{zfPick=i;try{localStorage.setItem('jb_zfg',i)}catch(e){}fx('tap');if(data?.type==='zf')setOwn('zf/g',i).catch(e=>toast(netErr(e)));else zfPractice()};
 window.zfSet=v=>{if(data?.type==='zf'){if(data.host===me)update(R(),{'zf/D':v})}else{zfDur=v;zfPractice()}};
 window.zfGo=async()=>{const d=data;if(!d||d.type!=='zf'||d.host!==me||d.zf.ph==='play'||zfBusy)return;zfBusy=1;try{const ids=zfIds(d).filter(p=>!d.players[p].off),L=zfRoster(ids.map(u=>({u,n:d.players[u].name,g:d.zf.g?.[u]??rnd(4),a:d.players[u].av||1,f:oxOn(d.players[u].fr)?d.players[u].fr:null,np:oxOn(d.players[u].np)?d.players[u].np:null})));await update(R(),{'zf/ph':'play','zf/L':L,'zf/sd':1+rnd(1e6),'zf/t0':now()+6000,'zf/h':me,'zf/s':null,'zf/i':null,'zf/res':null})}catch(e){toast(netErr(e))}finally{zfBusy=0}};
@@ -5657,7 +5673,7 @@ function zfOpen(d){const m=d.zf,key=room+'|'+m.t0;if(ZG.key===key)return;musicSe
  ZG.open({key,seed:m.sd,D:m.D||180,t0:m.t0,now,me:L.findIndex(x=>x.u===me),live:m.h===me&&!m.s,L:L.map(x=>({n:x.n,g:x.g|0,bot:!!x.bot,av:zfAv(x.a),fr:x.f||'',np:x.np||''})),
   publish:s=>{if(data?.zf?.h===me&&data.zf.ph==='play')set(R('zf/s'),s).catch(e=>{if(isPerm(e)&&!window.__zfPerm){window.__zfPerm=1;toast('تحتاج قواعد Firebase إلى السماح بتحديث الغرفة')}})},send:s=>set(R(zfAlt?'players/'+me+'/zi':'zf/i/'+me),s).catch(e=>{if(isPerm(e))zfAlt=1}),
   over:r=>update(R(),{'zf/ph':'end','zf/res':r}).catch(e=>toast(netErr(e))),toggleMute,muted:()=>mute,exit:()=>{ZG.close();leave()},share:zfShare,
-  again:()=>{ZG.close();musicSet('lobby');zfSeen=key;if(data?.host===me&&data.zf.ph==='end')update(R(),{'zf/ph':'lobby','zf/s':null,'zf/i':null});else if(data)zfSnap(data)}})}
+  host:()=>data?.host===me,again:()=>endGo('again'),lobby:()=>endGo('lobby')})}
 const zfShare=t=>{if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard?.writeText(t);toast('انتسخت النتيجة')}};
 /* تحديثات المعركة بتيجي كثير بالثانية، فإلها طريق سريع لحالها */
 function zfFast(d){const m=d.zf;if(m?.ph!=='play'||ZG.key!==room+'|'+m.t0)return false;const L=arrOf(m.L);
@@ -5670,7 +5686,7 @@ function zfLobbyHtml(d){const m=d.zf,P=d.players,ids=zfIds(d),host=d.host===me,D
 function zfSnap(d){const m=d.zf||{ph:'lobby'};show('zf');$('skipBtn').classList.add('hidden');$('sub').textContent='زحف';const k=room+'|'+m.t0;
  if(m.ph==='play'&&arrOf(m.L).some(x=>x.u===me)){$('zfBody').innerHTML='';zfKey='';zfOpen(d);zfFast(d);return}
  if(m.ph==='end'&&zfSeen!==k&&arrOf(m.L).some(x=>x.u===me)&&m.res){zfCoins(d);if(ZG.key===k){ZG.finish(arrOf(m.res));musicSet('lobby');return}}
- if(ZG.on&&!(ZG.st?.over&&m.ph!=='play'))ZG.close();
+ if(ZG.on&&!(ZG.st?.over&&m.ph==='end'))ZG.close();
  if(!ZG.on)musicSet('lobby');const key=JSON.stringify([room,m.ph,m.D,m.g,d.pub,d.host,d.players]);if(key!==zfKey){zfKey=key;$('zfBody').innerHTML=zfLobbyHtml(d);ZGFX.load().catch(()=>{});if(m.g?.[me]==null)setOwn('zf/g',zfPick).catch(()=>{})}}
 /* إذا المضيف طلع أو علّق، أول لاعب متصل بيستلم المعركة */
 setInterval(()=>{const d=data,m=d?.zf;if(d?.type!=='zf'||m?.ph!=='play'||!ZG.on)return;if(m.h===me){if(!ZG.live&&ZG.R&&m.s){ZG.net(m.s);ZG.setLive(true)}return}if(!ZG.st?.first)return;const L=arrOf(m.L),h=d.players[m.h],c=L.filter(x=>x.u&&x.u!==m.h&&d.players[x.u]&&!d.players[x.u].off).map(x=>x.u).sort(),k=c.indexOf(me);if(k<0)return;const age=ZG.age;if(age>(!h||h.off?1500:4500)+k*3000){m.h=me;update(R(),{'zf/h':me}).catch(()=>{});ZG.setLive(true)}},500);
@@ -5678,21 +5694,21 @@ setInterval(()=>{const d=data,m=d?.zf;if(d?.type!=='zf'||m?.ph!=='play'||!ZG.on)
 window.zfPractice=go=>{if(room)return toast('أنت داخل غرفة أصلاً');let o=$('zfMenu');if(go===0){o?.remove();return}
  if(!go){if(!o){o=document.createElement('div');o.id='zfMenu';o.className='zfm';o.setAttribute('role','dialog');o.setAttribute('aria-label','زحف: تدريب');document.body.append(o)}const y=o.scrollTop;o.innerHTML=`<div class="nl zfl"><div class="hd"><h2>زحف</h2><p>إنت ضد 7 جنرالات كمبيوتر</p></div><h3>كيف بتلعب</h3>${ZFRULES}<h3>اختار جنرالك</h3>${zfCards(zfPick,'zfGen')}<h3>مدة المعركة</h3><div class="sg">${ZFD.map(([v,t])=>`<button class="${zfDur===v?'on':''}" onclick="zfSet(${v})">${t}</button>`).join('')}</div><button class="go" onclick="zfPractice(1)">ابدأ الزحف</button><button class="g2" onclick="zfPractice(0)">رجوع</button></div>`;o.scrollTop=y;ZGFX.load().catch(()=>{});return}
  o?.remove();const L=zfRoster([{u:me,n:$('playerName')?.value.trim()||'أنت',g:zfPick,a:AV,f:oxOn(EQ().fr)?EQ().fr:null,np:oxOn(EQ().np)?EQ().np:null}]);musicSet('zahf');const back=()=>{ZG.close();musicSet('lobby')};
- ZG.open({solo:1,key:'solo',seed:1+rnd(1e6),D:zfDur,now,me:L.findIndex(x=>x.u===me),live:true,L:L.map(x=>({n:x.n,g:x.g,bot:!!x.bot,av:zfAv(x.a),fr:x.f||'',np:x.np||''})),over:r=>{ZG.finish(r);musicSet('lobby')},toggleMute,muted:()=>mute,exit:back,again:()=>{back();zfPractice(1)},share:zfShare})};
+ ZG.open({solo:1,key:'solo',seed:1+rnd(1e6),D:zfDur,now,me:L.findIndex(x=>x.u===me),live:true,L:L.map(x=>({n:x.n,g:x.g,bot:!!x.bot,av:zfAv(x.a),fr:x.f||'',np:x.np||''})),over:r=>{ZG.finish(r);musicSet('lobby')},toggleMute,muted:()=>mute,exit:back,again:()=>{back();zfPractice(1)},lobby:()=>{back();zfPractice()},share:zfShare})};
 
 /* ====== الغرفة العامة لكل الألعاب: نفس الغرفة ونفس الناس، والمضيف بيبدّل اللعبة متى ما بده ====== */
 const HUBG={jb:['ألعاب الجمعة','3 لـ 8 لاعبين',3],kd:['مملكة المعلومات','2 أو 3 بيلعبوا، والباقي بيتفرجوا',2],fl:['ساعة الحسم','2 لـ 8 لاعبين',2],fb:['رقم 1','2 لـ 8 لاعبين',2],zf:['زحف','1 لـ 8 لاعبين',1]},HUBK=Object.keys(HUBG);
 const hubArt=k=>O6ART[k]||'';
 const hubNew=g=>({kd:{map:'world',R:4,cat:'all',ph:'lobby'},fl:{ph:'lobby',md:'duel',T:60},fb:{ph:'lobby',N:8},zf:{ph:'lobby',D:180}})[g];
 window.createHub=async()=>{if(!(await ensureAuth()))return;const name=$('playerName').value.trim();if(!name){openSheet('me');return toast('اكتب اسمك أولاً')}localStorage.setItem('jb_name',name);const code=await freeCode(),pub=!!$('pubHUB')?.checked;
- await putRoom(code,{host:me,pub,hub:1,type:'hub',state:'kd',rd:0,players:{[me]:{...fbProfile(name),kv:3}}});listen(code)};
+ await putRoom(code,{host:me,pub,hub:1,vt:'hub',state:'lobby',rd:0,players:{[me]:{...fbProfile(name),kv:3}}});listen(code)};
 /* في مباراة شغّالة هسا؟ */
 const hubLive=d=>{const t=d.type;if(t==='hub')return false;if(['kd','fl','fb','zf'].includes(t))return !['lobby','end',undefined].includes(d[t]?.ph);return !['lobby','results',undefined].includes(d.state)};
 const hubNow=d=>d.type==='hub'?'':['kd','fl','fb','zf'].includes(d.type)?d.type:'jb';
 let hubBusy=0;
 window.hubGo=async(g,sure)=>{const d=data;if(!d||d.host!==me||hubBusy||(g&&!HUBG[g]))return;
  if(!sure&&hubLive(d))return hubSheet(g||'hub');hubClose();if(g&&g===hubNow(d)&&!hubLive(d))return;hubBusy=1;
- const u={hub:1,type:g==='jb'?null:g||'hub',state:g==='jb'?'lobby':'kd',rd:0};
+ const u={hub:1,type:null,vt:g==='jb'?null:g||'hub',state:'lobby',rd:0};
  for(const k of ['kd','fl','fb','zf','coldOnly','answers','votes','skip','target','prompt','cold','cham','ord','gv','rx','tq','ti','sr','sc','stgAt','sAt','gs','gc','scn','pg','deadline','revealAt','showAt'])u[k]=null;
  if(g&&g!=='jb')u[g]=hubNew(g);if(g==='jb'){u.mode=d.sel?.length?'custom':'rand';u.n=d.n||5;u.game='ending'}
  for(const p of Object.keys(d.players||{}))if(d.players[p]?.name)for(const [k,v] of [['score',0],['kv',3],['mv',null],['zi',null],['hv',null]])u[`players/${p}/${k}`]=v;
@@ -5702,6 +5718,23 @@ window.hubPick=g=>{const d=data;if(!d)return;if(d.host===me)return hubGo(g);cons
 const hubCards=(d,fn)=>{const n=liveN(d.players),P=Object.entries(d.players||{}).filter(([,p])=>p?.name),cur=hubNow(d);return HUBK.map(k=>{const [t,s,mn]=HUBG[k],v=P.filter(([,p])=>p.hv===k);return `<button type="button" class="hb-g ${k===cur?'cur':''} ${v.some(([i])=>i===me)?'my':''}" onclick="${fn}('${k}')"><img src="${hubArt(k)}" alt=""><span><b>${t}</b><small>${n<mn?`ناقصكم ${mn-n===1?'لاعب':mn-n+' لاعبين'}`:s}</small></span>${v.length?`<em>${v.map(([,p])=>`<i title="${esc(p.name)}">${SK3(p,24)}</i>`).join('')}</em>`:''}</button>`}).join('')};
 const hubPeople=(d,extra=()=>'')=>Object.entries(d.players||{}).filter(([,p])=>p?.name).map(([i,p])=>`<div class="hb-p ${p.off?'off':''}">${SK3(p,58)}<b>${NP(p)}</b><small>${i===d.host?'المضيف':p.off?'غير متصل':i===me?'إنت':'موجود'}</small>${extra(i)}</div>`).join('');
 let hubKey='';
+/* آخر كل لعبة: إعادة نفس اللعبة فوراً أو رجوع للوبي. المضيف بينفّذ، والضيف كبسته بتوصل للمضيف كطلب */
+let endT=0;const ENDW={again:'إعادة اللعب',lobby:'الرجوع للوبي'},seenPa={};
+window.endGo=async k=>{if(!ENDW[k]||Date.now()-endT<900)return;endT=Date.now();$('endChip')?.classList.remove('on');const re=k==='again';
+ if(!room){
+  if(kdLoc){const n=Object.keys(kdLoc.d.players).length-1;if(re)return kdPractice(n);kdLoc=null;musicSet('lobby');return kdPractice()}
+  if(flLoc){const n=flIds(flLoc.d).length-1;if(re)return flPractice(n);flLoc=null;musicSet('lobby');return flPractice()}
+  if(fbLoc){const n=fbIds(fbLoc.d).length-1;if(re)return fbPractice(n);fbLoc=null;musicSet('lobby');return fbPractice()}return}
+ const d=data;if(!d)return;const t=d.type;
+ try{
+  if(d.host!==me){if(d.players?.[d.host]?.off)return endChip('المضيف مش متصل هسا. استنّوه يرجع أو اعملوا غرفة جديدة');await set(R('players/'+me+'/pa'),{v:k,t:now()});return endChip('وصل طلبك للمضيف: '+ENDW[k])}
+  if(re){if(t==='kd')return await kdGo();if(t==='fl')return await flGo();if(t==='fb')return await fbGo();if(t==='zf')return await zfGo();
+   if(d.state!=='results')return;if(Object.values(d.players||{}).filter(p=>p?.name).length<3)return toast('لازم 3 لاعبين على الأقل. ارجعوا للوبي وادعوا حدا');return await begin(1,0,1)}
+  if(d.hub)return await hubGo('');if(t==='kd')return await kdLobby();if(t==='fl')return await flLobby();if(t==='fb')return await fbLobby();
+  if(t==='zf')return await update(R(),{'zf/ph':'lobby','zf/s':null,'zf/i':null});return await backToLobby()
+ }catch(e){toast(netErr(e))}};
+let endCT=0;const endChip=t=>{let e=$('endChip');if(!e){e=document.createElement('div');e.id='endChip';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.classList.add('on');clearTimeout(endCT);endCT=setTimeout(()=>e.classList.remove('on'),7000)};
+const endAsks=d=>{for(const [p,x] of Object.entries(d.players||{})){const q=x?.pa;if(!q||p===me||seenPa[p]===q.t)continue;seenPa[p]=q.t;if(ENDW[q.v]&&q.t>now()-8000){endChip(`${x.name} طالب ${ENDW[q.v]}`);fx('vote',[30])}}};
 function hubSnap(d){show('hub');$('skipBtn').classList.add('hidden');$('sub').textContent='غرفة كل الألعاب';musicSet('lobby');const host=d.host===me,key=JSON.stringify([room,d.pub,d.host,d.players]);if(key===hubKey)return;hubKey=key;
  const n=Object.values(d.players||{}).filter(p=>p?.name).length;
  $('hubBody').innerHTML=`<div class="hb-top"><div><small>كود الغرفة</small><b class="hb-code">${esc(room)}</b></div><button type="button" onclick="copyInvite()">ابعت رابط الدعوة</button></div>
@@ -5720,7 +5753,7 @@ window.hubSheet=ask=>{const d=data;if(!d||d.host!==me)return;
 let hubLast='';function hubTurn(d){const g=room+'|'+(d.type||'jb');if(hubLast===g)return;const was=hubLast;hubLast=g;if(!was.startsWith(room+'|'))return;
  KX.hide();FLV.hide();N1V.hide();if(ZG.on)ZG.close();document.querySelectorAll('.intro,#ffOv').forEach(e=>e.remove());kdKey=flKey=fbKey=zfKey=hubKey='';lastSK='';lock='';hubClose();
  if(d.type!=='hub'&&d.host!==me)toast('صارت اللعبة: '+HUBG[hubNow(d)][0])}
-setInterval(()=>{const d=data,on=!!d&&d.host===me&&!window.__leaving&&d.type!=='hub'&&!d.coldOnly;hubBtn.classList.toggle('on',on);if(on)hubBtn.classList.toggle('sm',hubLive(d)||['kd','fl','fb','zf'].includes(d.type)&&d[d.type]?.ph==='end')},300);
+setInterval(()=>{const d=data,on=!!d&&d.host===me&&!window.__leaving&&d.type!=='hub'&&!d.coldOnly;hubBtn.classList.toggle('on',on);if(on)hubBtn.classList.toggle('sm',hubLive(d)||['kd','fl','fb','zf'].includes(d.type)&&d[d.type]?.ph==='end'||d.state==='results'&&d.rd>=(d.n||5));if(on)hubBtn.classList.toggle('lo',d.state==='results'&&d.rd>=(d.n||5))},300);
 /* المملكة لثلاثة بس: لو الغرفة أكبر، المضيف بيختار مين بيلعب والباقي بيتفرج */
 const kdSeats=d=>{const L=Object.keys(d.players||{}).filter(p=>d.players[p]?.name),s=arrOf(d.kd?.seat).filter(p=>L.includes(p)).slice(0,3);if(s.length>=2)return s;return [...L.filter(p=>!d.players[p].off),...L.filter(p=>d.players[p].off)].slice(0,3)};
 const kdIds=d=>{const s=arrOf(d.kd?.ps);return s.length?s.filter(p=>d.players[p]):Object.keys(d.players)};
@@ -6017,7 +6050,7 @@ function v3Save(k,v){try{localStorage.setItem('jb_v3_'+k,JSON.stringify(v))}catc
 function v3Fav(id){return v3Load('favorites_'+me,[]).includes(id)}
 window.v3ToggleFav=id=>{if(!arcId(id))return;let a=v3Load('favorites_'+me,[]);v3Save('favorites_'+me,a.includes(id)?a.filter(x=>x!==id):[...a,id]);arcSocial('friends');friendPreview()};
 window.v3FriendQuick=async id=>{if(!arcId(id))return;await arcSocial('friends');if(!arcOn())return;const b=$('arcSocialBody');b.insertAdjacentHTML('afterbegin',arcCard('العب مع صديقك',`<div class="v3-tools">${arcBtn('دعوة مباشرة',`arcInvite('${id}')`)}${arcBtn('انضم لغرفته العامة',`v3JoinFriend('${id}')`)}</div>`))};
-window.v3JoinFriend=async id=>{if(!arcId(id)||room)return arcMsg('اخرج من الغرفة الحالية أولاً');try{const p=(await get(ref(db,'publicRooms'))).val()||{};const profile=await arcGet('profiles/'+id);const candidates=Object.values(p).filter(x=>x&&x.hostName===profile.name&&/^\d{4}$/.test(String(x.code))&&x.cnt<x.mx).slice(0,20);let r=null;for(const x of candidates){const d=(await get(ref(db,'rooms/'+x.code))).val();if(d?.host===id&&d.pub&&(d.type?d[d.type]?.ph==='lobby':d.state==='lobby')){r=x;break}}if(!r)return arcMsg('ما في غرفة عامة متاحة لهذا الصديق. اطلب دعوة لغرفته الخاصة.');await joinPub(String(r.code));if(room==String(r.code))$('arcSocialDialog').close();else arcMsg('لم يتم الانضمام')}catch(e){arcFail(e)}};
+window.v3JoinFriend=async id=>{if(!arcId(id)||room)return arcMsg('اخرج من الغرفة الحالية أولاً');try{const p=(await get(ref(db,'publicRooms'))).val()||{};const profile=await arcGet('profiles/'+id);const candidates=Object.values(p).filter(x=>x&&x.hostName===profile.name&&/^\d{4}$/.test(String(x.code))&&x.cnt<x.mx).slice(0,20);let r=null;for(const x of candidates){const d=vtN((await get(ref(db,'rooms/'+x.code))).val());if(d?.host===id&&d.pub&&(d.hub?true:d.type?d[d.type]?.ph==='lobby':d.state==='lobby')){r=x;break}}if(!r)return arcMsg('ما في غرفة عامة متاحة لهذا الصديق. اطلب دعوة لغرفته الخاصة.');await joinPub(String(r.code));if(room==String(r.code))$('arcSocialDialog').close();else arcMsg('لم يتم الانضمام')}catch(e){arcFail(e)}};
 function v3FullCorrect(m,p){const q=m.Q,b=FBQ[q.ty]?.[q.i],a=q.a?.[p];if(!b||!a||!fbAnswerValid(q,a.v)||!Number.isFinite(a.t)||a.t<q.t0-1500||a.t>q.t0+FBT[q.ty][3]*1000+1000||(q.qid&&a.qid!==q.qid))return false;if(q.ty==='scr')return a.v.join('')===b[2];if(q.ty==='ord')return a.v.every((v,i)=>Number(v)===i);if(q.ty==='num')return a.v===b[2];return a.v===(q.ty==='odd'?b[3]:b[2])}
 function v3Record(s,g,sc,won,d){s.v3Career=s.v3Career||{};const r=s.v3Career[g]||(s.v3Career[g]={played:0,wins:0,best:0});r.played++;r.wins+=won?1:0;r.best=Math.max(r.best,Number(sc)||0);s.v3Rivals=s.v3Rivals||{};for(const [id,p] of Object.entries(d?.players||{})){if(id===me||!arcId(id)||!p?.name)continue;const x=s.v3Rivals[id]||(s.v3Rivals[id]={played:0,wins:0,name:p.name});x.played++;x.wins+=won?1:0;x.name=p.name}}
 function v3Rank(p){return p>=1200?'Legend':p>=700?'Diamond':p>=350?'Gold':p>=100?'Silver':'Bronze'}
@@ -6072,7 +6105,7 @@ let v4Selected='jb',v4View='week',v4Token=0;
 window.v4OpenCompetition=(mode='week')=>{if($('arcSocialDialog').open)$('arcSocialDialog').close();if(!$('sheet').classList.contains('hidden'))closeSheet();v4View=['week','month','record','pass'].includes(mode)?mode:'week';const d=$('v4Competition');if(!d.open)d.showModal();v4CompRender()};
 window.v4CompSelect=(k,t)=>{if(V4G[k])v4Selected=k;if(['week','month','record','pass'].includes(t))v4View=t;v4CompRender()};
 async function v4CompRender(){const d=$('v4Competition'),b=$('v4CompBody'),token=++v4Token,k=v4Selected,t=v4View;const s=ldS(),o=v4State(s),r=o.all[k]||v4Zero();$('v4CompTabs').innerHTML=['week','month','record','pass'].map((x,i)=>`<button class="${x===t?'':'secondary'}" onclick="v4CompSelect('${k}','${x}')">${['الأسبوع','الموسم','الأرقام','المكافآت'][i]}</button>`).join('');if(t==='pass'){b.innerHTML=v4Pass();return}const rk=v4Rank(r.points);b.innerHTML=`<div class="v4-pills">${V4KEYS.map(x=>`<button class="${x===k?'':'secondary'}" onclick="v4CompSelect('${x}','${t}')">${V4G[x][0]}</button>`).join('')}</div><section class="v4-panel"><div class="v4-eyebrow">${V4G[k][0]}</div><h3 style="color:${rk[2]}">${rk[0]} · ${r.points} نقطة تقدم</h3><p class="note">${t==='week'?left('w'):t==='month'?seasonKey():'أفضل النتائج المسجلة منذ V4'} · التصنيف ترفيهي وغير موثق من السيرفر</p><button onclick="v4Match('${k}')">العب مباراة عامة بهذه اللعبة ←</button><div id="v4Leaderboard"><p class="note">${arcOn()?'جاري تحميل القائمة…':'فعّل الأصدقاء للمشاركة في الترتيب العام.'}</p></div>${arcOn()?'':'<button class="secondary" onclick="document.getElementById(\'v4Competition\').close();arcSocial(\'rank\')">تفعيل المشاركة</button>'}</section>`;if(!arcOn())return;try{await v4Publish();const [rs,ps]=await Promise.all([arcDeadline(get(v4ref('ranks'))),arcGet('profiles')]);if(token!==v4Token||!d.open)return;const rows=Object.entries(rs.val()||{}).filter(([id])=>ps[id]?.name).map(([id,x])=>{const q=x[k]||{};return{id,name:ps[id].name,score:t==='week'?(q.week===WEEKK()?q.weekPoints:0):t==='month'?(q.month===seasonKey()?q.monthPoints:0):q.best}}).filter(x=>Number.isFinite(x.score)&&x.score>0).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,20);$('v4Leaderboard').innerHTML=rows.map((x,i)=>`<div class="v4-leader"><span>${i+1}</span><b>${esc(x.name)}${x.id===me?' (أنت)':''}</b><strong>${x.score}</strong></div>`).join('')||'<p class="note">لا نتائج منشورة لهذه الفترة.</p>'}catch(_){if(token===v4Token&&$('v4Leaderboard'))$('v4Leaderboard').innerHTML='<p class="note">تعذر تحميل الترتيب. تحقق من قواعد boxV4 والاتصال.</p>'}}
-let v4MatchBusy=false;window.v4Match=async k=>{if(!V4G[k]||room||v4MatchBusy)return;if(!arcName()){$('v4Competition').close();openSheet('me');return toast('اكتب اسمك أولاً')}v4MatchBusy=true;try{if(!await ensureAuth())return;const list=Object.values((await arcDeadline(get(ref(db,'publicRooms')))).val()||{}).filter(x=>x&&x.type===k&&/^\d{4}$/.test(String(x.code))&&x.cnt<x.mx&&now()-x.ts<7200000).sort((a,b)=>b.cnt-a.cnt);$('v4Competition').close();for(const q of list){await joinPub(String(q.code));if(room)return}const cb=$(V4G[k][3]);if(cb)cb.checked=true;await window[V4G[k][2]]()}catch(e){toast(netErr(e))}finally{v4MatchBusy=false}};
+let v4MatchBusy=false;window.v4Match=async k=>{if(!V4G[k]||room||v4MatchBusy)return;if(!arcName()){$('v4Competition').close();openSheet('me');return toast('اكتب اسمك أولاً')}v4MatchBusy=true;try{if(!await ensureAuth())return;const list=Object.values((await arcDeadline(get(ref(db,'publicRooms')))).val()||{}).filter(x=>x&&pubK(x)===k&&/^\d{4}$/.test(String(x.code))&&x.cnt<x.mx&&now()-x.ts<7200000).sort((a,b)=>b.cnt-a.cnt);$('v4Competition').close();for(const q of list){await joinPub(String(q.code));if(room)return}const cb=$(V4G[k][3]);if(cb)cb.checked=true;await window[V4G[k][2]]()}catch(e){toast(netErr(e))}finally{v4MatchBusy=false}};
 const V4GIFT={v4Friend:'إطار الصداقة',v4Thanks:'شارة التقدير'};
 async function v4Friends(){const [inc,out]=await Promise.all([arcGet('requests/'+me),arcGet('out/'+me)]),sent=await Promise.all(Object.keys(out).filter(arcId).map(async id=>[id,await arcGet('requests/'+id+'/'+me)]));return [...new Set([...Object.keys(inc).filter(id=>inc[id]?.status==='accepted'),...sent.filter(x=>x[1]?.status==='accepted').map(x=>x[0])])].filter(arcId)}
 window.v4OpenGifts=async()=>{if(!$('sheet').classList.contains('hidden'))closeSheet();const d=$('v4Gifts');if(!d.open)d.showModal();const b=$('v4GiftBody');b.innerHTML='<p class="note">جاري تحميل الهدايا…</p>';if(!arcOn()){b.innerHTML='<p>فعّل الأصدقاء أولًا لإرسال الهدايا.</p><button onclick="document.getElementById(\'v4Gifts\').close();arcSocial(\'friends\')">الأصدقاء</button>';return}try{const [ids,profiles,inbox]=await Promise.all([v4Friends(),arcGet('profiles'),arcDeadline(get(v4ref('gifts/'+me)))]);const s=ldS(),received=Object.entries(inbox.val()||{}).filter(([from])=>arcId(from)).flatMap(([from,x])=>Object.keys(x||{}).filter(k=>V4GIFT[k]).map(k=>({from,k})));b.innerHTML=`<p class="note">هدايا تجميلية مجانية مرة واحدة لكل نوع ولكل صديق. لا نقل للعملات أو العناصر المدفوعة.</p><h3>وصلتك (${received.length})</h3>${received.map(({from,k})=>`<div class="v4-reward"><span class="v4-medal">✦</span><div><b>${V4GIFT[k]}</b><small>من ${esc(profiles[from]?.name||'صديق')}</small></div>${arrOf(s.own).includes(k)?`<button class="secondary" onclick="v4Equip('${k}');v4OpenGifts()">${s.eq?.[V4REW[k][1]]===k?'إزالة':'تجهيز'}</button>`:`<button onclick="v4AcceptGift('${from}','${k}')">استلام</button>`}</div>`).join('')||'<p class="note">لا هدايا بعد.</p>'}<h3>إهداء صديق</h3>${ids.map(id=>`<div class="v4-reward"><div><b>${esc(profiles[id]?.name||'صديق')}</b></div><button onclick="v4SendGift('${id}','v4Friend')">إطار</button><button class="secondary" onclick="v4SendGift('${id}','v4Thanks')">شارة</button></div>`).join('')||'<p class="note">أضف صديقًا أولًا.</p>'}`}catch(_){b.innerHTML='<p>تعذّر التحميل. تحقق من قواعد boxV4 الجديدة.</p>'}};
@@ -6228,6 +6261,897 @@ window.__oxaMysteryReady=true;
 const V9Draw=["بطريق يبيع مظلات في الصحراء", "روبوت يخاف من الكهرباء", "قطة تدير اجتماع مجلس الإدارة", "حوت يشارك بسباق دراجات", "سلحفاة تعمل سائق سباق", "موزة تفوز بكأس كرة القدم", "دجاجة تفتح مطعم بيتزا", "فيل يحمل مظلة صغيرة", "رائد فضاء يزرع وردة على القمر", "ضفدع يلقي نشرة الأخبار", "دب يقرأ خريطة في المكتبة", "سمكة تلبس خوذة سباق", "جمل يلعب الشطرنج", "فراشة ترسم لوحة ضخمة", "بومة تحل امتحان رياضيات", "ثعلب يتعلم ركوب الأمواج", "أخطبوط يعزف البيانو", "زرافة تطبخ حساءً", "كلب يفتح محل نظارات", "أرنب يقود قطار ألعاب"];
 const V9Facts=[["علوم","سهل","أي عضو يضخ الدم في الجسم؟","القلب","الرئة","الكبد","المعدة"],["علوم","سهل","ما الغاز الذي تطلقه النباتات في عملية البناء الضوئي؟","الأكسجين","الهيليوم","النيتروجين","الأرجون"],["علوم","سهل","ما وحدة قياس شدة التيار الكهربائي؟","الأمبير","الفولت","الواط","الجول"],["علوم","متوسط","ما العنصر الذي رمزه K؟","البوتاسيوم","الكالسيوم","الكربون","الكريبتون"],["علوم","متوسط","ما نوع العدسة التي تجمع الأشعة المتوازية؟","المحدبة","المقعرة","المستوية","الأسطوانية فقط"],["علوم","متوسط","أي جزء من الخلية يصنع معظم ATP أثناء التنفس الهوائي؟","الميتوكوندريا","النوية","جهاز غولجي","الجدار الخلوي"],["علوم","صعب","ما وحدة قياس التردد في النظام الدولي؟","الهرتز","الباسكال","التسلا","الكولوم"],["علوم","صعب","ما العدد الذري للكبريت؟","16","14","18","20"],["علوم","صعب","أي رابطة تصل بين الأحماض الأمينية في البروتين؟","الببتيدية","الأيونية فقط","الغليكوسيدية","الفوسفوديسترية"],["علوم","صعب","ما اسم تحول المادة من الحالة الصلبة إلى الغازية مباشرة؟","التسامي","التكاثف","التجمد","الانصهار"],["جغرافيا","سهل","ما عاصمة سلطنة عمان؟","مسقط","صحار","صلالة","نزوى"],["جغرافيا","سهل","في أي قارة تقع تشيلي؟","أمريكا الجنوبية","آسيا","أوروبا","أفريقيا"],["جغرافيا","متوسط","أي مضيق يفصل بين المغرب وإسبانيا؟","جبل طارق","باب المندب","هرمز","البوسفور"],["جغرافيا","متوسط","ما عاصمة كينيا؟","نيروبي","أكرا","كيغالي","كمبالا"],["جغرافيا","متوسط","أي دولة تحد البرتغال براً؟","إسبانيا","فرنسا","إيطاليا","بلجيكا"],["جغرافيا","صعب","ما عاصمة أوروغواي؟","مونتيفيديو","ليما","سانتياغو","أسونسيون"],["جغرافيا","صعب","أي بحر يقع بين شبه الجزيرة الإيطالية والبلقان؟","الأدرياتيكي","البلطيق","بحر الشمال","الكاريبي"],["جغرافيا","صعب","ما عاصمة سلوفينيا؟","ليوبليانا","براتيسلافا","زغرب","بودابست"],["تاريخ","سهل","في أي دولة قامت حضارة الفراعنة؟","مصر","اليونان","الصين","الهند"],["تاريخ","متوسط","في أي عام سقط جدار برلين؟","1989","1979","1995","2001"],["تاريخ","متوسط","من مؤلف المقدمة الشهيرة في علم العمران؟","ابن خلدون","ابن سينا","الفارابي","الرازي"],["تاريخ","صعب","في أي عام وقعت معركة عين جالوت؟","1260","1187","1258","1291"],["تاريخ","صعب","في أي عام انتهت الدولة الأموية في دمشق؟","750","661","800","900"],["رياضة","سهل","كم لاعباً يبدأ المباراة لكل فريق كرة قدم؟","11","9","10","12"],["رياضة","متوسط","أي دولة استضافت كأس العالم 2002 مع كوريا الجنوبية؟","اليابان","الصين","أستراليا","تايلاند"],["رياضة","متوسط","أين أقيمت أول دورة أولمبية حديثة عام 1896؟","أثينا","باريس","روما","لندن"],["رياضة","صعب","من فاز بكأس العالم لكرة القدم عام 1998؟","فرنسا","البرازيل","ألمانيا","إيطاليا"],["رياضة","صعب","أي منتخب فاز بكأس آسيا 2007؟","العراق","السعودية","اليابان","إيران"],["رياضة","متوسط","من فاز بكأس العالم لكرة القدم 1978؟","الأرجنتين","هولندا","ألمانيا","البرازيل"],["الأردن والعالم العربي","سهل","في أي مدينة يقع المدرج الروماني الشهير في الأردن؟","عمّان","العقبة","إربد","الكرك"],["الأردن والعالم العربي","متوسط","ما عاصمة موريتانيا؟","نواكشوط","باماكو","الرباط","داكار"],["الأردن والعالم العربي","متوسط","أي مدينة أردنية ساحلية على البحر الأحمر؟","العقبة","مادبا","الطفيلة","عجلون"],["الأردن والعالم العربي","صعب","في أي دولة تقع مدينة غدامس التاريخية؟","ليبيا","الجزائر","تونس","المغرب"],["الأردن والعالم العربي","صعب","أي مضيق يربط البحر الأحمر بخليج عدن؟","باب المندب","هرمز","جبل طارق","الدردنيل"],["ثقافة عامة","سهل","كم ضلعاً للمسدس؟","6","5","7","8"],["ثقافة عامة","متوسط","من رسم لوحة ليلة النجوم؟","فنسنت فان غوخ","بابلو بيكاسو","كلود مونيه","سلفادور دالي"],["ثقافة عامة","متوسط","ما اللغة الرسمية في البرازيل؟","البرتغالية","الإسبانية","الفرنسية","الإيطالية"],["ثقافة عامة","صعب","ما اسم العلم الذي يدرس الزلازل؟","علم الزلازل","علم الفلك","علم الحشرات","علم المناخ"],["ثقافة عامة","صعب","كم بتاً في البايت وفق التعريف الشائع الحديث؟","8","4","16","32"],["فن وترفيه","سهل","ما اسم الصبي الذي يرافق وودي في أفلام Toy Story؟","آندي","هاري","ماكس","بيتر"],["فن وترفيه","متوسط","أي آلة موسيقية تحتوي على مفاتيح ومطارق تضرب الأوتار؟","البيانو","الناي","الطبلة","البوق"],["فن وترفيه","صعب","من كتب رواية حول العالم في ثمانين يوماً؟","جول فيرن","فيكتور هوغو","تشارلز ديكنز","مارك توين"],["حساب وذكاء","سهل","ما ناتج 17 + 28؟","45","43","44","46"],["حساب وذكاء","متوسط","كم زاوية داخلية للمثمن؟","8","6","7","9"],["حساب وذكاء","صعب","كم مجموع زوايا خماسي الأضلاع بالدرجات؟","540","360","720","900"],["حساب وذكاء","صعب","ما العدد الأولي بين هذه الأعداد؟","97","91","93","99"]];
 {const nrm=x=>String(x).replace(/[\sً-ْ؟?!.،,:]/g,'');const seen=new Set(KINGDOM_BANK.map(q=>nrm(q.question)));let id=KINGDOM_BANK.length;for(const [cat,d,q,a,...wrong] of V9Facts){if(seen.has(nrm(q)))continue;const options=[a,...wrong];const k=Array.from(q).reduce((n,ch)=>(n+ch.charCodeAt(0))%4,0);options.splice(0,1);options.splice(k,0,a);const v={id:'V9K'+(++id),type:'mcq',category:cat,difficulty:d,question:q,options,correctIndex:k,answer:a,ex:'الإجابة الصحيحة: '+a};KINGDOM_BANK.push(v);KDB.push(v);seen.add(nrm(q))}for(let i=0;i<36;i++){const a=12+i*3,b=3+i%7,q=`كم ناتج ${a} × ${b}؟`;if(seen.has(nrm(q)))continue;KINGDOM_BANK.push({id:'V9N'+i,type:'numeric',category:'حساب وذكاء',difficulty:i<12?'سهل':i<24?'متوسط':'صعب',question:q,answer:a*b,unit:'',ex:`${a} × ${b} = ${a*b}`});}}
+/* دفعة أسئلة كبيرة: صعوبة|سؤال|الجواب|غلط|غلط|غلط، والرقمي: صعوبة|سؤال|الرقم|الوحدة */
+/* 11 سؤال قديم كان ناقصهم خيارات */
+for(const [t,o] of Object.entries({"كم عدد أرجل العنكبوت؟": ["6", "8", "10", "12"], "في أي قارة يقع معظم مساحة مصر؟": ["آسيا", "أفريقيا", "أستراليا", "أوروبا"], "كم لاعباً لكل فريق داخل ملعب كرة السلة؟": ["5", "6", "7", "11"], "على أي بحر تقع مدينة العقبة الأردنية؟": ["البحر المتوسط", "بحر العرب", "البحر الأحمر", "البحر الأسود"], "ما ناتج 12 × 12؟": ["124", "144", "132", "156"], "كم عدد الأسنان الدائمة عند الإنسان البالغ عادة؟": ["28", "30", "32", "36"], "في أي معركة انهزم نابليون هزيمته الأخيرة عام 1815؟": ["أوسترليتز", "بورودينو", "لايبزيغ", "واترلو"], "أي بحر شعري تفعيلاته: فعولن مفاعيلن فعولن مفاعيلن؟": ["البسيط", "الطويل", "الكامل", "الوافر"], "كم لقباً لدوري أبطال أوروبا حققه ريال مدريد حتى نهاية 2024؟": ["12", "13", "14", "15"], "من مؤلف رواية «مئة عام من العزلة»؟": ["بابلو نيرودا", "غابرييل غارسيا ماركيز", "ماريو بارغاس يوسا", "إيزابيل الليندي"], "أي مدينة أثرية أردنية تُلقّب بـ«بومبي الشرق»؟": ["البترا", "جرش", "عجلون", "أم قيس"]})){const q=KINGDOM_BANK.find(x=>x.question===t);if(q){q.options=o;q.correctIndex=o.indexOf(q.answer)}}
+window.__kdRet=new Set(["كم يوماً في السنة الكبيسة؟", "كم حرفاً في الأبجدية العربية؟", "كم كوكباً في المجموعة الشمسية؟", "في أي عام نزل الإنسان على القمر لأول مرة؟", "في أي عام افتُتحت قناة السويس للملاحة؟", "كم مفتاحاً في البيانو القياسي؟", "ما اسم تحول المادة من الحالة الصلبة إلى الغازية مباشرة؟", "أي آلة موسيقية تحتوي على مفاتيح ومطارق تضرب الأوتار؟", "من كتب رواية حول العالم في ثمانين يوماً؟"]);
+{let cat='';for(const l of `#جغرافيا
+1|ما أكبر قارات العالم مساحة؟|آسيا|أفريقيا|أمريكا الشمالية|أوروبا
+1|ما أصغر قارات العالم مساحة؟|أستراليا|أوروبا|أنتاركتيكا|أمريكا الجنوبية
+1|ما أكبر دولة في العالم مساحة؟|روسيا|كندا|الصين|الولايات المتحدة
+1|ما أصغر دولة في العالم مساحة؟|الفاتيكان|موناكو|سان مارينو|مالطا
+1|ما أعلى قمة جبلية في العالم؟|إيفرست|كي 2|كليمنجارو|مون بلان
+2|في أي دولة يقع جبل كليمنجارو؟|تنزانيا|كينيا|إثيوبيا|أوغندا
+1|ما أكبر محيطات العالم؟|الهادئ|الأطلسي|الهندي|المتجمد الشمالي
+1|ما أكبر صحراء حارة في العالم؟|الصحراء الكبرى|الربع الخالي|كالاهاري|غوبي
+2|ما أكبر جزيرة في العالم؟|غرينلاند|مدغشقر|بورنيو|غينيا الجديدة
+3|لأي دولة تتبع جزيرة غرينلاند سياسياً؟|الدنمارك|النرويج|كندا|آيسلندا
+2|ما أعمق بحيرة في العالم؟|بايكال|فيكتوريا|تنجانيقا|سوبيريور
+2|في أي دولة تقع بحيرة بايكال؟|روسيا|منغوليا|كازاخستان|الصين
+2|أي نهر يمر في لندن؟|التايمز|السين|الراين|الدانوب
+2|أي نهر يمر في باريس؟|السين|اللوار|الرون|التايمز
+2|أي نهر يمر في روما؟|التيبر|البو|آرنو|الدانوب
+3|أي نهر يمر في موسكو ويحمل اسمها؟|موسكفا|الفولغا|الدون|نيفا
+2|ما أطول أنهار أوروبا؟|الفولغا|الدانوب|الراين|الدنيبر
+2|في أي دولة تقع مدينة إسطنبول؟|تركيا|اليونان|بلغاريا|قبرص
+1|ما الدولة التي شكلها على الخريطة يشبه الحذاء؟|إيطاليا|اليونان|كرواتيا|البرتغال
+2|أي دولة تقع في قارتي آسيا وأوروبا معاً؟|تركيا|إيران|أوكرانيا|باكستان
+2|ما المضيق الذي يفصل روسيا عن ألاسكا؟|بيرنغ|هرمز|ماجلان|ملقا
+2|أي قناة تصل المحيط الأطلسي بالهادئ؟|قناة بنما|قناة السويس|قناة كيل|قناة كورنث
+2|أي مضيق يصل الخليج العربي بخليج عُمان؟|هرمز|باب المندب|ملقا|الدردنيل
+3|أي مضيق يفصل جزيرة سومطرة عن شبه جزيرة الملايو؟|ملقا|سوندا|هرمز|تايوان
+2|أي سلسلة جبال تفصل تقليدياً أوروبا عن آسيا؟|الأورال|الألب|الكاربات|البرانس
+2|ما أعلى قمة في جبال الألب؟|مون بلان|ماترهورن|إلبروس|زوغشبيتسه
+2|في أي دولة يقع بركان فيزوف؟|إيطاليا|اليونان|إسبانيا|آيسلندا
+2|في أي دولة يقع جبل فوجي؟|اليابان|الصين|كوريا الجنوبية|الفلبين
+2|على حدود أي دولتين يقع جبل إيفرست؟|نيبال والصين|الهند وباكستان|الهند وبوتان|نيبال وبنغلاديش
+2|أين تقع شلالات نياغارا؟|بين كندا والولايات المتحدة|بين البرازيل والأرجنتين|بين زامبيا وزيمبابوي|في فنزويلا
+3|بين أي دولتين تقع شلالات فيكتوريا؟|زامبيا وزيمبابوي|كينيا وتنزانيا|أوغندا ورواندا|بوتسوانا وناميبيا
+3|في أي دولة يقع شلال أنجل، أعلى شلال في العالم؟|فنزويلا|البرازيل|كولومبيا|بيرو
+2|بين أي دولتين تقع شلالات إيغوازو؟|البرازيل والأرجنتين|بيرو وتشيلي|كولومبيا وفنزويلا|بوليفيا وباراغواي
+3|ما العاصمة الأعلى ارتفاعاً عن سطح البحر بين هذه المدن؟|لاباز|كيتو|بوغوتا|أديس أبابا
+2|ما الدولة التي تلقب بأرض الشمس المشرقة؟|اليابان|الصين|كوريا الجنوبية|تايلاند
+2|أي دولة تتكوّن من أكثر من 17 ألف جزيرة؟|إندونيسيا|الفلبين|اليابان|المالديف
+2|في أي دولة تقع مدينة سيدني؟|أستراليا|نيوزيلندا|كندا|جنوب أفريقيا
+2|في أي دولة تقع مدينة ميلانو؟|إيطاليا|إسبانيا|فرنسا|سويسرا
+2|في أي دولة تقع مدينة كازان؟|روسيا|أوكرانيا|كازاخستان|بيلاروسيا
+2|في أي دولة تقع مدينة بورتو؟|البرتغال|إسبانيا|البرازيل|إيطاليا
+2|في أي دولة تقع مدينة كراكوف؟|بولندا|التشيك|المجر|النمسا
+2|في أي دولة تقع مدينة مومباي؟|الهند|باكستان|بنغلاديش|سريلانكا
+2|في أي دولة تقع مدينة كراتشي؟|باكستان|الهند|إيران|أفغانستان
+2|في أي دولة تقع مدينة شنغهاي؟|الصين|اليابان|تايوان|فيتنام
+3|في أي دولة تقع مدينة غوتنبرغ؟|السويد|ألمانيا|النرويج|الدنمارك
+3|أي مدينة هي الأكبر سكاناً في سويسرا؟|زيورخ|جنيف|بازل|برن
+2|ما أكبر مدينة في أستراليا سكاناً بين هذه الخيارات؟|سيدني|كانبرا|بيرث|أديلايد
+2|أي بحر يقع شمال تركيا؟|البحر الأسود|بحر إيجه|بحر قزوين|بحر البلطيق
+2|ما أكبر مسطح مائي مغلق في العالم؟|بحر قزوين|البحر الميت|بحيرة فيكتوريا|البحر الأسود
+2|أي بحر يفصل اليونان عن تركيا؟|بحر إيجه|البحر الأدرياتيكي|بحر مرمرة|البحر الأيوني
+2|أي بحر يقع بين السويد وفنلندا وبولندا؟|بحر البلطيق|بحر الشمال|البحر الأبيض|بحر بارنتس
+3|أي دولة لا تطل على البحر؟|النمسا|كرواتيا|ألبانيا|بلجيكا
+3|أي دولة أفريقية لا تطل على البحر؟|تشاد|غانا|ناميبيا|كينيا
+3|أي دولة في أمريكا الجنوبية لا تطل على البحر؟|بوليفيا|الإكوادور|غويانا|الأوروغواي
+2|على علم أي دولة توجد ورقة شجر القيقب؟|كندا|لبنان|قبرص|نيوزيلندا
+2|علم أي دولة دائرة حمراء على خلفية بيضاء؟|اليابان|بنغلاديش|كوريا الجنوبية|تركيا
+2|علم أي دولة صليب أبيض على خلفية حمراء مربعة؟|سويسرا|الدنمارك|جورجيا|إنجلترا
+3|ما العلم الوطني الوحيد غير الرباعي الأضلاع؟|نيبال|بوتان|سويسرا|قطر
+2|ما عملة اليابان؟|الين|اليوان|الوون|البات
+2|ما عملة الصين؟|اليوان|الين|الوون|الدونغ
+2|ما عملة الهند؟|الروبية|التاكا|الروبل|الرينغيت
+2|ما عملة روسيا؟|الروبل|الكرونة|الزلوتي|الليرة
+2|ما عملة البرازيل؟|الريال البرازيلي|البيزو|السول|الإسكودو
+2|ما عملة السويد؟|الكرونة|اليورو|الفرنك|المارك
+3|ما عملة بولندا؟|الزلوتي|اليورو|الفورنت|الليف
+3|ما عملة المجر؟|الفورنت|الزلوتي|اليورو|الكرونة
+3|ما عملة تايلاند؟|البات|الدونغ|الرينغيت|الكيات
+3|ما عملة جنوب أفريقيا؟|الراند|النايرا|الشلن|السيدي
+3|ما عملة نيجيريا؟|النايرا|السيدي|الراند|البير
+3|ما عملة إثيوبيا؟|البير|الشلن|الفرنك|الجنيه
+2|ما عملة ماليزيا؟|الرينغيت|الروبية|البات|البيزو
+2|ما عملة سويسرا؟|الفرنك|اليورو|الكرونة|المارك
+3|أي دولة هي الأطول امتداداً من الشمال إلى الجنوب مع عرض ضيق؟|تشيلي|الأرجنتين|النرويج|فيتنام
+3|ما الجزيرة التي تتقاسمها هايتي وجمهورية الدومينيكان؟|هيسبانيولا|كوبا|جامايكا|بورتوريكو
+2|ما أكبر جزر البحر المتوسط؟|صقلية|سردينيا|قبرص|كريت
+2|لأي دولة تتبع جزيرة كريت؟|اليونان|إيطاليا|تركيا|قبرص
+2|لأي دولة تتبع جزر الكناري؟|إسبانيا|البرتغال|المغرب|فرنسا
+3|لأي دولة تتبع جزر الأزور؟|البرتغال|إسبانيا|بريطانيا|فرنسا
+2|أين تقع مدينة لاس فيغاس؟|ولاية نيفادا|ولاية كاليفورنيا|ولاية أريزونا|ولاية تكساس
+2|في أي ولاية أمريكية تقع هوليوود؟|كاليفورنيا|نيويورك|فلوريدا|نيفادا
+2|ما أكبر الولايات الأمريكية مساحة؟|ألاسكا|تكساس|كاليفورنيا|مونتانا
+2|أي دولة تضم أكبر جزء من غابات الأمازون؟|البرازيل|بيرو|كولومبيا|فنزويلا
+2|ما أكبر دولة عربية مساحة؟|الجزائر|السعودية|السودان|ليبيا
+2|ما الدولة الأفريقية الأكثر سكاناً؟|نيجيريا|مصر|إثيوبيا|جنوب أفريقيا
+3|ما الاسم السابق لدولة سريلانكا؟|سيلان|بورما|سيام|فارس
+3|ما الاسم السابق لدولة تايلاند؟|سيام|بورما|سيلان|الملايو
+3|ما الاسم السابق لدولة إيران؟|فارس|سيام|الأناضول|خوارزم
+3|بورما هي الاسم السابق لأي دولة؟|ميانمار|لاوس|كمبوديا|تايلاند
+#علوم
+1|ما أسرع حيوان بري؟|الفهد|الأسد|الغزال|الحصان
+1|ما أكبر حيوان على وجه الأرض؟|الحوت الأزرق|الفيل الأفريقي|القرش الحوتي|الزرافة
+1|ما أطول حيوان بري؟|الزرافة|الفيل|الجمل|النعامة
+1|ما أكبر طائر في العالم؟|النعامة|النسر|البجع|الإيمو
+2|ما الثديي الوحيد القادر على الطيران الحقيقي؟|الخفاش|السنجاب الطائر|الليمور|الكسلان
+2|أي حيوان له ثلاثة قلوب؟|الأخطبوط|الحوت|القرش|السلحفاة
+2|ما أكبر عضو في جسم الإنسان؟|الجلد|الكبد|الرئة|الدماغ
+2|ما أطول عظمة في جسم الإنسان؟|عظمة الفخذ|عظمة الساق|عظمة العضد|العمود الفقري
+2|ما أقسى مادة في جسم الإنسان؟|مينا الأسنان|عظم الجمجمة|الأظافر|الغضروف
+2|أي خلايا الدم تنقل الأكسجين؟|الحمراء|البيضاء|الصفائح الدموية|البلازما
+2|أي خلايا الدم تدافع عن الجسم ضد الجراثيم؟|البيضاء|الحمراء|الصفائح|خلايا الدهون
+2|ما المادة التي تعطي الدم لونه الأحمر؟|الهيموغلوبين|الكيراتين|الميلانين|الكولاجين
+2|ما الصبغة المسؤولة عن لون البشرة؟|الميلانين|الكلوروفيل|الهيموغلوبين|الكاروتين
+2|أي فيتامين يصنعه الجلد عند التعرض للشمس؟|فيتامين د|فيتامين ج|فيتامين أ|فيتامين ك
+2|نقص أي عنصر يسبب أشهر أنواع فقر الدم؟|الحديد|الكالسيوم|اليود|الصوديوم
+2|أي غدة تحتاج اليود لتعمل؟|الغدة الدرقية|البنكرياس|الغدة النخامية|الغدة الكظرية
+2|أي فصيلة دم تلقب بالمتبرع العام؟|O سالب|AB موجب|A موجب|B سالب
+2|أي فصيلة دم تلقب بالمستقبل العام؟|AB موجب|O سالب|O موجب|A سالب
+2|أي جزء من الدماغ مسؤول عن التوازن؟|المخيخ|المخ|جذع الدماغ|الحصين
+2|أين يقع أصغر عظم في الجسم؟|الأذن|الأنف|اليد|القدم
+2|أي عضو ينقي الدم وينتج البول؟|الكلية|الكبد|الطحال|المثانة
+1|كم حاسة أساسية يعدّها التقسيم التقليدي للإنسان؟|خمس|أربع|سبع|ثلاث
+2|ما وحدة قياس الطاقة في النظام الدولي؟|الجول|الواط|النيوتن|الباسكال
+2|ما وحدة قياس الضغط في النظام الدولي؟|الباسكال|الجول|النيوتن|الفولت
+2|ما وحدة قياس فرق الجهد الكهربائي؟|الفولت|الأمبير|الأوم|الواط
+3|ما وحدة قياس كمية المادة؟|المول|الغرام|الكاندلا|الكلفن
+2|بأي وحدة تقاس شدة الصوت؟|الديسيبل|الهرتز|اللوكس|الواط
+2|من صاحب نظرية النسبية؟|ألبرت أينشتاين|إسحاق نيوتن|نيلز بور|ماكس بلانك
+2|من وضع قوانين الحركة الثلاثة؟|إسحاق نيوتن|غاليليو غاليلي|أينشتاين|كبلر
+2|من اكتشف البنسلين؟|ألكسندر فليمنغ|لويس باستور|روبرت كوخ|إدوارد جينر
+2|من ارتبط اسمه بأول لقاح للجدري؟|إدوارد جينر|لويس باستور|ألكسندر فليمنغ|جوناس سولك
+2|من وضع نظرية التطور بالانتقاء الطبيعي؟|تشارلز داروين|غريغور مندل|لويس باستور|أرسطو
+2|من يلقب بأبي علم الوراثة؟|غريغور مندل|تشارلز داروين|جيمس واتسون|روبرت هوك
+2|من رتّب الجدول الدوري الحديث للعناصر أول مرة؟|دميتري مندلييف|أنطوان لافوازييه|جون دالتون|ماري كوري
+2|من أول امرأة فازت بجائزة نوبل؟|ماري كوري|روزاليند فرانكلين|ليز مايتنر|آدا لوفليس
+3|أي عنصر سمّته ماري كوري على اسم بلدها؟|البولونيوم|الراديوم|الفرنسيوم|الثوريوم
+2|أي عالم مسلم يلقب بأبي البصريات؟|ابن الهيثم|ابن سينا|جابر بن حيان|الرازي
+2|من مؤلف كتاب «القانون في الطب»؟|ابن سينا|الرازي|الزهراوي|ابن النفيس
+2|من وصف الدورة الدموية الصغرى أول مرة؟|ابن النفيس|ابن سينا|الرازي|ابن رشد
+2|أي عالم يلقب بأبي الكيمياء؟|جابر بن حيان|الكندي|البيروني|الخوارزمي
+2|أي عالم يُنسب إليه علم الجبر؟|الخوارزمي|البيروني|ابن الهيثم|عمر الخيام
+3|أي طبيب أندلسي يُعد من آباء الجراحة؟|الزهراوي|ابن طفيل|ابن زهر|ابن باجة
+2|ما أكثر العناصر وفرة في الكون؟|الهيدروجين|الهيليوم|الأكسجين|الكربون
+3|ما أكثر العناصر وفرة في القشرة الأرضية؟|الأكسجين|السيليكون|الحديد|الألومنيوم
+2|ما الفلز السائل في درجة حرارة الغرفة؟|الزئبق|الرصاص|القصدير|الألومنيوم
+2|ما أصلب مادة طبيعية معروفة؟|الألماس|الغرانيت|الكوارتز|الحديد
+2|من أي عنصر يتكوّن الألماس؟|الكربون|السيليكون|الكبريت|الفوسفور
+2|ما الصيغة الكيميائية لملح الطعام؟|NaCl|KCl|CaCO3|H2O
+2|ما الاسم العلمي لغاز الضحك؟|أكسيد النيتروز|الميثان|الأوزون|الأمونيا
+2|ما الغاز المستخدم عادة لنفخ البالونات لتطير؟|الهيليوم|الأكسجين|النيتروجين|ثاني أكسيد الكربون
+2|ممّ تتكوّن سبيكة البرونز أساساً؟|نحاس وقصدير|حديد وكربون|نحاس وزنك|ذهب وفضة
+2|ممّ يتكوّن الفولاذ أساساً؟|حديد وكربون|نحاس وزنك|ألومنيوم وحديد|رصاص وقصدير
+3|ممّ يتكوّن النحاس الأصفر؟|نحاس وزنك|نحاس وقصدير|نحاس وحديد|ذهب ونحاس
+2|ما قيمة الرقم الهيدروجيني pH للماء النقي؟|7|0|14|5
+2|ما أكثر كواكب المجموعة الشمسية حرارة؟|الزهرة|عطارد|المريخ|المشتري
+2|أي كوكب يدور مائلاً كأنه على جنبه؟|أورانوس|نبتون|زحل|المشتري
+2|ما أبعد كواكب المجموعة الشمسية عن الشمس؟|نبتون|أورانوس|زحل|بلوتو
+2|على أي كوكب توجد البقعة الحمراء العظيمة؟|المشتري|المريخ|زحل|الزهرة
+2|على أي كوكب يقع جبل أوليمبوس، أعلى جبل في المجموعة الشمسية؟|المريخ|الزهرة|الأرض|عطارد
+3|لأي كوكب يتبع القمر تيتان؟|زحل|المشتري|أورانوس|نبتون
+3|لأي كوكب يتبع القمر غانيميد؟|المشتري|زحل|المريخ|نبتون
+2|ما اسم مجرتنا؟|درب التبانة|أندروميدا|المثلث|السومبريرو
+2|ما أقرب نجم إلى الأرض؟|الشمس|الشعرى اليمانية|النجم القطبي|قلب العقرب
+1|ماذا يحدث عندما يقع القمر بين الشمس والأرض؟|كسوف الشمس|خسوف القمر|قوس قزح|الشفق القطبي
+2|ما الظاهرة التي تسبب المد والجزر أساساً؟|جاذبية القمر|دوران الرياح|حرارة الشمس|الزلازل
+2|على أي مقياس اشتهر قياس قوة الزلازل؟|ريختر|بوفورت|موس|كلفن
+2|على أي مقياس تصنف صلادة المعادن؟|موس|ريختر|بوفورت|سلسيوس
+2|ماذا يدرس علم الأرصاد الجوية؟|الطقس|النجوم|الزلازل|المحيطات
+2|ما العلم الذي يدرس الحشرات؟|علم الحشرات|علم الطيور|علم الزواحف|علم الفطريات
+2|كيف تتنفس الأسماك؟|بالخياشيم|بالرئتين|بالجلد فقط|بالزعانف
+2|ما اسم صغير الكنغر؟|جوي|جرو|شبل|دغفل
+2|أي حيوان يغيّر لون جلده ليتواصل ويتخفى؟|الحرباء|الضفدع|السحلية|الأفعى
+2|ما طعام الباندا العملاقة الأساسي؟|الخيزران|الأوكالبتوس|السمك|العسل
+2|ما طعام الكوالا الأساسي؟|أوراق الأوكالبتوس|الخيزران|الأعشاب البحرية|الحشرات
+2|أي طائر يستطيع الطيران إلى الخلف؟|الطنان|الصقر|الغراب|النورس
+2|أي حيوان ثديي يضع البيض؟|خلد الماء|الكنغر|الدلفين|القنفذ
+3|ما الحيوان الذي ينام واقفاً على رجل واحدة غالباً؟|الفلامنغو|البطريق|البومة|الدجاجة
+2|أين تعيش طيور البطريق في الطبيعة أساساً؟|نصف الكرة الجنوبي|القطب الشمالي|كندا|روسيا
+#تاريخ
+2|من فتح القسطنطينية عام 1453؟|محمد الفاتح|سليمان القانوني|بايزيد الأول|سليم الأول
+2|من قاد المسلمين في معركة عين جالوت؟|سيف الدين قطز|صلاح الدين الأيوبي|نور الدين زنكي|محمد الفاتح
+2|من قاد المسلمين في معركة اليرموك؟|خالد بن الوليد|سعد بن أبي وقاص|عمرو بن العاص|طارق بن زياد
+2|من قاد المسلمين في معركة القادسية؟|سعد بن أبي وقاص|خالد بن الوليد|أبو عبيدة بن الجراح|عمرو بن العاص
+2|من فتح مصر في عهد عمر بن الخطاب؟|عمرو بن العاص|خالد بن الوليد|عقبة بن نافع|موسى بن نصير
+2|من أسّس مدينة القيروان؟|عقبة بن نافع|موسى بن نصير|طارق بن زياد|حسان بن النعمان
+2|من بنى مدينة بغداد؟|أبو جعفر المنصور|هارون الرشيد|المأمون|المعتصم
+3|من بنى مدينة سامراء؟|المعتصم|المتوكل|المأمون|المنصور
+2|من مؤسس الدولة الأموية؟|معاوية بن أبي سفيان|عبد الملك بن مروان|عمر بن عبد العزيز|الوليد بن عبد الملك
+2|من أول خلفاء الدولة العباسية؟|أبو العباس السفاح|أبو جعفر المنصور|هارون الرشيد|المهدي
+2|من مؤسس الدولة الأموية في الأندلس؟|عبد الرحمن الداخل|عبد الرحمن الناصر|هشام الأول|المنصور بن أبي عامر
+2|بأي لقب عُرف عبد الرحمن الداخل؟|صقر قريش|سيف الله|أسد الصحراء|ذو النورين
+2|أي صحابي لُقب بسيف الله المسلول؟|خالد بن الوليد|حمزة بن عبد المطلب|علي بن أبي طالب|سعد بن أبي وقاص
+2|أي خليفة لُقب بذي النورين؟|عثمان بن عفان|عمر بن الخطاب|علي بن أبي طالب|أبو بكر الصديق
+2|في عهد أي خليفة بدأ العمل بالتقويم الهجري؟|عمر بن الخطاب|أبو بكر الصديق|عثمان بن عفان|معاوية
+2|من بنى قبة الصخرة؟|عبد الملك بن مروان|عمر بن الخطاب|معاوية|صلاح الدين
+3|من بنى الجامع الأموي في دمشق؟|الوليد بن عبد الملك|معاوية|عبد الملك بن مروان|هشام بن عبد الملك
+2|أي دولة أسست مدينة القاهرة؟|الفاطمية|الأيوبية|المملوكية|الطولونية
+3|من القائد الذي أسس القاهرة باسم الخليفة المعز؟|جوهر الصقلي|بدر الجمالي|أحمد بن طولون|شيركوه
+2|من آخر ملوك مصر قبل ثورة 1952 الذي تنازل لابنه؟|فاروق الأول|فؤاد الأول|حسين كامل|توفيق
+2|أي ملكة مصرية ارتبط اسمها بيوليوس قيصر ومارك أنطوني؟|كليوباترا|نفرتيتي|حتشبسوت|نفرتاري
+2|أي فرعون اكتُشفت مقبرته شبه سليمة عام 1922؟|توت عنخ آمون|رمسيس الثاني|خوفو|أخناتون
+2|لأي ملك بُني الهرم الأكبر؟|خوفو|خفرع|منقرع|زوسر
+3|من مكتشف مقبرة توت عنخ آمون؟|هوارد كارتر|شامبليون|فلندرز بتري|هاينريش شليمان
+2|من فك رموز الهيروغليفية؟|شامبليون|هوارد كارتر|نابليون|هنري رولنسون
+2|من ملكة تدمر التي تحدّت روما؟|زنوبيا|بلقيس|كليوباترا|ديهيا
+2|أي مملكة ارتبط بها اسم الملكة بلقيس؟|سبأ|تدمر|الأنباط|الحيرة
+3|من آخر أباطرة روسيا؟|نيقولا الثاني|بطرس الأكبر|ألكسندر الثاني|إيفان الرهيب
+2|من قاد الثورة البلشفية عام 1917؟|فلاديمير لينين|جوزيف ستالين|ليون تروتسكي|نيقولا الثاني
+2|من قاد بريطانيا في معظم الحرب العالمية الثانية؟|ونستون تشرشل|نيفيل تشامبرلين|كليمنت أتلي|مارغريت تاتشر
+2|غزو أي دولة أشعل الحرب العالمية الثانية في أوروبا؟|بولندا|فرنسا|النمسا|بلجيكا
+2|اغتيال أرشيدوق النمسا في أي مدينة أشعل الحرب العالمية الأولى؟|سراييفو|فيينا|بلغراد|بودابست
+2|على أي مدينة أُلقيت أول قنبلة ذرية في حرب؟|هيروشيما|ناغازاكي|طوكيو|أوساكا
+2|في أي جزيرة مات نابليون منفياً؟|سانت هيلينا|إلبا|كورسيكا|مالطا
+2|في أي جزيرة وُلد نابليون؟|كورسيكا|صقلية|إلبا|سردينيا
+2|من قاد الهند بالمقاومة السلمية نحو الاستقلال؟|المهاتما غاندي|جواهر لال نهرو|محمد علي جناح|إنديرا غاندي
+2|من مؤسس دولة باكستان؟|محمد علي جناح|محمد إقبال|ذو الفقار علي بوتو|أيوب خان
+2|من أول رئيس أسود لجنوب أفريقيا؟|نيلسون مانديلا|ثابو مبيكي|ديزموند توتو|جاكوب زوما
+2|من ألغى العبودية في أمريكا بإعلان التحرير؟|أبراهام لينكولن|جورج واشنطن|توماس جيفرسون|يوليسيس غرانت
+2|أي رئيس أمريكي اغتيل في دالاس عام 1963؟|جون كينيدي|أبراهام لينكولن|ريتشارد نيكسون|جيرالد فورد
+3|أي رئيس أمريكي استقال بعد فضيحة ووترغيت؟|ريتشارد نيكسون|جون كينيدي|جيمي كارتر|رونالد ريغان
+2|من مؤسس الجمهورية التركية؟|مصطفى كمال أتاتورك|عصمت إينونو|عبد الحميد الثاني|عدنان مندريس
+2|من مؤسس الإمبراطورية المغولية؟|جنكيز خان|هولاكو|قوبلاي خان|تيمورلنك
+2|من القائد المغولي الذي دخل بغداد عام 1258؟|هولاكو|جنكيز خان|تيمورلنك|أوقطاي
+3|من مؤسس الدولة العثمانية؟|عثمان الأول|أورخان|مراد الأول|محمد الفاتح
+2|أي سلطان عثماني عُرف بالقانوني؟|سليمان الأول|سليم الأول|مراد الرابع|أحمد الأول
+2|من قاد الثورة الليبية ضد الاحتلال الإيطالي؟|عمر المختار|عبد القادر الجزائري|عبد الكريم الخطابي|أحمد عرابي
+2|من قاد مقاومة الفرنسيين في الجزائر بالقرن التاسع عشر؟|عبد القادر الجزائري|عمر المختار|عبد الكريم الخطابي|هواري بومدين
+3|من قاد ثورة الريف في المغرب؟|عبد الكريم الخطابي|يوسف بن تاشفين|محمد الخامس|علال الفاسي
+2|من انتصر في معركة الزلاقة بالأندلس؟|يوسف بن تاشفين|المعتمد بن عباد|طارق بن زياد|عبد المؤمن بن علي
+2|أي قائد أيوبي حرّر القدس عام 1187؟|صلاح الدين|الملك الكامل|الملك العادل|نجم الدين أيوب
+2|في أي مدينة أُلقيت خطبة «لديّ حلم» لمارتن لوثر كينغ؟|واشنطن|نيويورك|أتلانتا|شيكاغو
+2|أي بحّار قاد أول رحلة دارت حول الأرض وقُتل خلالها؟|ماجلان|كولومبوس|فاسكو دا غاما|جيمس كوك
+2|من وصل بحراً إلى الهند حول رأس الرجاء الصالح؟|فاسكو دا غاما|ماجلان|كولومبوس|أمريكو فسبوتشي
+2|على اسم من سُميت أمريكا؟|أمريكو فسبوتشي|كولومبوس|ماجلان|جون كابوت
+2|أي رحالة مغربي طاف العالم الإسلامي في القرن الرابع عشر؟|ابن بطوطة|ابن جبير|الإدريسي|ابن خلدون
+2|أي رحالة من البندقية وصف بلاط قوبلاي خان؟|ماركو بولو|كولومبوس|ابن بطوطة|فاسكو دا غاما
+3|لمن رسم الإدريسي خريطته الشهيرة للعالم؟|الملك روجر الثاني|هارون الرشيد|صلاح الدين|شارلمان
+3|أي ملك فرنسي أُعدم بالمقصلة عام 1793؟|لويس السادس عشر|لويس الرابع عشر|نابليون الثالث|شارل العاشر
+2|أي ملكة حكمت بريطانيا سبعين سنة وتوفيت عام 2022؟|إليزابيث الثانية|فيكتوريا|إليزابيث الأولى|آن
+2|من قاتل ضد أسبرطة في الحرب البيلوبونيسية؟|أثينا|قرطاج|طروادة|مقدونيا
+2|بأي حيلة سقطت طروادة في الأسطورة؟|حصان خشبي|نفق سري|سفينة محترقة|رسالة مزورة
+3|من الفيلسوف الذي علّم الإسكندر الأكبر؟|أرسطو|أفلاطون|سقراط|فيثاغورس
+2|أي فيلسوف حُكم عليه بشرب السم؟|سقراط|أفلاطون|أرسطو|أرخميدس
+2|من صاحب الصيحة الشهيرة «وجدتها» في الحمّام؟|أرخميدس|فيثاغورس|إقليدس|طاليس
+#أدب ولغة
+2|من صاحب المعلقة التي مطلعها «قفا نبكِ»؟|امرؤ القيس|عنترة بن شداد|زهير بن أبي سلمى|طرفة بن العبد
+2|من القائل «الخيل والليل والبيداء تعرفني»؟|المتنبي|أبو تمام|البحتري|أبو فراس الحمداني
+2|من القائل «على قدر أهل العزم تأتي العزائم»؟|المتنبي|أحمد شوقي|حافظ إبراهيم|أبو العتاهية
+2|لمن كتب عنترة أشعار الغزل؟|عبلة|ليلى|بثينة|عزة
+2|من محبوبة قيس بن الملوح؟|ليلى|عبلة|بثينة|لبنى
+2|من محبوبة الشاعر جميل؟|بثينة|عزة|ليلى|عبلة
+3|من محبوبة الشاعر كثيّر؟|عزة|بثينة|لبنى|هند
+2|أي شاعرة اشتهرت برثاء أخيها صخر؟|الخنساء|ولادة بنت المستكفي|رابعة العدوية|ليلى الأخيلية
+2|من شاعر النيل؟|حافظ إبراهيم|أحمد شوقي|خليل مطران|محمود سامي البارودي
+2|من شاعر القطرين؟|خليل مطران|إيليا أبو ماضي|حافظ إبراهيم|معروف الرصافي
+2|من كتب قصيدة «إذا الشعب يوماً أراد الحياة»؟|أبو القاسم الشابي|محمود درويش|أحمد شوقي|نزار قباني
+2|من صاحب قصيدة «سجّل أنا عربي»؟|محمود درويش|سميح القاسم|توفيق زيّاد|نزار قباني
+2|ما لقب الشاعر الأردني مصطفى وهبي التل؟|عرار|أدونيس|الأخطل الصغير|بدوي الجبل
+2|من مؤلف كتاب «النبي»؟|جبران خليل جبران|ميخائيل نعيمة|إيليا أبو ماضي|أمين الريحاني
+2|من مؤلف كتاب «الأجنحة المتكسرة»؟|جبران خليل جبران|مي زيادة|طه حسين|المنفلوطي
+2|من مؤلف ثلاثية القاهرة «بين القصرين، قصر الشوق، السكرية»؟|نجيب محفوظ|يوسف إدريس|إحسان عبد القدوس|توفيق الحكيم
+2|من مؤلف «عائد إلى حيفا»؟|غسان كنفاني|إميل حبيبي|جبرا إبراهيم جبرا|محمود درويش
+3|من مؤلف «مدن الملح»؟|عبد الرحمن منيف|الطيب صالح|حنا مينه|إبراهيم الكوني
+2|من مؤلفة «ذاكرة الجسد»؟|أحلام مستغانمي|غادة السمان|نوال السعداوي|رضوى عاشور
+2|من مؤلفة «ثلاثية غرناطة»؟|رضوى عاشور|أحلام مستغانمي|سحر خليفة|لطيفة الزيات
+3|من مؤلف «عودة الروح» و«أهل الكهف»؟|توفيق الحكيم|طه حسين|يحيى حقي|عباس محمود العقاد
+2|من مؤلف سلسلة «العبقريات»؟|عباس محمود العقاد|طه حسين|مصطفى صادق الرافعي|أحمد أمين
+3|من مؤلف «المستطرف في كل فن مستظرف»؟|الأبشيهي|الجاحظ|ابن عبد ربه|الأصفهاني
+2|من مؤلف كتاب «الأغاني»؟|أبو الفرج الأصفهاني|الجاحظ|ابن قتيبة|المبرد
+3|من مؤلف «العقد الفريد»؟|ابن عبد ربه|ابن حزم|الجاحظ|الأبشيهي
+2|من مؤلف «طوق الحمامة»؟|ابن حزم|ابن زيدون|ابن طفيل|ابن عبد ربه
+3|من مؤلف قصة «حي بن يقظان» الأندلسية؟|ابن طفيل|ابن رشد|ابن حزم|ابن باجة
+2|من مؤلف «البداية والنهاية»؟|ابن كثير|الطبري|ابن الأثير|المسعودي
+2|من مؤلف معجم «لسان العرب»؟|ابن منظور|الفيروزآبادي|الخليل بن أحمد|الجوهري
+2|من واضع علم العروض؟|الخليل بن أحمد الفراهيدي|سيبويه|أبو الأسود الدؤلي|ابن جني
+2|من مؤلف «الكتاب» في النحو؟|سيبويه|الكسائي|الفراء|الزمخشري
+2|من مؤلف «الجريمة والعقاب»؟|دوستويفسكي|تولستوي|تشيخوف|غوغول
+2|من مؤلف «الحرب والسلم»؟|تولستوي|دوستويفسكي|بوشكين|تورغينيف
+2|من مؤلف «آنا كارنينا»؟|تولستوي|تشيخوف|دوستويفسكي|غوركي
+2|من مؤلف «الشيخ والبحر»؟|إرنست همنغواي|جون شتاينبك|مارك توين|هيرمان ملفيل
+2|من مؤلف «موبي ديك»؟|هيرمان ملفيل|إرنست همنغواي|جاك لندن|مارك توين
+2|من مؤلف «مزرعة الحيوان»؟|جورج أورويل|ألدوس هكسلي|هربرت جورج ويلز|تشارلز ديكنز
+2|من مؤلف «أوليفر تويست»؟|تشارلز ديكنز|مارك توين|فيكتور هوغو|توماس هاردي
+2|من مؤلف «الخيميائي»؟|باولو كويلو|ماركيز|بورخيس|إيزابيل الليندي
+2|من مؤلفة سلسلة «هاري بوتر»؟|جي كي رولينغ|سوزان كولينز|ستيفاني ماير|أغاثا كريستي
+2|من مبتكرة شخصية المحقق هيركيول بوارو؟|أغاثا كريستي|جي كي رولينغ|ماري شيلي|جين أوستن
+2|من مبتكر شخصية شرلوك هولمز؟|آرثر كونان دويل|إدغار آلان بو|إيان فلمنغ|أغاثا كريستي
+3|من مؤلفة رواية «فرانكنشتاين»؟|ماري شيلي|جين أوستن|إميلي برونتي|فرجينيا وولف
+3|من مؤلفة «كبرياء وتحامل»؟|جين أوستن|شارلوت برونتي|ماري شيلي|جورج إليوت
+2|من مؤلف «المسخ» التي يتحول بطلها إلى حشرة؟|فرانز كافكا|ألبير كامو|جان بول سارتر|هيرمان هسه
+2|من مؤلف رواية «الغريب»؟|ألبير كامو|سارتر|كافكا|بلزاك
+2|من مؤلف «الكوميديا الإلهية»؟|دانتي|بترارك|بوكاتشيو|فيرجيل
+2|لمن تُنسب ملحمتا الإلياذة والأوديسة؟|هوميروس|فيرجيل|سوفوكليس|هيرودوت
+2|من مؤلف «دون كيخوته»؟|سرفانتس|لوركا|لوبي دي فيغا|بورخيس
+2|من كتب «روميو وجولييت»؟|ويليام شكسبير|كريستوفر مارلو|موليير|غوته
+3|من مؤلف مسرحية «فاوست» الألمانية؟|غوته|شيلر|بريخت|هاينه
+2|ما جمع كلمة «نافذة»؟|نوافذ|نافذات|منافذ|أنفذة
+2|ما جمع كلمة «طبيب»؟|أطباء|طبيبون|طبائب|طِباب
+2|ما مفرد كلمة «أبطال»؟|بطل|باطل|بطولة|بطّال
+2|ما مضاد كلمة «الفرح»؟|الحزن|الغضب|الخوف|الملل
+2|ما معنى كلمة «الغيث»؟|المطر|الغيم|الريح|الرعد
+2|ما معنى كلمة «الضرغام»؟|الأسد|الذئب|النمر|الصقر
+3|ما معنى كلمة «الدُّجى»؟|سواد الليل|ضوء الفجر|حر الظهيرة|صوت الرعد
+2|ما اسم صغير الأسد في العربية؟|شبل|جرو|مهر|عجل
+2|ما اسم صغير الحصان في العربية؟|مُهر|عجل|حمل|شبل
+3|ما اسم صغير الأرنب في العربية؟|خرنق|دغفل|ديسم|شبل
+3|ما اسم صغير الدب في العربية؟|ديسم|خرنق|فرعل|دغفل
+2|ماذا يسمى بيت النحل؟|خلية|وكر|عرين|جحر
+2|ماذا يسمى بيت الأسد؟|عرين|وكر|خلية|إسطبل
+2|ماذا يسمى صوت الحصان؟|صهيل|نهيق|خوار|عواء
+2|ماذا يسمى صوت الحمام؟|هديل|صهيل|نقيق|زئير
+2|ماذا يسمى صوت الضفدع؟|نقيق|هديل|فحيح|طنين
+2|ماذا يسمى صوت الأفعى؟|فحيح|نقيق|عواء|طنين
+2|من أي لغة جاءت كلمة «كاراتيه»؟|اليابانية|الصينية|الكورية|التايلاندية
+#رياضة
+2|أي منتخب فاز بكأس العالم 2014؟|ألمانيا|الأرجنتين|البرازيل|إسبانيا
+2|أي منتخب فاز بكأس العالم 2018؟|فرنسا|كرواتيا|بلجيكا|ألمانيا
+2|أي منتخب فاز بكأس العالم 2002؟|البرازيل|ألمانيا|تركيا|فرنسا
+2|أي منتخب فاز بكأس العالم 2006؟|إيطاليا|فرنسا|ألمانيا|البرتغال
+2|أي منتخب فاز بكأس العالم أكثر من غيره حتى عام 2022؟|البرازيل|ألمانيا|إيطاليا|الأرجنتين
+2|من خسر نهائي كأس العالم 2022؟|فرنسا|كرواتيا|المغرب|البرازيل
+2|من خسر نهائي كأس العالم 2018؟|كرواتيا|بلجيكا|إنجلترا|روسيا
+2|أي منتخب عربي وصل إلى نصف نهائي كأس العالم أول مرة؟|المغرب|السعودية|تونس|الجزائر
+2|من هدّاف كأس العالم 2022؟|كيليان مبابي|ليونيل ميسي|جوليان ألفاريز|أوليفييه جيرو
+3|من هدّاف كأس العالم 2018؟|هاري كين|كريستيانو رونالدو|لوكاكو|غريزمان
+3|من هدّاف كأس العالم 2014؟|خاميس رودريغيز|توماس مولر|ميسي|نيمار
+2|أي منتخب فاز بكأس آسيا 2023؟|قطر|الأردن|اليابان|كوريا الجنوبية
+2|أي منتخب خسر نهائي كأس آسيا 2023 أمام قطر؟|الأردن|إيران|كوريا الجنوبية|السعودية
+2|أي منتخب فاز ببطولة أوروبا 2024؟|إسبانيا|إنجلترا|فرنسا|هولندا
+2|أي منتخب فاز ببطولة أوروبا 2016؟|البرتغال|فرنسا|ألمانيا|إيطاليا
+2|أي منتخب فاجأ الجميع وفاز ببطولة أوروبا 2004؟|اليونان|البرتغال|التشيك|هولندا
+2|أي منتخب فاز ببطولة أوروبا 2020؟|إيطاليا|إنجلترا|إسبانيا|بلجيكا
+2|في أي نادٍ لعب ميسي معظم مسيرته الأوروبية؟|برشلونة|ريال مدريد|باريس سان جيرمان|مانشستر سيتي
+2|لأي منتخب يلعب محمد صلاح؟|مصر|تونس|المغرب|الجزائر
+2|لأي منتخب يلعب كريستيانو رونالدو؟|البرتغال|إسبانيا|البرازيل|إيطاليا
+2|لأي منتخب لعب زين الدين زيدان؟|فرنسا|الجزائر|إيطاليا|بلجيكا
+2|لأي منتخب لعب دييغو مارادونا؟|الأرجنتين|البرازيل|أوروغواي|تشيلي
+2|لأي منتخب لعب بيليه؟|البرازيل|الأرجنتين|البرتغال|كولومبيا
+2|لأي منتخب لعب يوهان كرويف؟|هولندا|ألمانيا|بلجيكا|الدنمارك
+2|ما ملعب نادي برشلونة التاريخي؟|كامب نو|سانتياغو برنابيو|ميستايا|سان ماميس
+2|ما ملعب نادي ريال مدريد؟|سانتياغو برنابيو|كامب نو|ميتروبوليتانو|ميستايا
+2|ما ملعب نادي ليفربول؟|أنفيلد|أولد ترافورد|ستامفورد بريدج|غوديسون بارك
+2|ما ملعب نادي مانشستر يونايتد؟|أولد ترافورد|أنفيلد|الإمارات|فيلا بارك
+2|ما ملعب نادي أرسنال الحالي؟|الإمارات|هايبري|ويمبلي|ستامفورد بريدج
+3|ما ملعب نادي بوروسيا دورتموند؟|سيغنال إيدونا بارك|أليانز أرينا|فيلتنز أرينا|الأولمبي
+2|أي ناديين يتقاسمان ملعب سان سيرو؟|ميلان وإنتر|روما ولاتسيو|يوفنتوس وتورينو|جنوى وسامبدوريا
+2|بأي لقب يُعرف نادي يوفنتوس؟|السيدة العجوز|الذئاب|النيراتزوري|الروسونيري
+2|بأي لقب يُعرف منتخب الأردن لكرة القدم؟|النشامى|الفراعنة|أسود الأطلس|نسور قرطاج
+2|أي منتخب يلقب بأسود الأطلس؟|المغرب|الجزائر|تونس|الكاميرون
+2|أي منتخب يلقب بمحاربي الصحراء؟|الجزائر|المغرب|مصر|السودان
+2|أي منتخب يلقب بنسور قرطاج؟|تونس|ليبيا|الجزائر|مالي
+2|أي منتخب يلقب بأسود الرافدين؟|العراق|سوريا|الكويت|الأردن
+2|أي منتخب يلقب بالسيليساو؟|البرازيل|الأرجنتين|تشيلي|كولومبيا
+3|أي منتخب يلقب بالآزوري؟|إيطاليا|اليونان|كرواتيا|فرنسا
+2|أي ناديين يلعبان ديربي القمة في الأردن؟|الفيصلي والوحدات|الرمثا والحسين|الجزيرة وشباب الأردن|السلط والبقعة
+2|أي ناديين يلعبان مباراة القمة في مصر؟|الأهلي والزمالك|الإسماعيلي والمصري|بيراميدز وسموحة|الاتحاد وإنبي
+2|في أي رياضة اشتهر محمد علي كلاي؟|الملاكمة|المصارعة|الجودو|كرة السلة
+2|في أي رياضة اشتهر مايكل جوردان؟|كرة السلة|البيسبول|الملاكمة|الغولف
+2|في أي رياضة اشتهر روجر فيدرر؟|التنس|الغولف|السكواش|تنس الطاولة
+2|في أي رياضة اشتهر تايغر وودز؟|الغولف|التنس|البيسبول|الكريكيت
+2|في أي رياضة اشتهر مايكل فيلبس؟|السباحة|الجري|التجديف|الغطس
+2|في أي رياضة اشتهر لويس هاميلتون؟|فورمولا 1|الدراجات النارية|الرالي|الدراجات الهوائية
+2|من أي دولة العدّاء يوسين بولت؟|جامايكا|الولايات المتحدة|كينيا|ترينيداد
+2|من أي دولة لاعب التنس رافاييل نادال؟|إسبانيا|الأرجنتين|إيطاليا|المكسيك
+2|من أي دولة لاعب التنس نوفاك ديوكوفيتش؟|صربيا|كرواتيا|روسيا|التشيك
+2|أي لاعب أردني أحرز ذهبية التايكواندو في أولمبياد ريو 2016؟|أحمد أبو غوش|صالح الشرباتي|زيد مصطفى|حسين عشيش
+2|أي مدينة استضافت أولمبياد 2024؟|باريس|طوكيو|لوس أنجلوس|لندن
+2|أي مدينة استضافت أولمبياد 2012؟|لندن|بكين|ريو دي جانيرو|أثينا
+2|أي مدينة استضافت أولمبياد 2008؟|بكين|أثينا|سيدني|طوكيو
+2|أي مدينة استضافت أولمبياد 2016؟|ريو دي جانيرو|لندن|طوكيو|برشلونة
+2|على أي أرضية تقام بطولة رولان غاروس؟|ترابية|عشبية|صلبة|سجاد
+2|ما الرياضة الوطنية التقليدية في اليابان؟|السومو|الجودو|الكاراتيه|البيسبول
+2|من أي دولة جاءت رياضة التايكواندو؟|كوريا|اليابان|الصين|تايلاند
+2|من أي دولة جاءت رياضة المواي تاي؟|تايلاند|كوريا|اليابان|الفلبين
+2|ما لون الحزام الأعلى المعروف في الكاراتيه؟|الأسود|الأحمر|البني|الأبيض
+2|ماذا تسمى ثلاثة أهداف للاعب واحد في مباراة؟|هاتريك|سوبر هاتريك|دبل|بوكر
+2|ما الجائزة التي تُمنح سنوياً لأفضل لاعب كرة قدم من مجلة فرنسية؟|الكرة الذهبية|الحذاء الذهبي|القفاز الذهبي|جائزة بوشكاش
+2|لماذا تُمنح جائزة بوشكاش؟|أجمل هدف|أفضل حارس|اللعب النظيف|أفضل مدرب
+#فن وترفيه
+2|من أخرج فيلم «الرسالة»؟|مصطفى العقاد|يوسف شاهين|يوسف وهبي|صلاح أبو سيف
+2|من لُقبت بكوكب الشرق؟|أم كلثوم|فيروز|أسمهان|وردة
+2|من لُقب بالعندليب الأسمر؟|عبد الحليم حافظ|محمد عبد الوهاب|فريد الأطرش|محمد فوزي
+2|من لُقب بموسيقار الأجيال؟|محمد عبد الوهاب|رياض السنباطي|بليغ حمدي|فريد الأطرش
+2|من لُقبت بجارة القمر؟|فيروز|أم كلثوم|صباح|وردة
+2|من أي بلد الفنانة فيروز؟|لبنان|سوريا|مصر|الأردن
+3|من لحّن أغنية «الأطلال» لأم كلثوم؟|رياض السنباطي|محمد عبد الوهاب|بليغ حمدي|محمد القصبجي
+2|من بطل مسرحية «مدرسة المشاغبين» بدور بهجت الأباصيري؟|عادل إمام|سعيد صالح|يونس شلبي|أحمد زكي
+2|أي ممثل مصري شارك في فيلم «لورنس العرب»؟|عمر الشريف|رشدي أباظة|أحمد رمزي|محمود المليجي
+2|من بطل مسلسل «باب الحارة» بدور أبو عصام؟|عباس النوري|سامر المصري|بسام كوسا|وائل شرف
+2|ما اسم قط الكرتون الذي يطارد الفأر جيري؟|توم|سيلفستر|غارفيلد|فيليكس
+2|أين يعيش سبونج بوب؟|في أناناسة تحت البحر|في صدفة|في سفينة غارقة|في كهف مرجاني
+2|ما اسم صديق سبونج بوب نجم البحر؟|باتريك|شفيق|سلطع|ساندي
+2|ما اسم سمكة المهرج التي يبحث عنها والدها في فيلم بيكسار؟|نيمو|دوري|مارلن|غيل
+2|الجني الأزرق في أفلام ديزني صديق أي بطل؟|علاء الدين|هرقل|طرزان|بيتر بان
+2|أي أميرة نامت بعد وخزة مغزل؟|الأميرة النائمة|بياض الثلج|سندريلا|رابونزل
+2|ماذا فقدت سندريلا عند منتصف الليل؟|حذاءها|تاجها|خاتمها|عقدها
+2|ما اسم ملكة الثلج في فيلم Frozen؟|إلسا|آنا|رابونزل|موانا
+2|ما اسم رجل الثلج في فيلم Frozen؟|أولاف|سفين|كريستوف|هانز
+2|ما الاسم الحقيقي لسبايدرمان؟|بيتر باركر|بروس واين|كلارك كينت|توني ستارك
+2|ما الاسم الحقيقي لسوبرمان؟|كلارك كينت|بروس واين|بيتر باركر|ستيف روجرز
+2|ما الاسم الحقيقي لآيرون مان؟|توني ستارك|ستيف روجرز|بروس بانر|كلارك كينت
+2|من عدو باتمان الشهير بضحكته ووجهه الأبيض؟|الجوكر|البطريق|بين|ذو الوجهين
+2|من أي معدن درع كابتن أمريكا في أفلام مارفل؟|الفايبرينيوم|الأدمانتيوم|التيتانيوم|الذهب
+2|ما اسم مطرقة ثور؟|ميولنير|إكسكاليبر|غونغنير|ستورم بريكر
+2|من لعب دور جاك في فيلم «تايتانيك»؟|ليوناردو دي كابريو|براد بيت|توم كروز|جوني ديب
+2|من لعب دور جاك سبارو في «قراصنة الكاريبي»؟|جوني ديب|أورلاندو بلوم|ليوناردو دي كابريو|كريستيان بيل
+2|من أخرج فيلم «Inception»؟|كريستوفر نولان|ستيفن سبيلبرغ|جيمس كاميرون|كوينتن تارانتينو
+2|من أخرج فيلم «الحديقة الجوراسية» الأول؟|ستيفن سبيلبرغ|جورج لوكاس|جيمس كاميرون|ريدلي سكوت
+2|من أخرج فيلم «أفاتار» 2009؟|جيمس كاميرون|بيتر جاكسون|ستيفن سبيلبرغ|كريستوفر نولان
+2|من أخرج ثلاثية «سيد الخواتم»؟|بيتر جاكسون|جيمس كاميرون|تيم بيرتون|ريدلي سكوت
+2|من مبتكر سلسلة «حرب النجوم»؟|جورج لوكاس|ستيفن سبيلبرغ|جي جي أبرامز|جين رودنبيري
+2|ما اسم بطل أنمي «ون بيس»؟|لوفي|زورو|ناروتو|إيتشيغو
+2|ما حلم ناروتو في الأنمي؟|يصير الهوكاغي|يصير ملك القراصنة|يجد كرات التنين|يهزم العمالقة
+2|كم كرة تنين يجب جمعها في دراغون بول؟|سبع|خمس|تسع|ثلاث
+2|ما اسم الدفتر في أنمي «Death Note» الذي يحمله لايت؟|مذكرة الموت|كتاب السحر|دفتر الظلال|سجل الأرواح
+2|ما اسم بطل أنمي «هجوم العمالقة»؟|إيرين ييغر|ليفاي|أرمين|راينر
+2|ما اسم المحقق الذي تقلّص إلى طفل في الأنمي؟|كونان|كيندايتشي|إل|لوبين
+2|ما اسم حصان محقق الغرب «لاكي لوك»؟|جولي جمبر|سيلفر|سبيريت|بيغاسوس
+2|في أي مدينة يقع متحف اللوفر؟|باريس|لندن|روما|مدريد
+2|في أي مدينة يقع متحف برادو؟|مدريد|برشلونة|لشبونة|روما
+2|في أي مدينة توجد جدارية «العشاء الأخير»؟|ميلانو|روما|فلورنسا|البندقية
+2|من رسم سقف كنيسة سيستينا؟|مايكل أنجلو|ليوناردو دافنشي|رافاييل|دوناتيلو
+2|من نحت تمثال «داود» في فلورنسا؟|مايكل أنجلو|رودان|دوناتيلو|برنيني
+2|من نحت تمثال «المفكر»؟|رودان|مايكل أنجلو|بيكاسو|برنيني
+2|من رسم لوحة «الصرخة»؟|إدفارت مونك|فان غوخ|سلفادور دالي|بول غوغان
+2|من رسم «الفتاة ذات القرط اللؤلؤي»؟|يوهانس فيرمير|رامبرانت|كلود مونيه|غوستاف كليمت
+2|من رسم لوحة «القبلة» الذهبية؟|غوستاف كليمت|إيغون شيله|كلود مونيه|رينوار
+2|ما جنسية بيكاسو؟|إسباني|فرنسي|إيطالي|برتغالي
+2|ما جنسية فان غوخ؟|هولندي|فرنسي|بلجيكي|ألماني
+2|أي ملحن فقد سمعه وواصل التأليف؟|بيتهوفن|موزارت|باخ|شوبان
+2|من ألّف باليه «بحيرة البجع»؟|تشايكوفسكي|سترافينسكي|بيتهوفن|موزارت
+2|ما جنسية الملحن موزارت؟|نمساوي|إيطالي|بولندي|فرنسي
+2|ما الآلة الموسيقية التي يعزف عليها بالنفخ وتصنع من القصب؟|الناي|القانون|الربابة|الطبلة
+2|ما الآلة البدوية ذات الوتر الواحد غالباً؟|الربابة|العود|البزق|القانون
+2|من أي بلد نشأت رقصة التانغو؟|الأرجنتين|إسبانيا|البرازيل|كوبا
+2|من أي بلد رقصة الفلامنكو؟|إسبانيا|البرتغال|إيطاليا|المكسيك
+2|من أي بلد رقصة السامبا؟|البرازيل|الأرجنتين|كوبا|كولومبيا
+2|من مبتكر سلسلة ألعاب سوبر ماريو؟|شيغيرو مياموتو|هيديو كوجيما|ساتوشي تاجيري|ماركوس بيرسون
+2|ما مهنة سوبر ماريو؟|سبّاك|نجّار|طبّاخ|حدّاد
+2|أي شركة طوّرت لعبة فورتنايت؟|إيبك غيمز|يوبيسوفت|روكستار|أكتيفجن
+2|أي شركة تصدر سلسلة GTA؟|روكستار|يوبيسوفت|إلكترونيك آرتس|سوني
+#تكنولوجيا
+2|من مؤسس شركة مايكروسوفت مع بول ألين؟|بيل غيتس|ستيف جوبز|لاري بيج|جيف بيزوس
+2|من مؤسس شركة أمازون؟|جيف بيزوس|إيلون ماسك|بيل غيتس|مارك زوكربيرغ
+2|من مؤسس فيسبوك؟|مارك زوكربيرغ|جاك دورسي|إيفان شبيغل|كيفن سيستروم
+2|من شارك ستيف جوبز في تأسيس آبل وصمم حاسوبها الأول؟|ستيف وزنياك|بيل غيتس|تيم كوك|جوني آيف
+2|من الرئيس التنفيذي لآبل بعد ستيف جوبز؟|تيم كوك|ستيف وزنياك|جوني آيف|سوندار بيتشاي
+2|من مخترع شبكة الويب العالمية؟|تيم بيرنرز لي|بيل غيتس|فينت سيرف|لينوس تورفالدس
+2|من مبتكر نواة لينكس؟|لينوس تورفالدس|ريتشارد ستالمان|دينيس ريتشي|كين طومسون
+2|من عالم الرياضيات الذي ساهم في كسر شيفرة إنيغما؟|آلان تورينغ|جون فون نيومان|كلود شانون|تشارلز باباج
+3|من تُعد أول مبرمجة في التاريخ؟|آدا لوفليس|غريس هوبر|ماري كوري|كاثرين جونسون
+2|لأي شركة أم يتبع تطبيق واتساب؟|ميتا|جوجل|آبل|مايكروسوفت
+2|لأي شركة يتبع موقع يوتيوب؟|جوجل|ميتا|أمازون|مايكروسوفت
+2|أي شركة تصنع هواتف غالاكسي؟|سامسونغ|هواوي|شاومي|سوني
+2|أي شركة تصنع جهاز بلاي ستيشن؟|سوني|مايكروسوفت|نينتندو|سيغا
+2|أي شركة تصنع جهاز إكس بوكس؟|مايكروسوفت|سوني|نينتندو|أتاري
+2|من أي بلد شركة سامسونغ؟|كوريا الجنوبية|اليابان|الصين|تايوان
+2|من أي بلد شركة نوكيا؟|فنلندا|السويد|ألمانيا|الدنمارك
+2|من أي بلد شركة هواوي؟|الصين|كوريا الجنوبية|اليابان|تايوان
+2|من أي بلد شركة سوني؟|اليابان|كوريا الجنوبية|الولايات المتحدة|الصين
+2|ما اسم المساعد الصوتي من آبل؟|سيري|أليكسا|كورتانا|بيكسبي
+2|ما اسم المساعد الصوتي من أمازون؟|أليكسا|سيري|كورتانا|بيكسبي
+2|ما اسم متصفح شركة آبل؟|سفاري|كروم|إيدج|فايرفوكس
+2|ما اسم متصفح مايكروسوفت الحالي؟|إيدج|سفاري|كروم|أوبرا
+2|ما الحيوان في شعار نظام لينكس؟|البطريق|الثعلب|الفيل|الدلفين
+2|أي شركة شعارها تفاحة مقضومة؟|آبل|هواوي|ديل|إتش بي
+2|بأي لغة برمجة تُضاف الحركة والتفاعل لصفحات الويب في المتصفح؟|جافاسكريبت|HTML|SQL|PHP
+2|أي لغة تُستخدم للاستعلام من قواعد البيانات؟|SQL|CSS|HTML|C
+2|على اسم ماذا سُميت لغة بايثون؟|فرقة كوميدية بريطانية|أفعى البايثون|عالم رياضيات|جزيرة
+2|إلى ماذا يرمز الحرفان AI بالإنجليزية؟|الذكاء الاصطناعي|الاتصال الدولي|التطبيق الفوري|الأرشيف الآلي
+2|إلى ماذا يرمز اختصار USB؟|الناقل التسلسلي العام|وحدة التخزين الاحتياطي|منفذ الشاشة العام|نظام المستخدم الأساسي
+2|ما الرمز المربع الذي تمسحه الكاميرا لفتح رابط؟|QR|NFC|GPS|SIM
+2|أي تقنية تسمح بالدفع بتقريب الهاتف؟|NFC|GPS|VPN|HDMI
+2|ما المنفذ الشائع لنقل الصورة والصوت إلى التلفاز؟|HDMI|USB|VGA|RJ45
+2|ماذا يسمى البرنامج الذي يشفّر ملفاتك ويطلب مالاً؟|برنامج الفدية|حصان طروادة|برنامج إعلاني|جدار ناري
+2|ماذا يسمى الاحتيال برسائل تنتحل جهة موثوقة لسرقة بياناتك؟|التصيّد|التشفير|التقطيع|النسخ
+2|من مخترع الهاتف المسجل باسمه عام 1876؟|ألكسندر غراهام بيل|توماس إديسون|نيكولا تسلا|غولييلمو ماركوني
+2|على اسم من سُميت شركة تسلا للسيارات؟|نيكولا تسلا|توماس إديسون|إيلون ماسك|هنري فورد
+2|من الأخوان اللذان نفّذا أول طيران بمحرك عام 1903؟|الأخوان رايت|الأخوان لوميير|الأخوان مونغولفييه|الأخوان غريم
+2|أي أخوين اشتهرا بأول عروض السينما عام 1895؟|لوميير|رايت|غريم|وارنر
+2|من طوّر محرك البخار وسُميت باسمه وحدة القدرة؟|جيمس واط|جورج ستيفنسون|مايكل فاراداي|ألفرد نوبل
+2|من مخترع الديناميت؟|ألفرد نوبل|روبرت أوبنهايمر|جيمس واط|لويس باستور
+#الأردن والعالم العربي
+1|بأي لقب تُعرف مدينة البتراء؟|المدينة الوردية|المدينة البيضاء|المدينة الزرقاء|عروس الشمال
+2|بأي لقب تُعرف مدينة إربد؟|عروس الشمال|ثغر الأردن الباسم|مدينة الفسيفساء|المدينة الوردية
+2|بأي لقب تُعرف العقبة؟|ثغر الأردن الباسم|عروس الشمال|مدينة الفسيفساء|مدينة الأبيض والذهب
+2|بأي لقب تُعرف مادبا؟|مدينة الفسيفساء|عروس الشمال|المدينة الوردية|مدينة الجسور
+2|ما أعلى جبل في الأردن؟|جبل أم الدامي|جبل رم|جبل القلعة|جبل نيبو
+2|من مؤسس إمارة شرق الأردن؟|عبد الله الأول بن الحسين|الحسين بن طلال|طلال بن عبد الله|فيصل الأول
+2|من الملك الذي حكم الأردن من 1952 إلى 1999؟|الحسين بن طلال|طلال بن عبد الله|عبد الله الأول|عبد الله الثاني
+2|في عهد أي ملك صدر الدستور الأردني عام 1952؟|طلال بن عبد الله|عبد الله الأول|الحسين بن طلال|عبد الله الثاني
+2|في أي بلدة أردنية وقعت معركة انتصر فيها الجيش العربي عام 1968؟|الكرامة|مؤتة|السلط|الأزرق
+2|قرب أي بلدة أردنية وقعت أول معركة بين المسلمين والروم عام 629؟|مؤتة|الكرامة|الشوبك|معان
+2|في أي محافظة أردنية تقع بلدة مؤتة؟|الكرك|الطفيلة|معان|مادبا
+2|في أي محافظة أردنية تقع محمية ضانا؟|الطفيلة|الكرك|معان|جرش
+2|في أي محافظة تقع أم قيس؟|إربد|عجلون|المفرق|جرش
+2|أي جبل قرب مادبا يُقال إن النبي موسى رأى منه الأرض المقدسة؟|جبل نيبو|جبل أم الدامي|جبل الطور|جبل رم
+2|أي نهر يفصل بين الأردن وفلسطين؟|نهر الأردن|نهر اليرموك|نهر الزرقاء|نهر الليطاني
+2|أي نهر يشكّل جزءاً من الحدود الأردنية السورية؟|نهر اليرموك|نهر الأردن|نهر العاصي|نهر الزرقاء
+2|ما الزهرة الوطنية للأردن؟|السوسنة السوداء|شقائق النعمان|الياسمين|الأقحوان
+2|ما الحيوان الذي أُعيد توطينه في محمية الشومري؟|المها العربي|الفهد|الأسد|الذئب
+2|أي عاصمة عربية كان اسمها القديم فيلادلفيا؟|عمّان|دمشق|بيروت|بغداد
+2|ما اسم عمّان في عهد العمونيين؟|ربّة عمّون|جراسا|جدارا|بيلا
+3|ما الاسم الروماني اليوناني القديم لمدينة طبقة فحل؟|بيلا|جدارا|جراسا|أبيلا
+2|ما الأكلة الوطنية الأردنية؟|المنسف|المقلوبة|الكبسة|المسخن
+2|ما أول جامعة تأسست في الأردن عام 1962؟|الجامعة الأردنية|جامعة اليرموك|جامعة مؤتة|جامعة العلوم والتكنولوجيا
+3|في أي مدينة تقع جامعة اليرموك؟|إربد|عمّان|الزرقاء|السلط
+2|ما المادة التي تشتهر بها السياحة العلاجية في البحر الميت؟|الطين والأملاح|الرمل الأبيض|الكبريت الصافي|المرجان
+2|ما الأكلة الفلسطينية من خبز الطابون والدجاج والسماق؟|المسخن|المنسف|الكبسة|المجبوس
+2|بأي أكلة حلوة تشتهر مدينة نابلس؟|الكنافة|البقلاوة|المعمول|القطايف
+2|ما الأكلة الشعبية المصرية من الأرز والعدس والمعكرونة؟|الكشري|الملوخية|الفتة|الطعمية
+2|ما الطبق المغاربي الأشهر من السميد؟|الكسكس|الطاجين|الحريرة|البسطيلة
+2|ما الطبق السعودي الأشهر من الأرز واللحم والبهارات؟|الكبسة|المنسف|المقلوبة|الكشري
+2|ما الطبق اليمني الذي يُقدّم في وعاء حجري ساخن؟|السلتة|المندي|الكبسة|العصيد
+2|ما أكلة السمك العراقية المشوية الشهيرة؟|المسكوف|الصيادية|المضغوط|القوزي
+2|ما أكبر مدن المغرب سكاناً؟|الدار البيضاء|الرباط|مراكش|فاس
+2|أي مدينة جزائرية تلقب بمدينة الجسور المعلقة؟|قسنطينة|وهران|عنابة|تلمسان
+2|أي مدينة مغربية تلقب باللؤلؤة الزرقاء؟|شفشاون|مراكش|فاس|أغادير
+2|في أي مدينة تقع جامعة القرويين؟|فاس|مراكش|القيروان|تلمسان
+2|في أي مدينة يقع الجامع الأزهر؟|القاهرة|الإسكندرية|طنطا|أسوان
+2|في أي مدينة يقع جامع الزيتونة؟|تونس|القيروان|صفاقس|سوسة
+2|في أي مدينة تقع مئذنة الملوية؟|سامراء|بغداد|الموصل|الكوفة
+2|أي مدينة عراقية تلقب بأم الربيعين؟|الموصل|البصرة|النجف|أربيل
+2|أي مدينة عراقية هي ميناء البلاد الرئيسي؟|البصرة|الموصل|كركوك|الناصرية
+2|أي مدينة سورية تلقب بالشهباء؟|حلب|دمشق|حمص|حماة
+2|أي مدينة تلقب بمدينة الياسمين؟|دمشق|بيروت|حلب|القدس
+2|أي مدينة فلسطينية تشتهر بسورها البحري الذي صدّ نابليون؟|عكا|يافا|حيفا|غزة
+2|أي مدينة فلسطينية اشتهرت بالبرتقال؟|يافا|نابلس|الخليل|رام الله
+2|في أي مدينة فلسطينية يقع الحرم الإبراهيمي؟|الخليل|نابلس|القدس|بيت لحم
+2|في أي بلد عربي تقع مدينة لبدة الأثرية؟|ليبيا|تونس|الجزائر|المغرب
+2|في أي بلد عربي تقع مدينة تدمر الأثرية؟|سوريا|العراق|الأردن|لبنان
+2|في أي بلد عربي تقع مدائن صالح؟|السعودية|الأردن|اليمن|عُمان
+2|في أي بلد عربي تقع آثار بابل؟|العراق|سوريا|مصر|لبنان
+2|في أي بلد عربي يقع سد مأرب؟|اليمن|عُمان|السودان|العراق
+2|في أي بلد عربي تقع أهرامات مروي؟|السودان|مصر|ليبيا|موريتانيا
+2|في أي بلد عربي تقع جزيرة سقطرى؟|اليمن|عُمان|الصومال|البحرين
+2|في أي بلد عربي تقع مغارة جعيتا؟|لبنان|سوريا|الأردن|تونس
+2|في أي مدينة عربية يقع برج خليفة؟|دبي|أبوظبي|الدوحة|الرياض
+2|ما عملة الكويت؟|الدينار|الدرهم|الريال|الجنيه
+2|ما عملة الإمارات؟|الدرهم|الدينار|الريال|الليرة
+2|ما عملة المغرب؟|الدرهم|الدينار|الفرنك|الجنيه
+2|ما عملة قطر؟|الريال|الدرهم|الدينار|الجنيه
+2|ما عملة السودان؟|الجنيه|الدينار|الريال|الفرنك
+3|ما عملة موريتانيا؟|الأوقية|الدرهم|الفرنك|الدينار
+2|ما الدولة العربية التي تتكوّن من جزر في الخليج ويربطها جسر بالسعودية؟|البحرين|قطر|الكويت|الإمارات
+2|ما أصغر دولة عربية مساحة؟|البحرين|قطر|لبنان|الكويت
+3|أي دولة عربية تقع في المحيط الهندي بين مدغشقر وأفريقيا؟|جزر القمر|جيبوتي|الصومال|موريتانيا
+2|ما أول عاصمة للدولة الإسلامية؟|المدينة المنورة|مكة المكرمة|دمشق|الكوفة
+2|أين يقع مقر جامعة الدول العربية؟|القاهرة|الرياض|تونس|عمّان
+#ثقافة عامة
+1|ما أطول سورة في القرآن الكريم؟|البقرة|آل عمران|النساء|الأعراف
+1|ما أقصر سورة في القرآن الكريم؟|الكوثر|الإخلاص|النصر|العصر
+2|ما السورة التي لا تبدأ بالبسملة؟|التوبة|الأنفال|يونس|النمل
+2|أي سورة تُسمى قلب القرآن في الأثر المشهور؟|يس|الرحمن|الملك|البقرة
+2|أي سورة سُميت على اسم معدن؟|الحديد|الطور|النور|القمر
+2|من النبي الذي ابتلعه الحوت؟|يونس|نوح|أيوب|إدريس
+2|من النبي الذي بنى السفينة؟|نوح|يونس|موسى|لوط
+2|من النبي الذي فُسّرت على يده رؤيا الملك في مصر؟|يوسف|موسى|يعقوب|هارون
+2|من النبي الذي كان يفهم لغة الطير؟|سليمان|داود|إبراهيم|زكريا
+2|من النبي الذي أُلين له الحديد؟|داود|سليمان|نوح|إدريس
+2|ما الشهر الهجري الذي يأتي بعد رمضان؟|شوال|شعبان|ذو القعدة|رجب
+2|ما أول شهور السنة الهجرية؟|محرم|رمضان|رجب|صفر
+2|في أي شهر هجري يكون الحج؟|ذو الحجة|شوال|رمضان|محرم
+2|من أول مؤذن في الإسلام؟|بلال بن رباح|عبد الله بن أم مكتوم|عمار بن ياسر|سلمان الفارسي
+2|من الصحابي الذي أشار بحفر الخندق؟|سلمان الفارسي|علي بن أبي طالب|سعد بن معاذ|عمر بن الخطاب
+2|من أكثر الصحابة رواية للحديث؟|أبو هريرة|أنس بن مالك|عبد الله بن عمر|أبو بكر الصديق
+2|ما الشهر الميلادي الأقصر؟|شباط|نيسان|حزيران|أيلول
+1|ما لون إشارة المرور التي تعني قف؟|الأحمر|الأصفر|الأخضر|البرتقالي
+2|ما اللون الناتج عن خلط الدهان الأزرق مع الأصفر؟|الأخضر|البنفسجي|البرتقالي|البني
+2|ما اللون الناتج عن خلط الدهان الأحمر مع الأزرق؟|البنفسجي|الأخضر|البرتقالي|البني
+2|أي مكسرات يُصنع منها المرزبان؟|اللوز|الجوز|الفستق|الكاجو
+2|ما المكون الأساسي للحمص بالطحينة؟|الحمص|الفول|العدس|اللوبيا
+2|ممّ تُصنع الشوكولاتة أساساً؟|حبوب الكاكاو|حبوب القهوة|جوز الهند|التمر
+2|ممّ يُصنع التوفو؟|فول الصويا|الأرز|الحليب|الذرة
+2|من أي بلد طبق السوشي؟|اليابان|الصين|كوريا|تايلاند
+2|من أي بلد طبق الباييا؟|إسبانيا|إيطاليا|المكسيك|البرتغال
+2|من أي بلد طبق التاكو؟|المكسيك|إسبانيا|البرازيل|الأرجنتين
+2|من أي بلد البيتزا؟|إيطاليا|اليونان|الولايات المتحدة|فرنسا
+2|من أي بلد طبق الكيمتشي؟|كوريا|اليابان|الصين|فيتنام
+2|من أي مدينة إيطالية بيتزا المارغريتا؟|نابولي|روما|ميلانو|البندقية
+2|ما الفاكهة الأساسية في الغواكامولي؟|الأفوكادو|المانغو|الليمون|الكيوي
+2|على أي شجرة ينمو التمر؟|النخيل|الزيتون|التين|السنديان
+2|ما الذي يصنعه النحل غير العسل؟|الشمع|الحرير|الصوف|الصمغ العربي
+2|أي مشروب يستهلكه العالم أكثر بعد الماء؟|الشاي|القهوة|الحليب|عصير البرتقال
+2|أي بلد هو أكبر منتج للقهوة في العالم؟|البرازيل|كولومبيا|إثيوبيا|فيتنام
+2|من أي بلد يُعتقد أن شجرة البن جاءت أصلاً؟|إثيوبيا|البرازيل|كولومبيا|الهند
+2|ما لون الصندوق الأسود في الطائرات؟|برتقالي|أسود|أصفر|أزرق
+2|في أي مدينة يقع مقر الأمم المتحدة الرئيسي؟|نيويورك|جنيف|واشنطن|باريس
+2|في أي مدينة يقع مقر اليونسكو؟|باريس|جنيف|نيويورك|روما
+2|في أي مدينة يقع مقر الفيفا؟|زيورخ|باريس|لندن|جنيف
+2|في أي مدينة يقع مقر منظمة الصحة العالمية؟|جنيف|نيويورك|فيينا|لاهاي
+2|في أي مدينة تقع محكمة العدل الدولية؟|لاهاي|جنيف|بروكسل|ستراسبورغ
+2|في أي مدينة يقع برج بيزا المائل؟|بيزا|فلورنسا|روما|ميلانو
+2|في أي مدينة يقع الكولوسيوم؟|روما|أثينا|نابولي|إسطنبول
+2|في أي مدينة تقع كنيسة ساغرادا فاميليا؟|برشلونة|مدريد|إشبيلية|لشبونة
+2|في أي مدينة تقع الساحة الحمراء؟|موسكو|بكين|برلين|وارسو
+2|في أي مدينة تقع آيا صوفيا؟|إسطنبول|أثينا|القدس|أنقرة
+2|في أي بلد يقع تاج محل؟|الهند|باكستان|إيران|بنغلاديش
+2|في أي بلد يقع معبد أنغكور وات؟|كمبوديا|تايلاند|فيتنام|ميانمار
+2|في أي بلد تقع تماثيل جزيرة القيامة إدارياً؟|تشيلي|بيرو|المكسيك|الإكوادور
+2|أي دولة أهدت تمثال الحرية لأمريكا؟|فرنسا|بريطانيا|إسبانيا|إيطاليا
+2|ما اللغة الأكثر عدداً بالناطقين الأصليين؟|الصينية (الماندرين)|الإنجليزية|الإسبانية|العربية
+2|ما اللغة الرسمية في المكسيك عملياً؟|الإسبانية|البرتغالية|الإنجليزية|الفرنسية
+2|ما اللغة الرسمية في النمسا؟|الألمانية|النمساوية|المجرية|الفرنسية
+2|ما اللغة الرسمية في إيران؟|الفارسية|العربية|الأردية|التركية
+2|ما الشعار المقابل للصليب الأحمر في الدول الإسلامية؟|الهلال الأحمر|النجمة الحمراء|القلب الأحمر|الهلال الأخضر
+2|على ماذا يدل رمز غصن الزيتون والحمامة؟|السلام|النصر|الثروة|القوة
+2|ما اسم الخوف من الأماكن المغلقة؟|كلوستروفوبيا|أكروفوبيا|أراكنوفوبيا|هيدروفوبيا
+2|ممّ يخاف المصاب بالأكروفوبيا؟|المرتفعات|العناكب|الماء|الظلام
+2|ما اسم فن تقليم الأشجار الصغيرة في الأصص؟|بونساي|أوريغامي|إيكيبانا|هايكو
+2|كم سنة يحتفل بها اليوبيل الذهبي؟|50|25|60|75
+2|كم سنة يحتفل بها اليوبيل الفضي؟|25|50|10|40
+1|ما الأداة التي تقيس درجة الحرارة؟|الترمومتر|البارومتر|الأنيمومتر|الهيدرومتر
+2|ما الأداة التي تقيس سرعة الرياح؟|الأنيمومتر|البارومتر|الترمومتر|السيزموغراف
+2|ما الأداة التي تسجل الزلازل؟|السيزموغراف|الأنيمومتر|الباروغراف|التلسكوب
+#حساب وذكاء
+2|شيء كلما أخذت منه كبر، ما هو؟|الحفرة|البحر|الشمعة|الثلج
+2|له أسنان ولا يعض، ما هو؟|المشط|الكلب|التمساح|السكين
+2|شيء يمشي بلا رجلين ويبكي بلا عينين، ما هو؟|السحاب|النهر|الريح|القطار
+2|ما العدد الناقص: 1، 4، 9، 16، ؟|25|20|24|36
+2|ما العدد الناقص: 1، 1، 2، 3، 5، 8، ؟|13|11|12|15
+2|ما العدد الناقص: 100، 90، 81، 73، ؟|66|65|64|67
+2|كم مثلثاً ينتج إذا قطعت مربعاً بقطريه الاثنين؟|4|2|6|8
+2|سباق: تجاوزت صاحب المركز الثاني، فما مركزك؟|الثاني|الأول|الثالث|الأخير
+2|أب عمره 40 وابنه 10، بعد كم سنة يكون عمر الأب ضعف ابنه؟|20|10|15|30
+2|أي هذه الأعداد أولي؟|53|51|57|91
+2|ما الجذر التربيعي للعدد 196؟|14|13|16|18
+2|كم يساوي 2 مرفوعاً للأس 10؟|1024|512|2048|1000
+2|ما مجموع الأعداد من 1 إلى 10؟|55|45|50|60
+2|سلعة سعرها 80 وعليها خصم 25%، كم تدفع؟|60|55|65|20
+2|إذا كان 5 عمال يبنون جداراً في 6 أيام، فكم يحتاج 10 عمال بنفس السرعة؟|3 أيام|12 يوماً|6 أيام|5 أيام
+2|كم مجموع زوايا المثلث؟|180 درجة|360 درجة|90 درجة|270 درجة
+#تاريخ
+2|في أي عام فُتحت القسطنطينية؟|1453
+2|في أي عام وصل كولومبوس إلى القارة الأمريكية؟|1492
+2|في أي عام بدأت الحرب العالمية الثانية؟|1939
+2|في أي عام قامت الثورة البلشفية في روسيا؟|1917
+2|في أي عام أعلنت الولايات المتحدة استقلالها؟|1776
+3|في أي عام انتهت الحرب الأهلية الأمريكية؟|1865
+2|في أي عام أُلقيت القنبلة الذرية على هيروشيما؟|1945
+2|في أي عام تفكك الاتحاد السوفيتي؟|1991
+2|في أي عام استقلت الجزائر؟|1962
+2|في أي عام وقعت معركة الكرامة؟|1968
+2|في أي عام أمّم جمال عبد الناصر قناة السويس؟|1956
+2|في أي عام قامت ثورة الضباط الأحرار في مصر؟|1952
+2|في أي عام ميلادي وقعت غزوة بدر؟|624|م
+2|في أي عام ميلادي فُتحت مكة؟|630|م
+2|في أي عام ميلادي وقعت معركة اليرموك؟|636|م
+3|في أي عام بدأ بناء بغداد؟|762|م
+3|في أي عام تأسست الدولة الأموية في دمشق؟|661|م
+2|في أي عام سقطت بغداد بيد المغول؟|1258
+3|في أي عام احتل الصليبيون القدس في حملتهم الأولى؟|1099
+3|في أي عام وقعت معركة الزلاقة؟|1086
+3|في أي عام وقعت معركة مرج دابق بين العثمانيين والمماليك؟|1516
+2|في أي عام بدأت الحملة الفرنسية على مصر؟|1798
+2|في أي عام وقعت معركة واترلو؟|1815
+2|في أي عام انطلقت الثورة العربية الكبرى؟|1916
+2|في أي عام صدر وعد بلفور؟|1917
+2|في أي عام أُلغيت الخلافة العثمانية؟|1924
+2|في أي عام استقلت الهند؟|1947
+2|في أي عام أصبح مانديلا رئيساً لجنوب أفريقيا؟|1994
+2|في أي عام اغتيل جون كينيدي؟|1963
+2|في أي عام انفجر مفاعل تشيرنوبل؟|1986
+2|في أي عام دار يوري غاغارين حول الأرض؟|1961
+2|في أي عام وُلد نابليون بونابرت؟|1769
+2|في أي عام تأسست جامعة الدول العربية؟|1945
+3|في أي عام انفجر بركان فيزوف ودمّر بومبي؟|79|م
+3|في أي عام سقطت الإمبراطورية الرومانية الغربية؟|476|م
+3|كم سنة حكم توت عنخ آمون تقريباً؟|9|سنوات
+2|كم سنة استمرت الحرب العالمية الأولى تقريباً؟|4|سنوات
+2|كم سنة قضاها نيلسون مانديلا في السجن؟|27|سنة
+2|كم سنة حكمت الملكة إليزابيث الثانية؟|70|سنة
+2|كم سنة بين فتح القسطنطينية وسقوط غرناطة؟|39|سنة
+#جغرافيا
+2|كم يبلغ ارتفاع جبل إيفرست بالمتر تقريباً؟|8849|متر
+2|كم يبلغ ارتفاع جبل كليمنجارو بالمتر؟|5895|متر
+2|كم يبلغ ارتفاع مون بلان بالمتر تقريباً؟|4806|متر
+2|كم يبلغ ارتفاع جبل فوجي بالمتر؟|3776|متر
+2|كم ولاية في الولايات المتحدة؟|50|ولاية
+2|كم دولة في قارة أفريقيا عضو في الأمم المتحدة؟|54|دولة
+2|كم دولة مستقلة في أمريكا الجنوبية؟|12|دولة
+2|كم دولة عضو في الأمم المتحدة؟|193|دولة
+2|كم دولة عضو في الاتحاد الأوروبي منذ 2020؟|27|دولة
+2|كم نجمة على علم الصين؟|5|نجوم
+2|كم نجمة على علم الولايات المتحدة؟|50|نجمة
+2|كم خطاً أفقياً على علم الولايات المتحدة؟|13|خط
+3|كم نجمة على علم البرازيل؟|27|نجمة
+2|كم دولة تحد ألمانيا براً؟|9|دول
+2|كم دولة تحد البرازيل براً، مع غويانا الفرنسية؟|10
+3|كم يبلغ أعمق مكان في المحيطات بالمتر تقريباً؟|10935|متر
+2|كم كيلومتراً يبلغ طول قناة السويس تقريباً؟|193|كم
+3|كم كيلومتراً يبلغ طول قناة بنما تقريباً؟|82|كم
+2|كم كيلومتراً يبلغ محيط الأرض عند خط الاستواء تقريباً؟|40075|كم
+3|كم كيلومتراً يبلغ طول نهر الأمازون تقريباً؟|6400|كم
+3|كم يبلغ عمق بحيرة بايكال بالمتر تقريباً؟|1642|متر
+2|كم ساعة فرق توقيت بين خطي طول بينهما 45 درجة؟|3|ساعات
+3|كم مقاطعة وإقليماً في كندا معاً؟|13
+2|كم نسبة اليابسة على سطح الأرض تقريباً بالمئة؟|29|%
+2|كم كيلومتراً يبلغ عرض مضيق جبل طارق في أضيق نقطة تقريباً؟|14|كم
+#علوم
+2|كم يوماً تحتاج الأرض تقريباً لتدور حول الشمس؟|365|يوم
+2|كم يوماً تحتاج عطارد لتدور حول الشمس تقريباً؟|88|يوم
+2|كم ضلعاً في جسم الإنسان عادة؟|24|ضلع
+2|كم زوجاً من الكروموسومات في خلية الإنسان؟|23|زوج
+2|كم سنّاً لبنياً للطفل عادة؟|20|سن
+2|كم فقرة عنقية عند الإنسان؟|7|فقرات
+3|كم فقرة عنقية عند الزرافة؟|7|فقرات
+2|كم ذراعاً للأخطبوط؟|8|أذرع
+2|كم رجلاً للحشرة؟|6|أرجل
+2|كم قلباً للأخطبوط؟|3|قلوب
+2|ما العدد الذري للأكسجين؟|8
+2|ما العدد الذري للذهب؟|79
+2|ما العدد الذري للحديد؟|26
+3|ما العدد الذري لليورانيوم؟|92
+3|ما العدد الذري للفضة؟|47
+2|كم عظمة في يد الإنسان الواحدة مع الرسغ؟|27|عظمة
+2|كم عظمة تقريباً عند المولود الجديد؟|300|عظمة
+2|كم شهراً يستمر حمل الفيل الأفريقي تقريباً؟|22|شهر
+2|كم تبلغ السرعة القصوى للفهد تقريباً بالكيلومتر في الساعة؟|110|كم/س
+2|كم متراً في الثانية تبلغ سرعة الصوت في الهواء تقريباً؟|343|م/ث
+2|كم درجة مئوية تعادل 212 فهرنهايت؟|100|مئوية
+2|كم درجة فهرنهايت تعادل صفر مئوية؟|32|فهرنهايت
+2|كم مليون كيلومتر تبعد الشمس عن الأرض تقريباً؟|150|مليون كم
+2|كم دقيقة تقريباً يحتاج ضوء الشمس ليصل إلى الأرض؟|8|دقائق
+2|كم كيلومتراً يبلغ قطر الأرض تقريباً؟|12742|كم
+3|كم كيلومتراً يبلغ قطر القمر تقريباً؟|3474|كم
+2|في أي عام اكتشف فليمنغ البنسلين؟|1928
+2|في أي عام اكتُشف كوكب نبتون؟|1846
+2|في أي عام أُعيد تصنيف بلوتو كوكباً قزماً؟|2006
+2|في أي عام أُطلق تلسكوب هابل؟|1990
+2|في أي عام وُلدت النعجة دوللي المستنسخة؟|1996
+2|كم مرة ينبض قلب البالغ في الدقيقة عادة وقت الراحة تقريباً؟|70|نبضة
+2|كم نسبة النيتروجين في الهواء تقريباً بالمئة؟|78|%
+2|كم نسبة الأكسجين في الهواء تقريباً بالمئة؟|21|%
+2|كم رائد فضاء مشى على القمر في برنامج أبولو؟|12|رائد
+#رياضة
+2|كم منتخباً شارك في كأس العالم 2022؟|32|منتخب
+2|كم منتخباً شارك في كأس العالم 2026؟|48|منتخب
+2|كم هدفاً سجل كيليان مبابي في كأس العالم 2022؟|8|أهداف
+2|كم هدفاً سجل جاست فونتين في كأس العالم 1958؟|13|هدف
+2|كم هدفاً سجل ميروسلاف كلوزه في كل كؤوس العالم؟|16|هدف
+2|كم مرة فازت البرازيل بكأس العالم حتى 2022؟|5|مرات
+2|كم مرة فازت إيطاليا بكأس العالم حتى 2022؟|4|مرات
+2|كم مرة فاز ميسي بالكرة الذهبية حتى 2023؟|8|مرات
+2|كم مرة فاز كريستيانو رونالدو بالكرة الذهبية حتى 2023؟|5|مرات
+2|كم ميدالية ذهبية أولمبية أحرز مايكل فيلبس؟|23|ذهبية
+2|كم هدفاً سجلت ألمانيا على البرازيل في نصف نهائي كأس العالم 2014؟|7|أهداف
+2|في أي عام أقيم أول كأس عالم لكرة القدم؟|1930
+2|في أي عام أقيمت أول دورة أولمبية حديثة؟|1896
+2|في أي عام فاز مارادونا بكأس العالم؟|1986
+2|في أي عام وُلد ليونيل ميسي؟|1987
+2|في أي عام وُلد كريستيانو رونالدو؟|1985
+2|في أي عام وُلد محمد صلاح؟|1992
+2|في أي عام تأسس نادي برشلونة؟|1899
+2|في أي عام تأسس نادي ريال مدريد؟|1902
+2|في أي عام تأسس الاتحاد الدولي لكرة القدم «فيفا»؟|1904
+2|في أي عام تأسس النادي الأهلي المصري؟|1907
+3|في أي عام تأسس نادي الفيصلي الأردني؟|1932
+2|في أي عام وصل الأردن إلى نهائي كأس آسيا لأول مرة؟|2024
+2|كم سنتيمتراً ارتفاع سلة كرة السلة عن الأرض؟|305|سم
+2|كم لاعباً لفريق اتحاد الرغبي داخل الملعب؟|15|لاعب
+2|كم حفرة في ملعب الغولف القياسي؟|18|حفرة
+2|كم متراً طول المسبح الأولمبي؟|50|متر
+2|كم دقيقة مدة الربع الواحد في مباراة NBA؟|12|دقيقة
+2|كم دقيقة مدة مباراة كرة اليد الأصلية؟|60|دقيقة
+2|كم نقطة لازم للفوز بشوط الكرة الطائرة العادي؟|25|نقطة
+3|كم كرة تكون على طاولة السنوكر في البداية مع البيضاء؟|22|كرة
+2|كم جولة كحد أقصى في نزال ملاكمة على لقب عالمي للرجال حالياً؟|12|جولة
+#فن وترفيه
+2|في أي عام صدر فيلم «تايتانيك» لجيمس كاميرون؟|1997
+2|في أي عام صدر فيلم «الأسد الملك» الأصلي؟|1994
+2|في أي عام صدر أول فيلم «حكاية لعبة»؟|1995
+2|في أي عام صدر أول فيلم من «هاري بوتر»؟|2001
+2|في أي عام صدر فيلم «أفاتار» الأول؟|2009
+2|في أي عام صدر فيلم «حرب النجوم» الأول؟|1977
+2|في أي عام صدر فيلم «العرّاب» الأول؟|1972
+2|في أي عام توفيت أم كلثوم؟|1975
+2|في أي عام توفي عبد الحليم حافظ؟|1977
+2|في أي عام ظهر ميكي ماوس لأول مرة في فيلم «ستيمبوت ويلي»؟|1928
+2|في أي عام انطلق مسلسل «عائلة سمبسون»؟|1989
+2|في أي عام بدأ عرض مسلسل «فريندز»؟|1994
+2|في أي عام رسم فان غوخ «ليلة النجوم»؟|1889
+2|كم جائزة أوسكار فاز بها فيلم «تايتانيك»؟|11|جائزة
+2|كم فيلماً في سلسلة هاري بوتر الأصلية؟|8|أفلام
+2|كم كتاباً في سلسلة هاري بوتر الأصلية؟|7|كتب
+2|كم قزماً مع بياض الثلج؟|7|أقزام
+2|كم عدد أصابع يد شخصية هومر سمبسون الواحدة؟|4|أصابع
+2|كم سيمفونية كاملة ألّفها بيتهوفن؟|9|سيمفونيات
+2|كم وتراً للغيتار التقليدي؟|6|أوتار
+3|كم وتراً للهارب الأوركسترالي القياسي عادة؟|47|وتر
+2|في أي عام صدرت لعبة ماينكرافت رسمياً؟|2011
+2|في أي عام صدرت لعبة GTA V؟|2013
+2|في أي عام صدرت لعبة سوبر ماريو بروس الأولى؟|1985
+2|في أي عام صدرت لعبة باك مان؟|1980
+2|كم مربعاً في كل قطعة من قطع لعبة تتريس؟|4|مربعات
+2|كم لاعباً يبدأ مباراة باتل رويال في فورتنايت عادة؟|100|لاعب
+#تكنولوجيا
+2|في أي عام تأسست شركة مايكروسوفت؟|1975
+2|في أي عام تأسست شركة آبل؟|1976
+2|في أي عام تأسست شركة أمازون؟|1994
+2|في أي عام انطلق فيسبوك؟|2004
+2|في أي عام انطلق يوتيوب؟|2005
+2|في أي عام انطلق تويتر؟|2006
+2|في أي عام انطلق تطبيق واتساب؟|2009
+2|في أي عام انطلق إنستغرام؟|2010
+2|في أي عام انطلقت موسوعة ويكيبيديا؟|2001
+2|في أي عام انطلق ChatGPT للجمهور؟|2022
+2|في أي عام صدر أول جهاز بلاي ستيشن في اليابان؟|1994
+2|في أي عام صدر جهاز بلاي ستيشن 5؟|2020
+2|في أي عام صدر أول جهاز آيباد من آبل؟|2010
+2|في أي عام أُرسلت أول رسالة نصية SMS؟|1992
+2|في أي عام طار الأخوان رايت بأول طائرة بمحرك؟|1903
+2|في أي عام حصل غراهام بيل على براءة الهاتف؟|1876
+2|كم ميغابايت في الغيغابايت بالنظام الثنائي؟|1024|ميغابايت
+2|كم بتاً في 4 بايت؟|32|بت
+2|كم حرفاً كان الحد الأول للتغريدة على تويتر؟|140|حرف
+2|ما قيمة العدد الثنائي 1111 بالعشري؟|15
+#أدب ولغة
+2|في أي عام فاز نجيب محفوظ بجائزة نوبل؟|1988
+2|في أي عام توفي محمود درويش؟|2008
+2|في أي عام توفي نزار قباني؟|1998
+2|في أي عام وُلد ويليام شكسبير؟|1564
+2|في أي عام صدرت رواية «1984» لأورويل؟|1949
+2|في أي عام صدر أول كتاب من هاري بوتر؟|1997
+2|كم بحراً في الشعر العربي بعد إضافة الأخفش؟|16|بحر
+2|كم بحراً وضعه الخليل بن أحمد؟|15|بحر
+2|كم معلقة في العدد الأشهر للمعلقات الجاهلية؟|7|معلقات
+2|كم نقطة في كلمة «بنت»؟|4|نقاط
+2|كم حرفاً من حروف العربية بلا نقاط في الأبجدية؟|13|حرف
+2|كم حرفاً في الأبجدية الروسية؟|33|حرف
+2|كم حرفاً في الأبجدية اليونانية؟|24|حرف
+3|كم حرفاً في الأبجدية الفارسية؟|32|حرف
+2|كم حرفاً في الأبجدية التركية الحديثة؟|29|حرف
+2|كم سطراً في قصيدة الهايكو المترجمة عادة؟|3|أسطر
+2|كم مقطعاً صوتياً في الهايكو اليابانية التقليدية؟|17|مقطع
+#الأردن والعالم العربي
+2|في أي عام تأسست إمارة شرق الأردن؟|1921
+2|في أي عام تولى الملك عبد الله الثاني الحكم؟|1999
+2|في أي عام اختيرت البتراء من عجائب الدنيا السبع الجديدة؟|2007
+2|في أي عام أعاد بوركهارت اكتشاف البتراء للغرب؟|1812
+2|في أي عام تأسست الجامعة الأردنية؟|1962
+2|كم متراً يبلغ ارتفاع جبل أم الدامي تقريباً؟|1854|متر
+2|كم كيلومتراً يبلغ طول ساحل العقبة الأردني تقريباً؟|26|كم
+2|كم نجمة على علم سوريا الحالي؟|3|نجوم
+2|في أي عام توحدت المملكة العربية السعودية بهذا الاسم؟|1932
+2|في أي عام تأسس اتحاد الإمارات؟|1971
+2|في أي عام استقل لبنان؟|1943
+2|في أي عام استقل المغرب؟|1956
+2|في أي عام استقلت الكويت؟|1961
+2|في أي عام استقلت ليبيا؟|1951
+2|في أي عام استقل السودان؟|1956
+2|في أي عام انتهى بناء برج خليفة وافتُتح؟|2010
+2|كم طابقاً تقريباً في برج خليفة؟|163|طابق
+2|كم متراً كان ارتفاع هرم خوفو الأصلي تقريباً؟|147|متر
+2|كم دولة في مجلس التعاون الخليجي؟|6|دول
+2|كم ولاية في تونس؟|24|ولاية
+2|كم محافظة في مصر؟|27|محافظة
+2|كم محافظة في سوريا؟|14|محافظة
+2|كم كيلومتراً تقريباً بين عمّان والعقبة بالطريق الصحراوي؟|330|كم
+2|كم متراً يبلغ ارتفاع واجهة الخزنة في البتراء تقريباً؟|40|متر
+2|في أي عام أقيم كأس العالم في قطر؟|2022
+#ثقافة عامة
+2|كم آية في سورة البقرة؟|286|آية
+2|كم آية في سورة الفاتحة؟|7|آيات
+2|كم آية في سورة الكهف؟|110|آيات
+2|كم آية في سورة يس؟|83|آية
+2|كم آية في سورة الرحمن؟|78|آية
+2|كم جزءاً في القرآن الكريم؟|30|جزء
+2|كم حزباً في القرآن الكريم؟|60|حزب
+2|كم نبياً ذُكر باسمه في القرآن الكريم؟|25|نبي
+2|كم سنة نزل القرآن الكريم على التقريب؟|23|سنة
+2|كم كان عمر النبي ﷺ عند نزول الوحي؟|40|سنة
+2|كم كان عمر النبي ﷺ عند وفاته؟|63|سنة
+2|كم سنة عاش نوح في قومه يدعوهم كما ورد في القرآن؟|950|سنة
+2|كم ليلة بقي موسى في الميعاد كما ورد في القرآن؟|40|ليلة
+2|كم شوطاً في الطواف حول الكعبة؟|7|أشواط
+2|كم ركعة في الصلوات الخمس المفروضة معاً؟|17|ركعة
+2|كم أسبوعاً كاملاً في السنة الميلادية؟|52|أسبوع
+2|كم يوماً في السنة الهجرية غالباً؟|354|يوم
+2|كم سنة في العقدين؟|20|سنة
+2|كم غراماً في الأونصة تقريباً؟|28|غرام
+2|كم غراماً في نصف كيلو؟|500|غرام
+2|كم متراً مربعاً في الدونم بالأردن؟|1000|م²
+2|كم متراً في الميل البري تقريباً؟|1609|متر
+2|كم متراً في الميل البحري؟|1852|متر
+2|كم متراً يبلغ ارتفاع برج إيفل تقريباً مع الهوائيات؟|330|متر
+2|في أي عام افتُتح برج إيفل؟|1889
+3|كم متراً يبلغ ارتفاع تمثال الحرية مع القاعدة تقريباً؟|93|متر
+2|كم عضواً دائماً في مجلس الأمن؟|5|أعضاء
+2|كم سنة مدة ولاية الرئيس الأمريكي الواحدة؟|4|سنوات
+2|كم حجراً في لعبة الدومينو العادية؟|28|حجر
+2|كم حجراً لكل لاعب في طاولة الزهر؟|15|حجر
+2|ما مجموع النقاط على وجوه حجر النرد؟|21|نقطة
+2|كم قيراطاً يبلغ الذهب الخالص؟|24|قيراط
+2|كم سنة يحتفل بها اليوبيل الماسي للزواج؟|60|سنة`.split('\n')){if(l[0]==='#'){cat=l.slice(1);continue}const [d,question,a,...w]=l.split('|'),v={id:'K10'+KINGDOM_BANK.length,category:cat,difficulty:['سهل','متوسط','صعب'][d-1],question};
+ if(w.length===3){const k=Array.from(question).reduce((n,c)=>(n*31+c.charCodeAt(0))%9973,7)%4,options=[...w];options.splice(k,0,a);Object.assign(v,{type:'mcq',options,correctIndex:k,answer:a,ex:'الإجابة الصحيحة: '+a})}
+ else Object.assign(v,{type:'numeric',answer:+a,unit:w[0]||'',ex:'الإجابة الصحيحة: '+a+(w[0]?' '+w[0]:'')});KINGDOM_BANK.push(v)}}
 for(const q of KINGDOM_BANK)if(!KCATS.includes(q.category))KCATS.push(q.category);
 // Existing challenge categories only: add questions to the same modes.
 {const cats={'علوم':'علوم','جغرافيا':'جغرافيا','تاريخ':'تاريخ','رياضة':'كرة','الأردن والعالم العربي':'جغرافيا','ثقافة عامة':'علوم','حساب وذكاء':'علوم'};for(const [cat,d,q,a,...wrong] of V9Facts){if(!cats[cat]||FBQ.mc.some(v=>v[1]===q))continue;}for(let i=0;i<24;i++){const a=12+i*4,b=3+i%5;PCT.push([`كم بالمئة تمثل ${i+1} من 25؟`,(i+1)*4,'النسبة = الجزء ÷ الكل × 100.']);}for(let i=1;i<=10;i++)PCT.push([`كم بالمئة تمثل ${i} من 20؟`,i*5,`${i} ÷ 20 × 100 = ${i*5}%`]);}
