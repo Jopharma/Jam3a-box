@@ -14,7 +14,7 @@ function tri(m,t,s,k,rk=0,avg=.5){m.onBeforeCompile=h=>{h.uniforms.tpM={value:t}
 const avgOf=r=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im[r[0]],0,0,8,8);const d=x.getImageData(0,0,8,8).data;let s=0;for(let i=0;i<d.length;i+=4)s+=((d[i]+d[i+1]+d[i+2])/765)**2.2;return s/64};
 /* خامات عدّة الرسم الأساسية */
 function kit(){const M=K.M,{hash}=K,cv=(f,w=256)=>K.tex(w,w,f,{rep:1,raw:1});
- const steel=cv((x,w)=>{x.fillStyle='#bcbcbc';x.fillRect(0,0,w,w);for(let i=0;i<900;i++){const g=Math.floor(150+hash(i,3)*90);x.fillStyle=`rgba(${g},${g},${g},.22)`;x.fillRect(hash(i,1)*w-40,hash(i,2)*w,60+hash(i,4)*190,1)}});tri(M.m,steel,1.7,.5,.9,.5);M.m.metalness=.92;M.m.roughness=.34;
+ const steel=cv((x,w)=>{x.fillStyle='#bcbcbc';x.fillRect(0,0,w,w);for(let i=0;i<900;i++){const g=Math.floor(150+hash(i,3)*90);x.fillStyle=`rgba(${g},${g},${g},.22)`;x.fillRect(hash(i,1)*w-40,hash(i,2)*w,60+hash(i,4)*190,1)}});tri(M.m,steel,1.7,.5,.9,.5);M.m.metalness=.92;M.m.roughness=.36;
  const dust=cv((x,w)=>{x.fillStyle='#c0c0c0';x.fillRect(0,0,w,w);for(let i=0;i<2600;i++){const g=Math.floor(130+hash(i,3)*125),r=1+hash(i,4)**3*22;x.fillStyle=`rgba(${g},${g},${g},${r>8?.07:.2})`;x.beginPath();x.arc(hash(i,1)*w,hash(i,2)*w,r,0,7);x.fill()}});tri(M.v,dust,1.1,.45,.3,.54);tri(M.s,dust,.8,.16,.5,.54);M.s.roughness=.42;
  if(H){tri(M.w,tex(H.x.wood.c,1),.95,1,.5,avgOf(H.x.wood.c));tri(M.k,dust,2.4,.5,.4,.54)}else tri(M.w,dust,1,.3,.2,.54)}
 function setEnv(e){api.env0=e;for(const m of mc.values()){m.envMap=e;m.needsUpdate=true}for(const L of gc.values())for(const[,m]of L){m.envMap=e;m.needsUpdate=true}}
