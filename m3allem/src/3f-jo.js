@@ -59,11 +59,11 @@ function bar(W,B,c){T=K.T;const{add,pl,env,q,b,shop,CH,Lm}=c,{G,mk}=K,L3=M3L,h=B
  /* جسم الكاونتر: حجر من جهة الصالة، وستانلس من جهة المطبخ */
  q.box(len,.86,.5,'#6b4226',cx,.47,z,{u:'w',rr:.008});q.box(len,.1,.5,'#1d1b1a',cx,.05,z-.02,{u:'k'});
  const st=L3.mat('stone',{rep:[len/1.5,.5],r:.95,c:'#fff1d8'});if(st){const o=add(pl(len,.62),st,cx,.44,z+.262);o.castShadow=false}
- {const m=ART.tatr().clone();m.map=m.map.clone();m.map.repeat.set(len/1.2,1);m.map.needsUpdate=true;m.userData={};add(pl(len,.15),m,cx,.83,z+.264)}
+ {const m=ART.tatr().clone();m.map=K.clT(m.map);m.map.repeat.set(len/1.2,1);m.userData={};add(pl(len,.15),m,cx,.83,z+.264)}
  for(let i=0,n=Math.max(1,Math.round(len/1.5));i<=n;i++)q.box(.07,.88,.05,'#4a2c18',x0+.035+i*(len-.07)/n,.47,z+.26,{u:'w',rr:.008});q.box(len,.05,.05,'#4a2c18',cx,.73,z+.27,{u:'w',rr:.01});
  for(let i=0,n=Math.max(1,Math.round(len/.8));i<n;i++){const w=len/n,X=x0+(i+.5)*w;q.box(w-.03,.36,.02,'#c3c8cc',X,.36,z-.262,{u:'m',rr:.006});q.box(w*.4,.018,.03,'#eef1f3',X,.48,z-.282,{u:'m'});q.box(w-.03,.24,.02,'#b9bec3',X,.7,z-.262,{u:'m',rr:.006})}
  /* سطح رخام بحافة مدوّرة */
- {const m=L3.mat('marble',{rep:[len/1.6,.4],r:.3,e:.9});q.box(len+.02,.05,.68,'#efe8da',cx,.935,z,{u:'k',rr:.02,k:2,g:.02});const t=once('mrb',()=>tx(1024,512,(x,w,H)=>{x.fillStyle='#eee6d6';x.fillRect(0,0,w,H);M3R.vein(x,w,46,'#a58d68',71);M3R.vein(x,w,20,'#7d6a50',83);M3R.speck(x,w,H,5000,.05)}));const tt=t.clone();tt.repeat.set(len/1.4,.5);tt.needsUpdate=true;add(pl(len,.64),env(new T.MeshStandardMaterial({map:tt,roughness:.2,envMapIntensity:.8})),cx,.9608,z,0,-Math.PI/2)}
+ {const m=L3.mat('marble',{rep:[len/1.6,.4],r:.3,e:.9});q.box(len+.02,.05,.68,'#efe8da',cx,.935,z,{u:'k',rr:.02,k:2,g:.02});const t=once('mrb',()=>tx(1024,512,(x,w,H)=>{x.fillStyle='#eee6d6';x.fillRect(0,0,w,H);M3R.vein(x,w,46,'#a58d68',71);M3R.vein(x,w,20,'#7d6a50',83);M3R.speck(x,w,H,5000,.05)}));const tt=K.clT(t);tt.repeat.set(len/1.4,.5);add(pl(len,.64),env(new T.MeshStandardMaterial({map:tt,roughness:.2,envMapIntensity:.8})),cx,.9608,z,0,-Math.PI/2)}
  q.box(len,.012,.01,'#ffd59a',cx,.895,z+.3,{u:'e',g:0,r0:1});
  /* قائم وباب صغير بمفصلة */
  for(const X of[g0+.045,g1-.045]){q.box(.09,1.06,.12,'#4a2c18',X,.53,z,{u:'w',rr:.012});q.cyl(.05,.03,'#d2a24c',X,1.075,z,{u:'m',n:18})}
@@ -90,7 +90,7 @@ function bar(W,B,c){T=K.T;const{add,pl,env,q,b,shop,CH,Lm}=c,{G,mk}=K,L3=M3L,h=B
 /* ---------- حيطان الصالة والمطبخ ---------- */
 function walls(W,B,c){T=K.T;const{add,pl,q,b,shop}=c,{G}=K,h=B.w/2,s=B.s,d=B.d,kd=d-s,LB=[];
  const fr=(m,w,H,X,y,z)=>{const n=X<0?1:-1;add(pl(w,H),m,X+n*.034,y,z,n*Math.PI/2);q.box(.026,H+.06,w+.06,'#4a2c18',X+n*.016,y,z,{u:'w',rr:.006})};
- /* شريط تطريز فوق الخشب */for(const k of[-1,1]){const m=ART.tatr().clone();m.map=m.map.clone();m.map.repeat.set(s/1.1,1);m.map.needsUpdate=true;m.userData={};add(pl(s,.13),m,k*(h-.004),1.3,-s/2,-k*Math.PI/2)}
+ /* شريط تطريز فوق الخشب */for(const k of[-1,1]){const m=ART.tatr().clone();m.map=K.clT(m.map);m.map.repeat.set(s/1.1,1);m.userData={};add(pl(s,.13),m,k*(h-.004),1.3,-s/2,-k*Math.PI/2)}
  /* الجدار اليمين بالصالة: معالم + تقويم + علم */
  const L=[];for(let z=-1.42,i=0;z>-s+.45;z-=.78,i++)L.push([z,i]);for(const[z,i]of L)if(i%3===1)fr(ART.cal(),.36,.52,h,1.86,z);else fr(ART.tour(i===0?0:i%3===2?2:1),.5,.7,h,1.9,z);
  {const f=add(pl(.96,.48),ART.flag(),h-.02,2.62,-1.75,-Math.PI/2);f.receiveShadow=true;q.cyl(.009,1.02,'#d2a24c',h-.02,2.87,-1.75,{u:'m',r:[Math.PI/2,0,0]})}

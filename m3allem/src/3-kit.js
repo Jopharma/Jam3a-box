@@ -15,11 +15,21 @@ function mk(){const P={v:[],m:[],s:[],e:[],w:[],k:[]};const o={add(g,c,q={}){if(
   geo(u='v',sk){const L=P[u];if(!L.length)return null;let n=0;for(const p of L)n+=p[0].length;const b=new T.BufferGeometry();['position','normal','color'].forEach((k,j)=>{const f=new Float32Array(n);let i=0;for(const p of L){f.set(p[j],i);i+=p[j].length}b.setAttribute(k,new T.BufferAttribute(f,3))});if(sk){const I=new Uint16Array(n/3*4),W=new Float32Array(n/3*4);let i=0;for(const p of L){const v=p[0].length/3;for(let j=0;j<v;j++){if(typeof p[3]==='function'){const w=p[3](p[0][j*3],p[0][j*3+1],p[0][j*3+2]);I[i*4]=w[0];I[i*4+1]=w[1];W[i*4]=1-w[2];W[i*4+1]=w[2]}else{I[i*4]=p[3];W[i*4]=1}i++}}b.setAttribute('skinIndex',new T.BufferAttribute(I,4));b.setAttribute('skinWeight',new T.BufferAttribute(W,4))}return b},
   group(sh=3){const g=new T.Group();for(const u of['v','m','s','w','k','e']){const q=o.geo(u);if(!q)continue;const m=new T.Mesh(q,M[u]);m.castShadow=!!(sh&1)&&u!=='e';m.receiveShadow=!!(sh&2);g.add(m)}return g}};return o}
 const FT='"Noto Naskh Arabic","Tajawal","Cairo","Segoe UI",Tahoma,Arial,sans-serif';
-function tex(w,h,f,o={}){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(!o.raw)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping;if(o.rep!==1)t.repeat.set(...o.rep)}return t}
+/* الذاكرة: الرسمة بتنمسح من الرام بعد ما توصل كرت الشاشة بثواني، ولو احتاجها من جديد (فتح ثاني، أو كرت الشاشة ضيّع الصور) بتنرسم لحالها.
+   ts: تصغير الرسمات الكبيرة عالتلفون */
+const lz=new Set();let lzT=0;const mem={ts:1,lim:1024};
+function lazy(t,make,kill){const S=t.source;if(S._lz)return t;let d=S.data;const e={at:performance.now(),off(){if(d){kill?.(d);d=null}}};S._lz=e;Object.defineProperty(S,'data',{configurable:true,get(){e.at=performance.now();if(!d)d=make();return d},set(v){d=v}});e.hit=()=>{e.at=performance.now();lz.add(e)};return t}
+/* بتنمسح بس الصور اللي وصلت كرت الشاشة وما حدا قرأها من ٤ ثواني */
+function sweep(){const n=performance.now();if(n-lzT<1500)return;lzT=n;for(const e of lz)if(n-e.at>4000){e.off();lz.delete(e)}}
+const cvs=(w,h,f,g)=>{const k=mem.ts<1&&Math.max(w,h)>=mem.lim?mem.ts:1,c=document.createElement('canvas');c._p=()=>{c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d',g);if(k!==1)x.scale(k,k);f(x,w,h);return c};return c._p()};
+/* خامة من رسمة: كل الخامات من نفس الرسمة بتتشارك صورة وحدة بكرت الشاشة */
+const cvT=c=>{const t=new T.CanvasTexture(c);if(c._p){if(c._s)t.source=c._s;else{c._s=t.source;lazy(t,c._p,c=>{c.width=c.height=0})}t.onUpdate=()=>t.source._lz?.hit()}return t};
+const clT=t=>{const c=t.clone();c.version=1;c.onUpdate=t.onUpdate;return c};
+function tex(w,h,f,o={}){const t=cvT(cvs(w,h,f));if(!o.raw)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;if(o.rep){t.wrapS=t.wrapT=T.RepeatWrapping;if(o.rep!==1)t.repeat.set(...o.rep)}return t}
 const wipe=(g,all)=>g?.traverse(x=>{if(x.userData.keep)return;x.geometry?.dispose?.();if(all&&x.material&&!Object.values(M).includes(x.material)){x.material.map?.dispose?.();x.material.dispose?.()}});
 
 /* ---------- الشخصيات ---------- */
-const SK=['#f0c3a2','#e3ad88','#d29a74','#c28a63','#a8714c','#8a5a3c'],HR=['#15110f','#241a15','#3b281d','#5a3b26','#7a5230','#8f8a86','#d9d4cc'],TOPS=['#3c6c85','#a34a40','#4d7a5c','#67527d','#bd8a45','#30343c','#e8e2d6','#8a2f52','#4a66a8','#c9b08a','#5f6b3a','#1f3b57'],PNT=['#2b303a','#3d4f6b','#6f8399','#54483d','#1d1f24','#8b7d66'];
+const SK=['#f0c3a2','#e3ad88','#d29a74','#c28a63','#a8714c','#8a5a3c'],HR=['#15110f','#241a15','#3b281d','#5a3b26','#7a5230','#8f8a86','#d9d4cc'],TOPS=['#3c6c85','#a34a40','#4d7a5c','#67527d','#bd8a45','#30343c','#e8e2d6','#8a2f52','#4a66a8','#c9b08a','#5f6b3a','#1f3b57','#b5563c','#d8c3a0','#2f5d50','#8fa3ad','#d9b65a','#ece7dc','#9b4a55','#6f8f6a'],PNT=['#2b303a','#3d4f6b','#6f8399','#54483d','#1d1f24','#8b7d66'];
 const FR=[
  {sk:'#c98f69',hc:'#1b1512',hs:'back',bd:'goat',bk:.75,br:1,top:'leather',tc:'#4b4e53',in:'#5c2036',pn:'#23262d',cap:'#565a60',sm:.45,ey:.78,nw:1.06,sc:1},
  {sk:'#ecbd9c',hc:'#35261e',hs:'quiff',bd:'chin',bk:.6,br:1.05,top:'sweat',tc:'#242a40',in:'#f3f4f2',pn:'#b7a588',sm:1,ey:.72,nw:1.08,sc:1.02},
@@ -79,4 +89,4 @@ function pose(H,st,t,v=0,dt=.016){const B=H.B,R=(i,x=0,y=0,z=0)=>{const r=B[i].r
   case'pay':R(3,-.08,0,-.06);R(4,-.15);R(5,-1.15,0,-.05);R(6,-.45);break;case'cross':R(3,-.62,.35,.25);R(4,-1.62,0,.9);R(5,-.68,-.35,-.25);R(6,-1.62,0,-.9);break;
   default:R(3,.02,0,-.07);R(4,-.14-br);R(5,.02,0,.07);R(6,-.14-br)}}
  const o=B[0].position;o.y+=(BP[0][1]+y-o.y)*(1-Math.exp(-dt*16))}
-return{load,get T(){return T},M,G,mk,tex,wipe,human,look,pose,FR,SK,HR,TOPS,PNT,FT,hash,cl,ss,TAU}})();
+return{load,get T(){return T},M,G,mk,tex,cvs,cvT,clT,lazy,sweep,mem,wipe,human,look,pose,FR,SK,HR,TOPS,PNT,FT,hash,cl,ss,TAU}})();
